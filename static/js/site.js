@@ -2159,8 +2159,12 @@ const lojaPrep = l => /amazon/i.test(l) ? "na" : "no";
    Guardado neste aparelho. O envio (notificação do navegador ou e-mail) é feito pelo serviço de notificações. */
 const ICO_SINO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.94 1.94 0 0 0 3.4 0"/></svg>';
 const PA_LS = "bs-alertas";
-/* o sininho só aparece na prévia até o serviço de notificações (OneSignal) estar configurado */
-const PA_ON = !!(window.MQ_DATA && MQ_DATA.preview);
+/* sininho no site (OneSignal carregado) e na prévia (para testar, sem enviar nada) */
+const PA_ON = !!(window.OneSignalDeferred || (window.MQ_DATA && MQ_DATA.preview));
+/* OneSignal pronto, ou null (prévia, bloqueador de anúncio, falha de rede) */
+const paOS = () => new Promise(res => { if(!window.OneSignalDeferred) return res(null); let ok = false; window.OneSignalDeferred.push(o => { ok = true; res(o); }); setTimeout(() => { if(!ok) res(null); }, 6000); });
+/* a etiqueta a_<celular> = valor pedido; a tarefa de ofertas avisa quem tem etiqueta acima do preço novo */
+const paTag = async (os, id, valor) => { try{ if(valor) await os.User.addTag("a_" + id, String(valor)); else await os.User.removeTag("a_" + id); }catch(e){} };
 const paLer = () => { try{ return JSON.parse(localStorage.getItem(PA_LS)) || {}; }catch(e){ return {}; } };
 const paGrava = v => { try{ localStorage.setItem(PA_LS, JSON.stringify(v)); }catch(e){} };
 const paTem = id => !!paLer()[id];
@@ -2182,13 +2186,13 @@ function paAbre(x, aoMudar){
   const topo = `<div class="pa-top"><img src="${R}${x.p.catImg||x.p.cut}" alt=""><div><b id="paT">${esc(x.p.nome)}</b><span>${esc(x.versao)}</span><small>Hoje ${brl(o.preco)} ${lojaPrep(o.loja)} ${esc(o.loja)}</small></div></div>`;
   const salva = (valor, canal, email) => { const a = paLer(); a[x.id] = {valor, gb:o.gb, ram:o.ram||null, canal, email:email||null, criado:new Date().toISOString()}; paGrava(a); aoMudar(); };
   const pronto = (valor, canal) => { c.innerHTML = `${topo}<div class="pa-ok"><span class="pa-ok-i">${ICO_SINO}</span><b>Alerta criado</b><p>${canal==="email" ? "Você recebe um e-mail" : "Você recebe uma notificação"} quando o ${esc(x.p.nome)} de ${esc(x.versao)} chegar a <strong>${brl(valor)}</strong> ou menos.</p></div><button type="button" class="pa-b" data-a="ok">Fechar</button>`; c.querySelector('[data-a="ok"]').onclick = fecha; };
-  const email = valor => {
+  const email = (valor, os) => {
     c.innerHTML = `${topo}<p class="pa-l">Prefere receber por e-mail?</p><p class="pa-sub">${paIOSsemApp() ? "No iPhone, o aviso do navegador só funciona com a Bugsale na tela de início. Por e-mail chega em qualquer aparelho." : "Sem notificação do navegador, a gente avisa por e-mail quando chegar a " + brl(valor) + "."}</p>
       <label class="pa-campo pa-mail"><input type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com" aria-label="Seu e-mail"></label><p class="pa-err" role="alert"></p>
       <button type="button" class="pa-b" data-a="mail">Receber por e-mail</button><button type="button" class="pa-txt" data-a="nao">Agora não</button>`;
     const inp = c.querySelector("input"), err = c.querySelector(".pa-err"); inp.focus();
     inp.oninput = () => { err.textContent = ""; };
-    c.querySelector('[data-a="mail"]').onclick = () => { const v = inp.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ err.textContent = "Digite um e-mail válido."; inp.focus(); return; } salva(valor, "email", v); pronto(valor, "email"); };
+    c.querySelector('[data-a="mail"]').onclick = () => { const v = inp.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ err.textContent = "Digite um e-mail válido."; inp.focus(); return; } if(os){ try{ os.User.addEmail(v); }catch(e){} paTag(os, x.id, valor); } salva(valor, "email", v); pronto(valor, "email"); };
     c.querySelector('[data-a="nao"]').onclick = fecha;
   };
   const form = () => {
@@ -2202,17 +2206,25 @@ function paAbre(x, aoMudar){
     inp.oninput = () => { const n = ler(); inp.value = n ? n.toLocaleString("pt-BR") : ""; err.textContent = ""; };
     inp.focus(); inp.select();
     const tira = c.querySelector('[data-a="tira"]');
-    if(tira) tira.onclick = () => { const a = paLer(); delete a[x.id]; paGrava(a); aoMudar(); fecha(); };
+    if(tira) tira.onclick = async () => { const a = paLer(); delete a[x.id]; paGrava(a); aoMudar(); fecha(); const os = await paOS(); if(os) paTag(os, x.id, null); };
     c.querySelector('[data-a="ativa"]').onclick = async () => {
       const v = ler();
       if(!v){ err.textContent = "Digite o valor que você quer pagar."; inp.focus(); return; }
       if(v >= o.preco){ err.textContent = `Escolha um valor abaixo de hoje (${brl(o.preco)}).`; inp.focus(); return; }
       if(v < o.preco*.3){ err.textContent = "Esse valor está baixo demais para este celular."; inp.focus(); return; }
-      if(ativo){ salva(v, ativo.canal, ativo.email); pronto(v, ativo.canal); return; }
-      if(!("Notification" in window) || paIOSsemApp()) return email(v);
+      const os = await paOS();
+      if(ativo){ if(os) await paTag(os, x.id, v); salva(v, ativo.canal, ativo.email); pronto(v, ativo.canal); return; }
+      if(!("Notification" in window) || paIOSsemApp()) return email(v, os);
+      if(os){
+        if(!os.Notifications.permission){ try{ await os.Notifications.requestPermission(); }catch(e){} }
+        if(os.Notifications.permission){ try{ await os.User.PushSubscription.optIn(); }catch(e){} await paTag(os, x.id, v); salva(v, "push"); pronto(v, "push"); }
+        else email(v, os);
+        return;
+      }
+      /* prévia: só simula */
       let perm = Notification.permission;
       if(perm === "default"){ try{ perm = await Notification.requestPermission(); }catch(e){ perm = "denied"; } }
-      if(perm === "granted"){ salva(v, "push"); pronto(v, "push"); } else email(v);
+      if(perm === "granted"){ salva(v, "push"); pronto(v, "push"); } else email(v, null);
     };
     inp.addEventListener("keydown", e=>{ if(e.key==="Enter") c.querySelector('[data-a="ativa"]').click(); });
   };

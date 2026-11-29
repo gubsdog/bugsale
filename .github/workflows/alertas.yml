@@ -1,0 +1,22 @@
+# Alertas de preço: avisa quem pediu quando a oferta de um celular chega ao valor escolhido
+name: Alertas de preço
+
+on:
+  push:
+    branches: [main]
+    paths: [data/celulares.json]
+
+permissions:
+  contents: read
+
+jobs:
+  alertas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Enviar alertas
+        env:
+          ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+        run: python3 scripts/alertas.py

@@ -17,6 +17,13 @@ DIST = os.path.join(ROOT, 'dist-preview' if PREVIEW else 'dist')
 # Só entra no site publicado, nunca na prévia do Claude.
 UMAMI_ID = '117b0358-ba33-4121-89e4-9978d6b4eec7'
 ANALYTICS = '' if PREVIEW or not UMAMI_ID else f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="bugsale.com.br,www.bugsale.com.br"></script>'
+# alertas de preço (OneSignal Web Push). Só no site publicado.
+ONESIGNAL_ID = '4b07910e-569d-46df-8be1-beafee8b0d5e'
+if ONESIGNAL_ID and not PREVIEW:
+    ANALYTICS += ('<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>'
+      '<script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async function(OneSignal){'
+      'await OneSignal.init({appId:"' + ONESIGNAL_ID + '",notifyButton:{enable:false},'
+      'promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:false}]}}});});</script>')
 
 cfg = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))
 SITE = cfg['site_url'].rstrip('/') + '/'
