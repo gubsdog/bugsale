@@ -2253,6 +2253,30 @@ function paAbre(x, aoMudar){
   };
   form();
 }
+/* "ver todas as lojas": janela ao lado do card (no celular, sobe de baixo), da mais barata para a mais cara */
+function ljAbre(btn){
+  document.querySelectorAll(".lj-fundo").forEach(n=>n.remove());
+  const card = btn.closest(".of-card"), fonte = card.querySelector(".of-lojas");
+  const nome = card.querySelector("h3").textContent, chips = [...card.querySelectorAll(".of-chips span")].slice(2).map(c=>c.textContent).join(" · ");
+  const f = document.createElement("div"); f.className = "lj-fundo";
+  f.innerHTML = `<div class="lj" role="dialog" aria-modal="true" aria-label="Todas as lojas do ${esc(nome)}"><button type="button" class="pa-x" aria-label="Fechar">×</button><b class="lj-t">Todas as lojas</b><span class="lj-s">${esc(nome)}${chips ? " · " + esc(chips) : ""}</span><div class="lj-l">${fonte.innerHTML}</div><small class="lj-n">Do menor para o maior preço. Preço à vista conferido na loja.</small></div>`;
+  document.body.appendChild(f);
+  const box = f.querySelector(".lj");
+  const posiciona = () => {
+    if(innerWidth <= 640){ box.style.cssText = ""; return; }
+    const r = card.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+    let left = r.right + 16; if(left + w > innerWidth - 16) left = r.left - w - 16; if(left < 16) left = Math.min(innerWidth - w - 16, r.left);
+    const top = Math.max(16 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr-h"))||64), Math.min(r.top, innerHeight - h - 16));
+    box.style.left = left + "px"; box.style.top = top + "px";
+  };
+  posiciona();
+  const fecha = () => { f.remove(); removeEventListener("scroll", fecha); removeEventListener("resize", posiciona); document.removeEventListener("keydown", tecla); btn.focus(); };
+  const tecla = e => { if(e.key==="Escape") fecha(); };
+  f.addEventListener("click", e=>{ if(e.target===f || e.target.closest(".pa-x")) fecha(); });
+  document.addEventListener("keydown", tecla); addEventListener("resize", posiciona);
+  if(innerWidth > 640) setTimeout(()=>addEventListener("scroll", fecha, {passive:true, once:true}), 50);
+  box.querySelector(".pa-x").focus();
+}
 function ofertasLista(){
   return Object.values(MQ_DATA.phones).map(p=>{
     const lista = ((p.ofertas||{}).lista||[]).filter(o=>o.loja && o.preco && o.url).slice().sort((a,b)=>a.preco-b.preco);
@@ -2384,7 +2408,7 @@ function renderOfertas(){
   const card = (x, i) => {
     const u = st.uso ? usoDe(st.uso) : null, v = u ? x.usos[st.uso] : 0;
     const selo = u ? `<span class="of-rk">#${i+1} em ${esc(u[1].toLowerCase())}</span>` : x.minimo ? `<span class="of-selo">⚡ Menor preço já visto</span>` : "";
-    const lojas = x.lista.map(o=>`<a${trk(o,x.p,"ofertas")} href="${esc(o.url)}" target="_blank" rel="sponsored noopener"><span>${esc(o.loja)}${(o.gb && o.gb!==x.melhor.gb) || (o.ram && x.melhor.ram && o.ram!==x.melhor.ram) ? ` <small class="of-outra">${esc([o.ram ? o.ram + " GB RAM" : null, gbTxt(o.gb)].filter(Boolean).join(" · "))}</small>` : ""}</span><b>${brl(o.preco)}</b></a>`).join("");
+    const lojas = x.lista.slice().sort((a,b)=>a.preco-b.preco).map(o=>`<a${trk(o,x.p,"ofertas")} href="${esc(o.url)}" target="_blank" rel="sponsored noopener"><span>${esc(o.loja)}${(o.gb && o.gb!==x.melhor.gb) || (o.ram && x.melhor.ram && o.ram!==x.melhor.ram) ? ` <small class="of-outra">${esc([o.ram ? o.ram + " GB RAM" : null, gbTxt(o.gb)].filter(Boolean).join(" · "))}</small>` : ""}</span><b>${brl(o.preco)}</b><em>Ver ↗</em></a>`).join("");
     return `<article class="of-card" id="of-${x.id}">
       <div class="of-img"><img src="${R}${x.p.catImg||x.p.cut}" alt="${esc(x.p.full)}" loading="lazy">${x.pct>0?`<span class="of-off">-${x.pct}%</span>`:""}${selo}</div>
       <div class="of-info">
@@ -2393,7 +2417,7 @@ function renderOfertas(){
         <div class="of-chips">${x.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>
         ${u ? `<div class="of-nota-b"><span>${u[3]}</span><i><b style="width:${Math.round(v*10)}%"></b></i><strong>${v.toFixed(1).replace(".",",")}</strong></div>` : ""}
         <div class="of-pr"><b>${brl(x.melhor.preco)}</b>${x.p.precoN?`<s>${brl(x.p.precoN)}</s>`:""}</div>
-        <span class="of-loja">Menor preço ${lojaPrep(x.melhor.loja)} <strong>${esc(x.melhor.loja)}</strong>${x.lista.length>1?` · <button type="button" class="of-ver" aria-expanded="false">ver ${x.lista.length} lojas</button>`:""}</span>
+        <span class="of-loja">Menor preço ${lojaPrep(x.melhor.loja)} <strong>${esc(x.melhor.loja)}</strong>${x.lista.length>1?` · <button type="button" class="of-ver" aria-haspopup="dialog">ver todas as lojas</button>`:""}</span>
         <div class="of-lojas" hidden>${lojas}</div>
         <div class="of-acts"><a class="of-btn"${trk(x.melhor,x.p,"ofertas")} href="${esc(x.melhor.url)}" target="_blank" rel="sponsored noopener">Ver oferta <i aria-hidden="true">↗</i></a>${PA_ON ? `<button type="button" class="of-sino${paTem(x.id) ? " on" : ""}" data-alerta="${x.id}">${ICO_SINO}<span>${paTem(x.id) ? "Alerta ativo" : "Ativar alerta"}</span></button>` : ""}</div>
       <button type="button" class="of-cmp" data-compare="${x.id}">Comparar com outro celular</button>
@@ -2419,7 +2443,7 @@ function renderOfertas(){
     $(".of-res").innerHTML = `<b>${l.length} ${l.length===1?"celular":"celulares"}</b> · preços pesquisados ${pesquisa ? "em " + dataHora(pesquisa) : "hoje"} na Amazon, no Mercado Livre e no Magalu`;
     tags();
     const av = $(".of-aviso"); av.hidden = !(st.ids && st.aviso); if(!av.hidden) av.innerHTML = st.aviso;
-    if(st.idsMatch){ const mc = document.getElementById("of-"+st.idsMatch); if(mc){ mc.classList.add("of-seu"); const lj = mc.querySelector(".of-lojas"), vb = mc.querySelector(".of-ver"); if(lj && vb){ lj.hidden = false; vb.textContent = "esconder lojas"; vb.setAttribute("aria-expanded","true"); } } }
+    if(st.idsMatch){ const mc = document.getElementById("of-"+st.idsMatch); if(mc){ mc.classList.add("of-seu"); } }
   };
 
   /* ---- pop-ups dos filtros ---- */
@@ -2501,7 +2525,7 @@ function renderOfertas(){
     const sino = e.target.closest(".of-sino");
     if(sino){ const x = todos.find(t=>t.id===sino.dataset.alerta); if(x) paAbre(x, ()=>{ const on = paTem(x.id); sino.classList.toggle("on", on); sino.querySelector("span").textContent = on ? "Alerta ativo" : "Ativar alerta"; }); return; }
     const v = e.target.closest(".of-ver");
-    if(v){ const box = v.closest(".of-info").querySelector(".of-lojas"); box.hidden = !box.hidden; v.setAttribute("aria-expanded", !box.hidden); v.textContent = box.hidden ? v.textContent.replace("esconder","ver") : "esconder lojas"; if(box.hidden) v.textContent = `ver ${box.children.length} lojas`; }
+    if(v){ ljAbre(v); return; }
   });
   desenha();
   if(veioDoGame) setTimeout(()=>$(".of-bar").scrollIntoView({behavior:"smooth", block:"start"}), 300);
