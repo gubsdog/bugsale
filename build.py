@@ -71,7 +71,7 @@ for m in CAT['modelos']:
         segOrig=m['segmento'], formato=m['formato'], br=br, sistema=e.get('sistema'), upd=e.get('atualizacoes_informadas'),
         chip=e.get('processador'), tela=dict(tec=t.get('tecnologia'), pol=t.get('diagonal_pol'), hz=t.get('frequencia_hz'), res=t.get('resolucao_px'), det=t.get('detalhes')),
         cams=cams.get('traseiras') or [], frontal=cams.get('frontal'), video=cams.get('video_traseiro'),
-        bat=e.get('bateria_mah'), carga=e.get('recarga_com_fio_w'), semfio=e.get('recarga_sem_fio'), peso=e.get('peso_g'),
+        batTeste=m.get('teste_bateria'), bat=e.get('bateria_mah'), carga=e.get('recarga_com_fio_w'), semfio=e.get('recarga_sem_fio'), peso=e.get('peso_g'),
         dim=e.get('dimensoes'), prot=e.get('protecao'), g5=e.get('rede_5g'), nfc=e.get('nfc'),
         ram=m.get('ram_gb_opcoes') or [], armaz=m.get('armazenamento_gb_opcoes') or sorted({v['armazenamento_gb'] for v in vs}), critica=crit,
         regFicha=m.get('regiao_ficha'), lanc=m.get('lancamento'), revisao=(m.get('revisao_tecnica') or {}).get('fonte_principal'),

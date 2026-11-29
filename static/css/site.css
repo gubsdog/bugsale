@@ -2820,3 +2820,56 @@ html.v2 .post-body .mt-game h2,.mt-game h2{margin:8px 0 !important;padding:0 !im
 html.v2 .post-body .mt-game p,.mt-game p{color:#fff !important;opacity:.92;font-size:15px !important;line-height:1.5 !important;margin:0 !important}
 .mt-game .of-g-txt{padding-bottom:16px}
 @media (max-width:640px){.mt-game .of-g-txt{max-width:none;padding-top:56px}.mt-game h2{font-size:22px !important}}
+
+/* gráfico de barras dos artigos */
+.mt-graf{margin:32px 0;padding:24px;border:1px solid var(--v-line);border-radius:16px;background:var(--v-surface)}
+.mt-graf figcaption{margin:0 0 16px}.mt-graf figcaption b{display:block;font:700 18px var(--body);color:var(--v-ink)}.mt-graf figcaption span{font-size:12px;color:var(--v-soft)}
+.mg-l{display:grid;grid-template-columns:152px 1fr 56px;align-items:center;gap:16px;padding:8px 0}
+.mg-n b{display:block;font-size:14px;color:var(--v-ink)}.mg-n small{font-size:12px;color:var(--v-soft)}
+.mg-b{height:16px;border-radius:999px;background:color-mix(in srgb,var(--v-ink) 7%,transparent);overflow:hidden}
+.mg-b i{display:block;height:100%;border-radius:999px;background:var(--v-gold)}
+.mg-v{font:700 15px var(--body);color:var(--v-ink);text-align:right}
+@media (max-width:640px){.mt-graf{padding:16px}.mg-l{grid-template-columns:104px 1fr 48px;gap:8px}.mg-n b{font-size:13px}}
+/* banner do game no artigo: texto largo, personagens pequenos no canto */
+.mt-game .of-g-txt{max-width:none}
+.mt-game{min-height:0 !important;padding:24px 32px 32px !important}
+.mt-game::after{height:32px !important}
+.mt-game .of-chars{bottom:32px !important}.mt-game .of-chars img{height:60px !important}.mt-game .of-chars img:last-child{height:44px !important}
+.mt-game .of-g-acts{margin-top:16px}
+.mt-game .of-g-txt{padding-bottom:8px !important}
+/* comparador: fonte da duração */
+.cp-fonte{display:block;font-size:11px;color:var(--v-soft);font-weight:400;margin-top:2px}
+/* slide da home */
+.hb{position:relative;margin-top:24px;border-radius:24px;overflow:hidden}
+.hb-trilho{display:flex;transition:transform .5s ease}
+.hb-i{flex:0 0 100%;margin-top:0 !important;box-sizing:border-box}
+.hb-dots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.hb-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(11,11,13,.28);cursor:pointer;transition:width .2s}
+.hb-dots button[aria-current="true"]{width:24px;background:#0B0B0D}
+.so-mob{display:none}
+.gm3{position:relative;display:flex;align-items:center;min-height:200px;padding:0 40px;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff !important;background:var(--v-purple,#7C5CFF)}
+.gm3::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.6px);background-size:16px 16px;pointer-events:none}
+.gm3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32px;background:rgba(0,0,0,.18)}
+.gm3-txt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:520px;padding:32px 0}
+.gm3-t{font:700 30px/1.15 var(--display);letter-spacing:-.025em;color:#fff}
+.gm3-d{font-size:16px;line-height:1.5;opacity:.92}
+.gm3-btn{margin-top:8px;padding:12px 24px;border-radius:999px;background:var(--v-gold);color:#141416;font:700 15px/1 var(--body)}
+.gm3 .of-chars{position:absolute;right:48px;bottom:32px;z-index:2;display:flex;align-items:flex-end;gap:16px}
+.gm3 .of-chars img{height:120px;width:auto;image-rendering:pixelated}.gm3 .of-chars img:last-child{height:84px}
+@media (prefers-reduced-motion:reduce){.hb-trilho{transition:none}}
+@media (max-width:640px){
+  .so-desk{display:none}.so-mob{display:inline}
+  .hb .cmp3{min-height:152px;padding:0 0 0 20px}
+  .hb .cmp3-d{display:none}
+  .hb .cmp3-t{font-size:19px}
+  .hb .cmp3-txt{max-width:64%;gap:8px;padding:20px 0 28px}
+  .hb .cmp3-art{right:-16px;bottom:-24px;width:136px;height:160px}
+  .hb .cmp3-art img{height:112px}.hb .cmp3-art .f1{top:36px}.hb .cmp3-art .f2{top:28px}
+  .hb .cmp3-vs{width:32px;height:32px;font-size:12px;border-width:2px}
+  .gm3{min-height:152px;padding:0 20px}
+  .gm3-d,.gm3 .of-k{display:none}
+  .gm3-t{font-size:19px}.gm3-txt{max-width:62%;padding:20px 0 28px}
+  .gm3-btn{padding:10px 16px;font-size:14px}
+  .gm3 .of-chars{right:16px;bottom:32px;gap:8px}.gm3 .of-chars img{height:64px}.gm3 .of-chars img:last-child{height:44px}
+  .gm3::after{height:32px}
+}

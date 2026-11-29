@@ -1435,33 +1435,33 @@
      ]
     },
     {
-     "tabela": {
-      "titulo": "Bateria x horas no mesmo teste (navegação contínua, Tom's Guide)",
-      "cols": [
-       "Celular",
-       "Bateria",
-       "Durou"
-      ],
-      "linhas": [
+     "grafico": {
+      "titulo": "Quanto cada um durou no mesmo teste",
+      "sub": "Navegação contínua, Tom's Guide. Embaixo do nome, o tamanho da bateria.",
+      "itens": [
+       [
+        "OnePlus 15",
+        "7.300 mAh",
+        25.22,
+        "25h13"
+       ],
        [
         "iPhone 17 Pro Max",
         "5.088 mAh",
+        17.9,
         "17h54"
        ],
        [
         "Galaxy S26 Ultra",
         "5.000 mAh",
+        16.17,
         "16h10"
        ],
        [
         "Pixel 10 Pro XL",
         "5.200 mAh",
+        14.33,
         "14h20"
-       ],
-       [
-        "OnePlus 15",
-        "7.300 mAh",
-        "25h13"
        ]
       ]
      }

@@ -3859,6 +3859,12 @@
     "preco_brl": 11499.0,
     "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s26-ultra",
     "observacao": null
+   },
+   "teste_bateria": {
+    "horas": 16.2,
+    "fonte": "Tom's Guide (navegação contínua)",
+    "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s26-ultra-battery-life-tested-heres-how-it-stacks-up-to-iphone-17-pro-max-and-more",
+    "texto": "16h10"
    }
   },
   {
@@ -9714,7 +9720,7 @@
       }
      ]
     },
-    "bateria_mah": 3962,
+    "bateria_mah": 3692,
     "recarga_com_fio_w": null,
     "recarga_sem_fio": "25W e Sim",
     "peso_g": 177,
@@ -9901,6 +9907,12 @@
     "preco_brl": 7999.0,
     "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-17",
     "observacao": null
+   },
+   "teste_bateria": {
+    "horas": 15.0,
+    "fonte": "GSMArena (uso ativo)",
+    "url": "https://m.gsmarena.com/apple_iphone_17-review-2886p3.php",
+    "texto": "15h"
    }
   },
   {
@@ -10417,6 +10429,12 @@
     "preco_brl": 12499.0,
     "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-17-pro-max",
     "observacao": null
+   },
+   "teste_bateria": {
+    "horas": 17.9,
+    "fonte": "Tom's Guide (navegação contínua)",
+    "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s26-ultra-battery-life-tested-heres-how-it-stacks-up-to-iphone-17-pro-max-and-more",
+    "texto": "17h54"
    }
   },
   {

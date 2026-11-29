@@ -423,16 +423,22 @@ function renderHome(){
   const ofs = melhoresOfertas(6);
   main.classList.add("h2");
   main.innerHTML = `
-    <a class="cmp3" href="${R}comparador.html" aria-label="Abrir o comparador de celulares">
-      <span class="cmp3-txt"><b class="cmp3-t">Em dúvida entre dois celulares?</b><span class="cmp3-d">Coloque lado a lado ficha, preço de hoje e quanto tempo cada um recebe atualização.</span><span class="cmp3-btn">Comparar agora <i aria-hidden="true">→</i></span></span>
+    <div class="hb" aria-roledescription="carrossel" aria-label="Destaques da Bugsale"><div class="hb-trilho">
+    <a class="cmp3 hb-i" href="${R}comparador.html" aria-label="Abrir o comparador de celulares">
+      <span class="cmp3-txt"><b class="cmp3-t"><span class="so-desk">Em dúvida entre dois celulares?</span><span class="so-mob">Compare os dois modelos que mais combinam com você</span></b><span class="cmp3-d">Coloque lado a lado ficha, preço de hoje e quanto tempo cada um recebe atualização.</span><span class="cmp3-btn">Comparar agora <i aria-hidden="true">→</i></span></span>
       <span class="cmp3-art" aria-hidden="true"><img class="f1" src="${R}img/cat/samsung-galaxy-s26-ultra.webp" alt=""><img class="f2" src="${R}img/cat/apple-iphone-17.webp" alt=""><span class="cmp3-vs">VS</span></span>
     </a>
+    <a class="gm3 hb-i" href="#celular-ideal" data-game-abre aria-label="Abrir o game Celular ideal">
+      <span class="gm3-txt"><span class="of-k">Game · 1 minuto</span><b class="gm3-t">Qual celular combina com você?</b><span class="gm3-d">Responda perguntas rápidas sobre o seu dia a dia e descubra o seu match, com as ofertas dele.</span><span class="gm3-btn"><span class="so-desk">Descobrir meu celular →</span><span class="so-mob">Jogar agora →</span></span></span>
+      <span class="of-chars" aria-hidden="true"><img src="${R}img/game/menina.webp" alt=""><img src="${R}img/game/menino.webp" alt=""><img src="${R}img/game/besouro.webp" alt=""></span>
+    </a></div><div class="hb-dots"><button type="button" aria-label="Banner do comparador" aria-current="true"></button><button type="button" aria-label="Banner do game"></button></div></div>
     <section class="h-top" aria-label="Destaques">${first ? heroHTML2(first) : ""}<div class="h-lados">${lado.map(ladoHTML2).join("")}</div></section>
     ${recentes.length ? `<h2 class="h-sec">Mais recentes</h2><div class="h-grid">${recentes.map(recenteHTML2).join("")}</div>` : ""}
     <h2 class="h-sec">Melhores ofertas</h2>
     <section class="h-ofertas o3-grade"><div class="o3-lista">${ofs.map(ofertaCard2).join("")}</div>
       ${(()=>{ const d = ofs.map(x=>x.p.ofertas.pesquisa).filter(Boolean).sort().pop(); return `<small class="o2-nota">Preços pesquisados${d ? ` em ${dataHora(d)}` : ""}.</small>`; })()}
     </section>`;
+  hbIniciar(main.querySelector(".hb"));
   main.querySelectorAll(".locked").forEach(c=>{
     const go = ()=>{ const ch = c.querySelector(".chip2"); if(!ch) return; ch.classList.remove("shine"); void ch.offsetWidth; ch.classList.add("shine"); };
     c.addEventListener("click", e=>{ if(!e.target.closest(".prev2")) go(); });
@@ -832,11 +838,11 @@ function renderArticle(){
         </div></section>`;
     };
     const blocoHTML = (k, i) => k.h ? `<h2>${esc(k.h)}</h2>` : k.p ? pars(k.p) : k.item ? itemHTML(k.item, i) : k.lista ? `<ul>${k.lista.map(t=>`<li>${inl(t)}</li>`).join("")}</ul>`
+      : k.grafico ? (g => { const mx = Math.max(...g.itens.map(t=>t[2])); return `<figure class="mt-graf"><figcaption><b>${esc(g.titulo)}</b>${g.sub ? `<span>${esc(g.sub)}</span>` : ""}</figcaption>${g.itens.map(t=>`<div class="mg-l"><span class="mg-n"><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span><span class="mg-b"><i style="width:${(t[2]/mx*100).toFixed(1)}%"></i></span><span class="mg-v">${esc(t[3])}</span></div>`).join("")}</figure>`; })(k.grafico)
       : k.game ? `<section class="of-game mt-game" aria-label="Celular ideal"><div class="of-g-txt"><span class="of-k">${esc(k.game[0])}</span><h2>${esc(k.game[1])}</h2><p>${inl(k.game[2])}</p><div class="of-g-acts"><button type="button" class="of-g-btn" data-game-abre>${esc(k.game[3]||"Descobrir meu celular →")}</button></div></div><span class="of-chars" aria-hidden="true"><img src="${R}img/game/menina.webp" alt=""><img src="${R}img/game/menino.webp" alt=""><img src="${R}img/game/besouro.webp" alt=""></span></section>`
       : k.destaque ? `<aside class="mt-dest"><span class="kicker">${esc(k.destaque[0])}</span><p>${inl(k.destaque[1])}</p></aside>`
       : k.tabela ? `<div class="ficha mt-tab"><h3>${esc(k.tabela.titulo||"")}</h3><div class="fc-wrap"><table><thead><tr>${k.tabela.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${k.tabela.linhas.map(r=>`<tr>${r.map((x,j)=>j?`<td>${inl(x)}</td>`:`<th>${inl(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></div>` : "";
     let n = 0; const corpo = (S.blocos||[]).map(k=>blocoHTML(k, k.item ? n++ : 0)).join("");
-    document.addEventListener("click", e=>{ if(e.target.closest("[data-game-abre]")) gameAbre(true); });
     const kick = a.tipo==="noticia" ? (a.cat==="Curiosidade" ? "Curiosidade" : "Notícia") : (a.cat || "Guia");
     main.innerHTML = `
   <article class="post post-mt post-${a.tipo}">
@@ -1433,7 +1439,7 @@ function renderComparador(){
     ["Tela", c=>[c.tela.pol ? String(c.tela.pol).replace(".",",")+"\"" : "", c.tela.tec, c.tela.res].filter(Boolean).join(" · "), (c,n)=>n.tela],
     ["Taxa de atualização", c=>c.tela.hz ? c.tela.hz+" Hz" : "60 Hz", c=>c.tela.hz || 60], ["Processador", c=>c.chip, (c,n)=>+n.desempenho.toFixed(1)], ["Memória RAM", c=>c.ram.length ? c.ram.join(" ou ")+" GB" : "—", c=>c.ram.length ? Math.max(...c.ram) : null],
     ["Armazenamento", c=>c.armaz.map(g=>g>=1000 ? (g/1000)+" TB" : g+" GB").join(", "), c=>c.armaz.length ? Math.max(...c.armaz) : null], ["Câmeras traseiras", c=>c.cams.join("<br>"), (c,n)=>n.camera], ["Câmera frontal", c=>c.frontal],
-    ["Vídeo", c=>c.video], ["Bateria", c=>c.bat ? c.bat.toLocaleString("pt-BR")+" mAh" : "—", c=>c.bat || null], ["Carregamento", c=>[c.carga ? c.carga+" W com fio" : "", c.semfio && !/^Não/.test(c.semfio) ? c.semfio+" sem fio" : ""].filter(Boolean).join(" · ") || "—", c=>c.carga || null],
+    ["Vídeo", c=>c.video], ["Bateria", c=>c.bat ? c.bat.toLocaleString("pt-BR")+" mAh" : "—", c=>c.bat || null], ["Duração da bateria", c=>c.batTeste ? `${esc(c.batTeste.texto || String(c.batTeste.horas).replace(".",",") + " h")} no teste<small class="cp-fonte">${esc(c.batTeste.fonte)}</small>` : c.bat ? `≈ ${gDiasTxt(gDias(c))} de uso<small class="cp-fonte">estimativa Bugsale, sem teste publicado</small>` : "—", c=>null],   /* testes de fontes diferentes não se comparam: sem destaque */ ["Carregamento", c=>[c.carga ? c.carga+" W com fio" : "", c.semfio && !/^Não/.test(c.semfio) ? c.semfio+" sem fio" : ""].filter(Boolean).join(" · ") || "—", c=>c.carga || null],
     ["Resistência", c=>c.prot || "—"], ["Peso", c=>c.peso ? c.peso+" g" : "—", c=>c.peso ? -c.peso : null], ["Sistema", c=>c.sistema], ["Atualizações", c=>c.upd || (c.marca==="Apple" ? "Sem prazo oficial (costuma ser de 5 a 7 anos)" : "Não informado"), (c,n)=>c.upd || c.marca==="Apple" ? +n.atualizacoes.toFixed(1) : null],
     ["5G", c=>c.g5 ? "Sim" : "Não", c=>c.g5 ? 1 : 0], ["NFC", c=>c.nfc || "—"], ["Venda no Brasil", c=>c.br ? "Confirmada" : "Não confirmada"]];
   const draw = () => {
@@ -1960,6 +1966,21 @@ function gameAlt(x, ref, tipo, w){
         : c.marca!==ref.c.marca ? "Outra marca com um conjunto parecido." : "Outra opção para colocar lado a lado.";
   return `<button type="button" class="gm-alt" data-gm-ver="${c.id}">${catImg(c)}<div><span class="k">${k}</span><b>${esc(c.nome)}</b><span class="p">${preco}</span><p>${p}</p></div></button>`;
 }
+/* slide de banners da home: troca a cada 5 s, pausa com o mouse em cima ou com foco */
+function hbIniciar(hb){
+  if(!hb) return;
+  const tr = hb.querySelector(".hb-trilho"), dots = [...hb.querySelectorAll(".hb-dots button")], n = dots.length;
+  let i = 0, t = null;
+  const vai = k => { i = (k + n) % n; tr.style.transform = `translateX(${-i*100}%)`; dots.forEach((d,j)=>d.setAttribute("aria-current", j===i ? "true" : "false")); hb.querySelectorAll(".hb-i").forEach((el,j)=>{ el.tabIndex = j===i ? 0 : -1; el.setAttribute("aria-hidden", j===i ? "false" : "true"); }); };
+  const roda = () => { clearInterval(t); t = setInterval(()=>vai(i+1), 5000); };
+  dots.forEach((d,j)=>d.onclick = ()=>{ vai(j); roda(); });
+  hb.addEventListener("mouseenter", ()=>clearInterval(t)); hb.addEventListener("mouseleave", roda);
+  hb.addEventListener("focusin", ()=>clearInterval(t)); hb.addEventListener("focusout", roda);
+  let x0 = null; tr.addEventListener("touchstart", e=>{ x0 = e.touches[0].clientX; }, {passive:true});
+  tr.addEventListener("touchend", e=>{ if(x0===null) return; const dx = e.changedTouches[0].clientX - x0; if(Math.abs(dx) > 40){ vai(i + (dx < 0 ? 1 : -1)); roda(); } x0 = null; });
+  vai(0); roda();
+}
+document.addEventListener("click", e=>{ const g = e.target.closest("[data-game-abre]"); if(g){ e.preventDefault(); gameAbre(true); } });
 function gameAbre(forcar){
   if(document.querySelector(".gm-fundo")) return;
   if(!document.documentElement.classList.contains("v2")){ location.href = R + "index.html#celular-ideal"; return; }
