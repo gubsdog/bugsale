@@ -832,9 +832,11 @@ function renderArticle(){
         </div></section>`;
     };
     const blocoHTML = (k, i) => k.h ? `<h2>${esc(k.h)}</h2>` : k.p ? pars(k.p) : k.item ? itemHTML(k.item, i) : k.lista ? `<ul>${k.lista.map(t=>`<li>${inl(t)}</li>`).join("")}</ul>`
+      : k.game ? `<section class="of-game mt-game" aria-label="Celular ideal"><div class="of-g-txt"><span class="of-k">${esc(k.game[0])}</span><h2>${esc(k.game[1])}</h2><p>${inl(k.game[2])}</p><div class="of-g-acts"><button type="button" class="of-g-btn" data-game-abre>${esc(k.game[3]||"Descobrir meu celular →")}</button></div></div><span class="of-chars" aria-hidden="true"><img src="${R}img/game/menina.webp" alt=""><img src="${R}img/game/menino.webp" alt=""><img src="${R}img/game/besouro.webp" alt=""></span></section>`
       : k.destaque ? `<aside class="mt-dest"><span class="kicker">${esc(k.destaque[0])}</span><p>${inl(k.destaque[1])}</p></aside>`
       : k.tabela ? `<div class="ficha mt-tab"><h3>${esc(k.tabela.titulo||"")}</h3><div class="fc-wrap"><table><thead><tr>${k.tabela.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${k.tabela.linhas.map(r=>`<tr>${r.map((x,j)=>j?`<td>${inl(x)}</td>`:`<th>${inl(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></div>` : "";
     let n = 0; const corpo = (S.blocos||[]).map(k=>blocoHTML(k, k.item ? n++ : 0)).join("");
+    document.addEventListener("click", e=>{ if(e.target.closest("[data-game-abre]")) gameAbre(true); });
     const kick = a.tipo==="noticia" ? (a.cat==="Curiosidade" ? "Curiosidade" : "Notícia") : (a.cat || "Guia");
     main.innerHTML = `
   <article class="post post-mt post-${a.tipo}">

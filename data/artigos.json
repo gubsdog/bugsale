@@ -1486,9 +1486,23 @@
      ]
     },
     {
-     "destaque": [
+     "h": "Como saber qual celular aguenta mais, antes de comprar"
+    },
+    {
+     "lista": [
+      "**Compare horas, não mAh.** Procure o resultado de teste de bateria em horas, e só compare números do mesmo teste (o mesmo site ou canal), porque cada um mede de um jeito.",
+      "**Olhe o processador.** Chips mais novos costumam gastar menos. Entre celulares parecidos, o de processador mais recente geralmente vai mais longe com a mesma bateria.",
+      "**Considere o sistema.** iPhones aproveitam bem baterias menores. No Android, a otimização muda de marca para marca, então vale ver o teste do modelo exato.",
+      "**Veja a tela.** Tela maior e mais brilhante gasta mais. Se for um celular de tela grande, ele precisa de bateria maior para durar o mesmo.",
+      "**Use o mAh só como desempate.** Ele ajuda a comparar celulares da mesma marca, com o mesmo processador e o mesmo tamanho de tela."
+     ]
+    },
+    {
+     "game": [
       "Na Bugsale",
-      "No game Celular ideal, a gente não escolhe o celular pelo maior mAh. Estimamos quantos dias a bateria dura no uso real, levando em conta o processador, o sistema e o tamanho da tela, e comparamos com o que você disse que precisa."
+      "Descubra o celular que aguenta o seu dia",
+      "No game Celular ideal, a gente não escolhe o celular pelo maior mAh. Estimamos quantos dias a bateria dura no uso real, levando em conta o processador, o sistema e o tamanho da tela, e comparamos com o que você disse que precisa.",
+      "Jogar agora →"
      ]
     }
    ],

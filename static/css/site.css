@@ -2814,3 +2814,9 @@ html[data-theme="dark"] .of-tag{color:#CFC3FF}
 .of-bar::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;background:var(--v-bg);z-index:-1}
 .of-bar.fixa::before{border-bottom:1px solid var(--v-line)}
 html:has(.of-bar),body:has(.of-bar){overflow-x:clip}
+.mt-game{margin:40px 0}
+.mt-game .of-g-txt{max-width:56%}
+html.v2 .post-body .mt-game h2,.mt-game h2{margin:8px 0 !important;padding:0 !important;color:#fff !important;font:800 26px/1.15 var(--body) !important;border:0 !important}
+html.v2 .post-body .mt-game p,.mt-game p{color:#fff !important;opacity:.92;font-size:15px !important;line-height:1.5 !important;margin:0 !important}
+.mt-game .of-g-txt{padding-bottom:16px}
+@media (max-width:640px){.mt-game .of-g-txt{max-width:none;padding-top:56px}.mt-game h2{font-size:22px !important}}
