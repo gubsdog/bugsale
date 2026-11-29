@@ -2928,3 +2928,37 @@ html.v2 .post-body .mt-game p,.mt-game p{color:#fff !important;opacity:.92;font-
 @media (min-width:641px){.cp-slot .cp-foto{flex:1;justify-content:flex-start}.cp-slot .cp-foto .cp-of{margin-top:auto}}
 .cp-of{height:40px;padding:0 16px;border:1px solid transparent}
 .cp-of-sem{border-color:var(--v-line)}
+/* página inicial: seu match, atalhos, bug do dia, caiu de preço */
+.hm-meu{display:flex;align-items:center;gap:12px;margin-top:16px;padding:8px 16px 8px 8px;border-radius:16px;background:color-mix(in srgb,var(--v-purple) 12%,var(--v-surface));color:var(--v-ink);text-decoration:none;min-height:56px}
+.hm-meu-img img{width:36px;height:44px;object-fit:contain}
+.hm-meu small{display:block;font-size:11px;color:var(--v-purple);font-weight:700;letter-spacing:.06em;text-transform:uppercase}.hm-meu b{font-size:15px}
+.hm-meu-p{margin-left:auto;font:700 14px var(--body);white-space:nowrap}
+.hm-at{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hm-at a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--v-line);background:var(--v-surface);color:var(--v-ink);font:600 14px var(--body);text-decoration:none;white-space:nowrap}
+.hm-at a:hover{border-color:var(--v-ink)}
+.hm-at .hm-at-todas{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px}
+.hm-bug{display:grid;grid-template-columns:120px minmax(0,1fr) auto;align-items:center;gap:24px;margin-top:16px;padding:16px 24px 16px 16px;border-radius:24px;background:#141416;color:#F4F4F1 !important;text-decoration:none;border:1px solid color-mix(in srgb,var(--v-gold) 45%,transparent)}
+.hm-bug-img{display:block;height:120px;border-radius:16px;background:radial-gradient(circle at 50% 60%,rgba(212,175,90,.28),transparent 70%)}
+.hm-bug-img img{width:100%;height:100%;object-fit:contain}
+.hm-bug-k{display:block;font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--v-gold);margin-bottom:4px}
+.hm-bug-txt b{display:block;font:700 22px/1.2 var(--body);color:#F4F4F1}.hm-bug-txt small{display:block;font-size:12px;color:#A8A8B3;margin-top:2px}
+.hm-bug-p{display:flex;align-items:baseline;gap:8px;margin-top:8px;flex-wrap:wrap}.hm-bug-p strong{font:800 26px var(--body);color:#fff}.hm-bug-p s{font-size:13px;color:#8A8A94}
+.hm-bug-p em{font-style:normal;font:700 12px var(--body);color:#fff;background:#E5383B;border-radius:8px;padding:2px 8px}
+.hm-bug-l{display:block;font-size:12px;color:#A8A8B3;margin-top:2px}
+.hm-bug-btn{padding:12px 24px;border-radius:999px;background:var(--v-gold);color:#141416;font:700 15px var(--body);white-space:nowrap}
+.hm-caiu-h{margin:40px 0 16px}
+.hm-caiu-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hm-cq{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px solid var(--v-line);background:var(--v-surface);color:var(--v-ink);text-decoration:none;min-width:0}
+.hm-cq-img{flex:0 0 48px;height:60px}.hm-cq-img img{width:100%;height:100%;object-fit:contain}
+.hm-cq-t{min-width:0}.hm-cq-t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-cq-t span{display:block;font:700 15px var(--body)}.hm-cq-t em{font-style:normal;color:#E5383B;font-size:13px}.hm-cq-t small{font-size:12px;color:var(--v-soft)}
+@media (max-width:640px){
+  .hm-at{flex-wrap:nowrap;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .hm-at::-webkit-scrollbar{display:none}.hm-at a{scroll-snap-align:start;min-height:44px}
+  .hm-bug{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px;border-radius:20px}
+  .hm-bug-img{height:104px}.hm-bug-txt b{font-size:17px}.hm-bug-p strong{font-size:22px}
+  .hm-bug-btn{grid-column:1/-1;text-align:center;padding:12px;min-height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+  .hm-caiu-l{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .hm-caiu-l::-webkit-scrollbar{display:none}.hm-cq{flex:0 0 72%;scroll-snap-align:start}
+  .hm-meu{margin-top:12px}
+}

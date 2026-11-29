@@ -413,6 +413,32 @@ function ofertaLinha2({p,o}){
     <div class="o2-txt"><b>${esc(p.full)}</b><span>${esc(PERFIL_CURTO[p.id] || "")}</span><small>${brl(o.preco)} ${lojaPrep(o.loja)} ${esc(o.loja)}${versaoTxt(o) ? ` · ${esc(versaoTxt(o))}` : ""}</small></div>
     <a class="o2-btn"${trk(o,p,"lista")} href="${esc(o.url)}" target="_blank" rel="sponsored nofollow noopener">Ver oferta</a></div>`;
 }
+/* página inicial: seu match, atalhos, bug do dia e quedas de preço */
+function homeTopo(){
+  const L = Object.values(MQ_DATA.phones).filter(p=>p.ofertas && p.ofertas.lista && p.ofertas.lista.length).map(p=>{
+    const o = p.ofertas.lista.slice().sort((a,b)=>a.preco-b.preco)[0];
+    const pct = p.precoN ? Math.round((1 - o.preco/p.precoN)*100) : 0;
+    /* "caiu de preço": compara com a melhor oferta de ~7 dias atrás, só se for a MESMA versão (armazenamento e RAM) */
+    const w = p.semana, mesma = w && w.gb === o.gb && (!w.ram || !o.ram || w.ram === o.ram);
+    return {p, o, pct, queda: mesma && o.preco < w.preco ? Math.round((1 - o.preco/w.preco)*100) : 0, ant: w ? w.preco : null};
+  });
+  const fotoP = p => p.catImg ? `<img src="${R}${p.catImg}" alt="" loading="lazy">` : p.cut ? `<img src="${R}${p.cut}" alt="" loading="lazy">` : "";
+  const vers = o => [o.ram ? o.ram + " GB RAM" : null, o.gb ? (o.gb>=1000 ? o.gb/1000 + " TB" : o.gb + " GB") : null].filter(Boolean).join(" · ");
+  const pesq = L.map(x=>x.p.ofertas.pesquisa).filter(Boolean).sort().pop();
+  const bug = L.slice().sort((a,b)=>b.pct-a.pct)[0];
+  const quedas = L.filter(x=>x.queda >= 3).sort((a,b)=>b.queda-a.queda).slice(0,4);
+  const R_ = R + "ofertas.html";
+  const atalhos = [["Até R$ 1.000","?max=1000&ord=menor"],["Até R$ 2.000","?max=2000"],["Melhor câmera","?uso=foto"],["Bateria que dura","?uso=bateria"],["Para jogos","?uso=jogos"],["iPhone","?marca=Apple"]];
+  let meu = ""; try{ const g = gLer(); if(g && g.r){ const m = gameCalcula(g.r).match.c, q = catP(m), of = q && q.ofertas && q.ofertas.lista && q.ofertas.lista.length ? Math.min(...q.ofertas.lista.map(o=>o.preco)) : null;
+    meu = `<a class="hm-meu" href="${R_}?match"><span class="hm-meu-img">${catImg(m)}</span><span><small>Seu match no game</small><b>${esc(m.nome)}</b></span><span class="hm-meu-p">${of ? "hoje " + brl(of) : "ver parecidos"} →</span></a>`; } }catch(e){}
+  return `${meu}<nav class="hm-at" aria-label="Atalhos de ofertas">${atalhos.map(([t,q])=>`<a href="${R_}${q}">${esc(t)}</a>`).join("")}<a class="hm-at-todas" href="${R_}">Todas as ofertas →</a></nav>
+  ${bug ? `<a class="hm-bug"${trk(bug.o, bug.p, "bug-do-dia")} href="${esc(bug.o.url)}" target="_blank" rel="sponsored nofollow noopener">
+    <span class="hm-bug-img">${fotoP(bug.p)}</span>
+    <span class="hm-bug-txt"><span class="hm-bug-k">🐞 Bug do dia</span><b>${esc(bug.p.full || bug.p.nome)}</b><small>${esc(vers(bug.o))}</small>
+      <span class="hm-bug-p"><strong>${brl(bug.o.preco)}</strong>${bug.p.precoN ? `<s>${brl(bug.p.precoN)}</s><em>-${bug.pct}%</em>` : ""}</span><span class="hm-bug-l">${lojaPrep(bug.o.loja)} ${esc(bug.o.loja)}${pesq ? ` · conferido ${dataHora(pesq)}` : ""}</span></span>
+    <span class="hm-bug-btn">Ver oferta ↗</span></a>` : ""}
+  ${quedas.length ? `<section class="hm-caiu" aria-label="Caiu de preço"><h2 class="h-sec hm-caiu-h">Caiu de preço</h2><div class="hm-caiu-l">${quedas.map(x=>`<a class="hm-cq" href="${R_}#of-${esc(x.p.id)}"><span class="hm-cq-img">${fotoP(x.p)}</span><span class="hm-cq-t"><b>${esc(x.p.nome)}</b><span><em>▼ ${x.queda}%</em> ${brl(x.o.preco)}</span><small>${x.p.semana && x.p.semana.data ? "em " + x.p.semana.data.slice(8,10) + "/" + x.p.semana.data.slice(5,7) : "antes"} <s>${brl(x.ant)}</s></small></span></a>`).join("")}</div></section>` : ""}`;
+}
 function renderHome(){
   const main = document.getElementById("content");
   const arts = publicados().sort(porData);
@@ -432,6 +458,7 @@ function renderHome(){
       <span class="gm3-txt"><span class="of-k">Game · 1 minuto</span><b class="gm3-t">Qual celular combina com você?</b><span class="gm3-d">Responda perguntas rápidas sobre o seu dia a dia e descubra o seu match, com as ofertas dele.</span><span class="gm3-btn"><span class="so-desk">Descobrir meu celular →</span><span class="so-mob">Jogar agora →</span></span></span>
       <span class="of-chars" aria-hidden="true"><img src="${R}img/game/menina.webp" alt=""><img src="${R}img/game/menino.webp" alt=""><img src="${R}img/game/besouro.webp" alt=""></span>
     </a></div><div class="hb-dots"><button type="button" aria-label="Banner do comparador" aria-current="true"></button><button type="button" aria-label="Banner do game"></button></div></div>
+    ${homeTopo()}
     <section class="h-top" aria-label="Destaques">${first ? heroHTML2(first) : ""}<div class="h-lados">${lado.map(ladoHTML2).join("")}</div></section>
     ${recentes.length ? `<h2 class="h-sec">Mais recentes</h2><div class="h-grid">${recentes.map(recenteHTML2).join("")}</div>` : ""}
     <h2 class="h-sec">Melhores ofertas</h2>
@@ -2340,6 +2367,11 @@ function renderOfertas(){
   const marcas = [...new Set(todos.map(x=>x.marca))];
   const maxP = Math.ceil(Math.max(...todos.map(x=>x.melhor.preco))/500)*500;
   const st = {seg:[], marca:[], uso:null, min:0, max:maxP, ord:"desconto", ids:null, idsNome:""};
+  { const q = new URLSearchParams(location.search);   /* atalhos da página inicial: ?max=1000, ?uso=foto, ?marca=Apple, ?ord=menor */
+    if(+q.get("max")) st.max = Math.min(maxP, +q.get("max"));
+    if(q.get("uso") && OF_USOS.some(u=>u[0]===q.get("uso"))) st.uso = q.get("uso");
+    if(q.get("marca")) st.marca = q.get("marca").split(",");
+    if(["menor","maior","desconto"].includes(q.get("ord"))) st.ord = q.get("ord"); }
   const pesquisa = todos.map(x=>(x.p.ofertas||{}).pesquisa).filter(Boolean).sort().pop();
   const segN = k => (OF_SEGS.find(s=>s[0]===k)||[,""])[1];
 

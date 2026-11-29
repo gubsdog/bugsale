@@ -103,6 +103,27 @@ def afiliado(url):
 
 # ---------- js/data.js (usado pelas páginas) ----------
 phones = {}
+# ofertas de ~7 dias atrás (do histórico do git), para comparar preço da MESMA versão (armazenamento e RAM)
+def _semana():
+    """Melhor oferta de cada celular na pesquisa mais antiga dos últimos 7 dias que já registra a versão (gb)."""
+    import subprocess
+    try:
+        revs = subprocess.check_output(['git', 'rev-list', '--since=7.days', '--reverse', 'HEAD', '--', 'data/celulares.json'], cwd=ROOT, text=True).split()
+    except Exception:
+        return {}
+    for rev in revs[:-1]:                       # a última é a pesquisa de agora
+        try: velho = json.loads(subprocess.check_output(['git', 'show', f'{rev}:data/celulares.json'], cwd=ROOT, text=True))
+        except Exception: continue
+        out = {}
+        for v in velho:
+            l = [x for x in (v.get('ofertas') or {}).get('lista', []) if x.get('preco') and x.get('gb')]
+            if l:
+                m = min(l, key=lambda x: x['preco'])
+                out[v['id']] = dict(preco=m['preco'], gb=m['gb'], ram=m.get('ram'), data=(v.get('ofertas') or {}).get('pesquisa', '')[:10])
+        if out: return out
+    return {}
+SEMANA = _semana()
+
 for c in celulares:
     s = c['specs']
     q = dict(id=c['id'], nome=c['nome'], marca=c['marca'], marcaMenu=('iPhone' if c['marca'] == 'Apple' else c['marca']),
@@ -114,6 +135,8 @@ for c in celulares:
     cut = f"img/cut/{c['img']}.webp"
     q['cut'] = cut if os.path.exists(os.path.join(DIST, cut)) else q['img']
     o = c.get('ofertas') or {}
+    sem = SEMANA.get(c['id'])                       # melhor preço de ~7 dias atrás, mesma versão (para "Caiu de preço")
+    if sem: q['semana'] = sem
     lista = [dict(x, url=afiliado(x['url'])) for x in o.get('lista', []) if x.get('preco') and x.get('url')][:3]
     if lista:
         q['ofertas'] = dict(pesquisa=o.get('pesquisa',''), lista=sorted(lista, key=lambda x: x['preco']))
