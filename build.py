@@ -15,8 +15,8 @@ PREVIEW = '--preview' in sys.argv
 DIST = os.path.join(ROOT, 'dist-preview' if PREVIEW else 'dist')
 # contador de visitas (Umami Cloud, sem cookies). Coloque aqui o "Website ID" do painel do Umami para ligar.
 # Só entra no site publicado, nunca na prévia do Claude.
-UMAMI_ID = ''
-ANALYTICS = '' if PREVIEW or not UMAMI_ID else f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="bugsale.com.br"></script>'
+UMAMI_ID = '117b0358-ba33-4121-89e4-9978d6b4eec7'
+ANALYTICS = '' if PREVIEW or not UMAMI_ID else f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="bugsale.com.br,www.bugsale.com.br"></script>'
 
 cfg = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))
 SITE = cfg['site_url'].rstrip('/') + '/'
