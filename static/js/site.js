@@ -2384,7 +2384,7 @@ function renderOfertas(){
   const card = (x, i) => {
     const u = st.uso ? usoDe(st.uso) : null, v = u ? x.usos[st.uso] : 0;
     const selo = u ? `<span class="of-rk">#${i+1} em ${esc(u[1].toLowerCase())}</span>` : x.minimo ? `<span class="of-selo">⚡ Menor preço já visto</span>` : "";
-    const lojas = x.lista.map(o=>`<a${trk(o,x.p,"ofertas")} href="${esc(o.url)}" target="_blank" rel="sponsored noopener"><span>${esc(o.loja)}${o.gb ? ` · ${[o.ram ? o.ram + " GB RAM" : null, gbTxt(o.gb)].filter(Boolean).join(" / ")}` : ""}</span><b>${brl(o.preco)}</b></a>`).join("");
+    const lojas = x.lista.map(o=>`<a${trk(o,x.p,"ofertas")} href="${esc(o.url)}" target="_blank" rel="sponsored noopener"><span>${esc(o.loja)}${(o.gb && o.gb!==x.melhor.gb) || (o.ram && x.melhor.ram && o.ram!==x.melhor.ram) ? ` <small class="of-outra">${esc([o.ram ? o.ram + " GB RAM" : null, gbTxt(o.gb)].filter(Boolean).join(" · "))}</small>` : ""}</span><b>${brl(o.preco)}</b></a>`).join("");
     return `<article class="of-card" id="of-${x.id}">
       <div class="of-img"><img src="${R}${x.p.catImg||x.p.cut}" alt="${esc(x.p.full)}" loading="lazy">${x.pct>0?`<span class="of-off">-${x.pct}%</span>`:""}${selo}</div>
       <div class="of-info">
