@@ -2895,3 +2895,6 @@ html.v2 .post-body .mt-game p,.mt-game p{color:#fff !important;opacity:.92;font-
 .lj-l b{font-size:15px}.lj-l em{font-style:normal;font-size:12px;font-weight:700;color:var(--v-soft)}
 .lj-n{display:block;margin-top:12px;font-size:11px;color:var(--v-soft)}
 @media (max-width:640px){.lj-fundo{background:color-mix(in srgb,var(--v-bg) 55%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.lj{left:0;right:0;bottom:0;width:100%;border-radius:24px 24px 0 0;padding:24px 24px 32px}}
+.lj-fundo{background:color-mix(in srgb,var(--v-bg) 40%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.of-card.lj-foco{position:relative;z-index:206;box-shadow:0 24px 64px rgba(0,0,0,.22)}
+.lj{z-index:207}

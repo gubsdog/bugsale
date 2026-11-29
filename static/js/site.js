@@ -2255,12 +2255,13 @@ function paAbre(x, aoMudar){
 }
 /* "ver todas as lojas": janela ao lado do card (no celular, sobe de baixo), da mais barata para a mais cara */
 function ljAbre(btn){
-  document.querySelectorAll(".lj-fundo").forEach(n=>n.remove());
+  document.querySelectorAll(".lj-fundo").forEach(n=>n.remove()); document.querySelectorAll(".lj-foco").forEach(n=>n.classList.remove("lj-foco"));
   const card = btn.closest(".of-card"), fonte = card.querySelector(".of-lojas");
   const nome = card.querySelector("h3").textContent, chips = [...card.querySelectorAll(".of-chips span")].slice(2).map(c=>c.textContent).join(" · ");
   const f = document.createElement("div"); f.className = "lj-fundo";
   f.innerHTML = `<div class="lj" role="dialog" aria-modal="true" aria-label="Todas as lojas do ${esc(nome)}"><button type="button" class="pa-x" aria-label="Fechar">×</button><b class="lj-t">Todas as lojas</b><span class="lj-s">${esc(nome)}${chips ? " · " + esc(chips) : ""}</span><div class="lj-l">${fonte.innerHTML}</div><small class="lj-n">Do menor para o maior preço. Preço à vista conferido na loja.</small></div>`;
   document.body.appendChild(f);
+  card.classList.add("lj-foco");   /* o card fica nítido acima do desfoque */
   const box = f.querySelector(".lj");
   const posiciona = () => {
     if(innerWidth <= 640){ box.style.cssText = ""; return; }
@@ -2270,7 +2271,7 @@ function ljAbre(btn){
     box.style.left = left + "px"; box.style.top = top + "px";
   };
   posiciona();
-  const fecha = () => { f.remove(); removeEventListener("scroll", fecha); removeEventListener("resize", posiciona); document.removeEventListener("keydown", tecla); btn.focus(); };
+  const fecha = () => { f.remove(); card.classList.remove("lj-foco"); removeEventListener("scroll", fecha); removeEventListener("resize", posiciona); document.removeEventListener("keydown", tecla); btn.focus(); };
   const tecla = e => { if(e.key==="Escape") fecha(); };
   f.addEventListener("click", e=>{ if(e.target===f || e.target.closest(".pa-x")) fecha(); });
   document.addEventListener("keydown", tecla); addEventListener("resize", posiciona);
