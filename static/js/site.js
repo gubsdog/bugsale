@@ -1439,7 +1439,7 @@ function renderComparador(){
     ["Tela", c=>[c.tela.pol ? String(c.tela.pol).replace(".",",")+"\"" : "", c.tela.tec, c.tela.res].filter(Boolean).join(" · "), (c,n)=>n.tela],
     ["Taxa de atualização", c=>c.tela.hz ? c.tela.hz+" Hz" : "60 Hz", c=>c.tela.hz || 60], ["Processador", c=>c.chip, (c,n)=>+n.desempenho.toFixed(1)], ["Memória RAM", c=>c.ram.length ? c.ram.join(" ou ")+" GB" : "—", c=>c.ram.length ? Math.max(...c.ram) : null],
     ["Armazenamento", c=>c.armaz.map(g=>g>=1000 ? (g/1000)+" TB" : g+" GB").join(", "), c=>c.armaz.length ? Math.max(...c.armaz) : null], ["Câmeras traseiras", c=>c.cams.join("<br>"), (c,n)=>n.camera], ["Câmera frontal", c=>c.frontal],
-    ["Vídeo", c=>c.video], ["Bateria", c=>c.bat ? c.bat.toLocaleString("pt-BR")+" mAh" : "—", c=>c.bat || null], ["Duração da bateria", c=>c.batTeste ? `${esc(c.batTeste.texto || String(c.batTeste.horas).replace(".",",") + " h")} no teste<small class="cp-fonte">${esc(c.batTeste.fonte)}</small>` : `<span class="cp-semteste">Sem teste publicado</span>`, c=>null],   /* testes de fontes diferentes não se comparam: sem destaque */ ["Carregamento", c=>[c.carga ? c.carga+" W com fio" : "", c.semfio && !/^Não/.test(c.semfio) ? c.semfio+" sem fio" : ""].filter(Boolean).join(" · ") || "—", c=>c.carga || null],
+    ["Vídeo", c=>c.video], ["Bateria", c=>c.bat ? c.bat.toLocaleString("pt-BR")+" mAh" : "—", c=>c.bat || null], ["Duração da bateria", c=>c.batTeste ? `${esc(c.batTeste.texto || String(c.batTeste.horas).replace(".",",") + " h")} no teste¹` : `<span class="cp-semteste">Sem teste publicado</span>`, c=>null],   /* testes de fontes diferentes não se comparam: sem destaque */ ["Carregamento", c=>[c.carga ? c.carga+" W com fio" : "", c.semfio && !/^Não/.test(c.semfio) ? c.semfio+" sem fio" : ""].filter(Boolean).join(" · ") || "—", c=>c.carga || null],
     ["Resistência", c=>c.prot || "—"], ["Peso", c=>c.peso ? c.peso+" g" : "—", c=>c.peso ? -c.peso : null], ["Sistema", c=>c.sistema], ["Atualizações", c=>c.upd || (c.marca==="Apple" ? "Sem prazo oficial (costuma ser de 5 a 7 anos)" : "Não informado"), (c,n)=>c.upd || c.marca==="Apple" ? +n.atualizacoes.toFixed(1) : null],
     ["5G", c=>c.g5 ? "Sim" : "Não", c=>c.g5 ? 1 : 0], ["NFC", c=>c.nfc || "—"], ["Venda no Brasil", c=>c.br ? "Confirmada" : "Não confirmada"]];
   const draw = () => {
@@ -1459,7 +1459,7 @@ function renderComparador(){
       linhas.map(([k,fn,cmp])=>{ const ven = vencedores(cmp, cs, ns);
         return `<tr><th>${k}</th>${cs.map((c,i)=>`<td${ven.includes(i)?' class="ven"':""}>${fn(c,ns[i]) || "—"}</td>`).join("")}</tr>`; }).join("")}</tbody></table>
       <p class="cp-leg"><span class="cp-leg-cor" aria-hidden="true"></span>Destaque em roxo: o celular que se sai melhor em cada item.</p>
-      <p class="cp-fonte">Fichas: ${cs.map(c=>c.fonte ? `<a href="${esc(c.fonte)}" target="_blank" rel="noopener">${esc(c.nome)}</a>` : "").filter(Boolean).join(", ")}. Preços de hoje entram conforme a pesquisa semanal.</p>`;
+      <p class="cp-fonte">Fichas: ${cs.map(c=>c.fonte ? `<a href="${esc(c.fonte)}" target="_blank" rel="noopener">${esc(c.nome)}</a>` : "").filter(Boolean).join(", ")}. Preços de hoje entram conforme a pesquisa semanal.</p>${cs.some(c=>c.batTeste) ? `<p class="cp-fonte">¹ Fonte dos testes de bateria: ${cs.filter(c=>c.batTeste).map(c=>`${esc(c.nome)}, <a href="${esc(c.batTeste.url)}" target="_blank" rel="noopener">${esc(c.batTeste.fonte)}</a>`).join("; ")}. Cada fonte mede de um jeito.</p>` : ""}`;
   };
   const fix = document.getElementById("cpFix"), fixIn = fix.querySelector(".cp-fix-in");
   const posFix = () => {
@@ -1931,7 +1931,9 @@ function gameCalcula(r){
     const maior = dentro.slice().sort((a,b2)=>(b2.c.bat||0)-(a.c.bat||0))[0];
     bat = {dias:match.dias, meta, leve: bt==="leve" && match.dias < (G_META[b]||1) - .02, ok: match.dias >= meta - .02, maior: maior && (maior.c.bat||0) >= (match.c.bat||0) + 1000 ? maior.c : null};
   }
-  return {match, eco, mais, ecoTipo, maisTipo, w, mot, fora, teto, basta, bat};
+  /* "quem tem o seu perfil também olhou": os próximos mais bem colocados na faixa */
+  const perfil = dentro.filter(x=>!usados.has(x.c.id)).sort((a,b2)=>b2.q-a.q).slice(0,3);
+  return {match, eco, mais, ecoTipo, maisTipo, w, mot, fora, teto, basta, bat, perfil};
 }
 const G_ROT = {camera:"câmera", bateria:"bateria", desempenho:"desempenho", tela:"tela", atualizacoes:"anos de atualização", durab:"resistência", mem:"armazenamento", zoom:"zoom", frontal:"câmera de selfie"};
 function gameMotivos(x, w, mot){
@@ -2118,16 +2120,42 @@ function gameAbre(forcar){
         <div class="gm-preco"><span class="p">≈ ${brl(m.preco)}<small>preço médio hoje</small></span><span class="gm-acoes"><button type="button" class="gm-b lin" data-a="cmp">Comparar os 3</button>${cta}</span></div></div></div>
         ${topoAviso}${batAviso}
         <div class="gm-alts">${gameAlt(res.eco, m, res.ecoTipo, res.w)}${gameAlt(res.mais, m, res.maisTipo, res.w)}</div>
+        ${gameCaminhos(res, c, p, art)}
         <div class="gm-res-pe"><span>🔒 Salvo só neste aparelho.</span><button type="button" class="gm-b txt" data-a="refaz">↻ Refazer o game</button></div></div>`;
     liga();
     const im = new Image(); im.src = R + "img/cat/" + c.id + ".webp";
     cena("match", estado({match:1, pct, img:im}));
     const vaiCmp = ids => { try{ localStorage.setItem("cmp-sel2", JSON.stringify(ids)); }catch(e){} location.href = comTema(R+"comparador.html") || R+"comparador.html"; };
     box.querySelector('[data-a="cmp"]').onclick = ()=> vaiCmp([c.id, res.eco && res.eco.c.id, res.mais && res.mais.c.id]);
+    const cm = box.querySelector('[data-a="cmp2"]'); if(cm) cm.onclick = ()=> vaiCmp([c.id, res.eco && res.eco.c.id, res.mais && res.mais.c.id]);
     box.querySelectorAll("[data-gm-ver]").forEach(b=>b.addEventListener("click", e=>{ e.stopPropagation(); vaiCmp([b.dataset.gmVer, b.dataset.gmVer===c.id ? null : c.id]); }));
     box.querySelector('[data-a="refaz"]').onclick = ()=>{ const av = r.av; r = {av}; passo = 0; escolhe(); };
   };
   if(salvo && salvo.r && !forcar){ r = salvo.r; resultado(gameCalcula(r)); } else intro();
+}
+/* depois do resultado: 4 caminhos para continuar no site */
+function gameCaminhos(res, c, p, art){
+  const alts = [res.eco, res.mais].filter(Boolean).map(x=>x.c.nome);
+  /* preço: minigráfico do histórico do match, quando existe */
+  const h = p ? (p.historico||[]).slice().sort((a,b)=>a.data.localeCompare(b.data)).slice(-8) : [];
+  let spark = "";
+  if(h.length >= 2){
+    const vs = h.map(x=>x.preco), mx = Math.max(...vs), mn = Math.min(...vs), W = 220, H = 56;
+    const pt = h.map((x,i)=>`${(i/(h.length-1)*W).toFixed(1)},${(H-4-(mx===mn?.5:(x.preco-mn)/(mx-mn))*(H-8)).toFixed(1)}`).join(" ");
+    const caiu = vs[vs.length-1] < vs[0];
+    spark = `<svg class="gc-sp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pt}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><small>${caiu ? "Caiu" : "Subiu"} de ${brl(vs[0])} para ${brl(vs[vs.length-1])}</small>`;
+  }
+  const temOf = p && p.ofertas && p.ofertas.lista && p.ofertas.lista.length;
+  /* artigos: o do match, senão os da mesma marca/categoria */
+  const arts = art ? [art] : publicados().filter(a=>{ const q = a.phone ? P(a.phone) : null; return q && (q.marca===c.marca); }).sort(porData).slice(0,2);
+  const perfil = (res.perfil||[]).map(x=>{ const q = catP(x.c); const of = q && q.ofertas && q.ofertas.lista && q.ofertas.lista.length ? Math.min(...q.ofertas.lista.map(o=>o.preco)) : null;
+    return `<button type="button" class="gc-mini" data-gm-ver="${x.c.id}">${catImg(x.c)}<span><b>${esc(x.c.nome)}</b><small>${of ? "hoje " + brl(of) : "≈ " + brl(x.preco)}</small></span></button>`; }).join("");
+  return `<section class="gm-cam" aria-label="Próximos passos"><h3 class="gc-h">E agora?</h3><div class="gc-grid">
+    <div class="gc"><span class="gc-k">1 · Compare</span><b>Seu match lado a lado com as alternativas</b><p>${esc(c.nome)}${alts.length ? " contra " + esc(alts.join(" e ")) : ""}: ficha, preço de hoje e anos de atualização.</p><button type="button" class="gc-btn" data-a="cmp2">Abrir o comparador →</button></div>
+    <div class="gc"><span class="gc-k">2 · Preço</span><b>${spark ? "Quanto ele custou nos últimos meses" : "Fique de olho no preço"}</b>${spark || `<p>Veja as lojas de hoje e ative um alerta para saber quando baixar.</p>`}<a class="gc-btn" href="${R}ofertas.html?match${temOf ? "#of-" + esc(p.id) : ""}">${temOf ? "Ver lojas e ativar alerta →" : "Ver ofertas parecidas →"}</a></div>
+    <div class="gc"><span class="gc-k">3 · Leia antes de comprar</span>${arts.length ? arts.map(a=>`<a class="gc-art" href="${artURL(a)}">${esc(a.titulo)}</a>`).join("") : `<p>Ainda não temos análise do ${esc(c.nome)}. Veja a ficha completa no comparador.</p>`}${(m => m ? `<a class="gc-btn" href="${R}${m}.html">Mais sobre ${esc(c.marca==="Apple" ? "iPhone" : ["Redmi","POCO"].includes(c.marca) ? "Xiaomi" : c.marca)} →</a>` : "")({Samsung:"samsung", Apple:"iphone", Motorola:"motorola", Xiaomi:"xiaomi", Redmi:"xiaomi", POCO:"xiaomi", Huawei:"huawei"}[c.marca])}</div>
+    <div class="gc"><span class="gc-k">4 · Quem tem o seu perfil também olhou</span><div class="gc-minis">${perfil || "<p>Sem outros modelos na sua faixa.</p>"}</div></div>
+  </div></section>`;
 }
 function gameInicia(){
   if(!GAME_ON) return;
