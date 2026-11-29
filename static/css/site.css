@@ -2898,3 +2898,4 @@ html.v2 .post-body .mt-game p,.mt-game p{color:#fff !important;opacity:.92;font-
 .lj-fundo{background:color-mix(in srgb,var(--v-bg) 40%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .of-card.lj-foco{position:relative;z-index:206;box-shadow:0 24px 64px rgba(0,0,0,.22)}
 .lj{z-index:207}
+.cp-semteste{color:var(--v-soft)}
