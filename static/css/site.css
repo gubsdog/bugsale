@@ -2924,3 +2924,7 @@ html.v2 .post-body .mt-game p,.mt-game p{color:#fff !important;opacity:.92;font-
 .cp-fix .cp-th-of:hover{text-decoration:underline}
 .cp-fix.on .cp-th-of{pointer-events:auto}
 .cp-fix-eq .cp-th small{display:none}.cp-fix-eq .cp-th{gap:6px;font-size:12px}.cp-fix-eq .cp-th-img img{width:24px;height:32px}.cp-fix-eq .cp-th-of{font-size:11px}
+/* comparador: botão de oferta sempre no pé do card, alinhado entre os três */
+@media (min-width:641px){.cp-slot .cp-foto{flex:1;justify-content:flex-start}.cp-slot .cp-foto .cp-of{margin-top:auto}}
+.cp-of{height:40px;padding:0 16px;border:1px solid transparent}
+.cp-of-sem{border-color:var(--v-line)}
