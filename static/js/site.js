@@ -787,7 +787,7 @@ function renderArticle(){
   const a = MQ_DATA.articles.find(x=>x.id===id) || publicados().find(x=>x.phone===id) || publicados().sort(porData)[0];
   const p = P(a.phone), pc = PA(a, true), s = p.specs, B = MQ_DATA.bodies[a.id] || {}, S = B.secoes || {};
   const b = [S.abertura || B.abertura, S.para_quem || B.para_quem, S.veredito || B.veredito];
-  const TIPO = {review:"Review", comparativo:"Comparativo", vale:"Vale a pena?", ocasiao:a.cat, novidade:"Novidade", lista:a.cat, noticia:"Notícia"};
+  const TIPO = {review:"Review", comparativo:"Comparativo", vale:"Vale a pena?", ocasiao:a.cat, novidade:"Novidade", lista:a.cat, noticia:(a.cat==="Curiosidade" ? "Curiosidade" : "Notícia")};
   document.title = `${a.titulo} · Bugsale`;
   const pct = p.precoN ? Math.round((1 - p.atualN/p.precoN)*100) : null;
   const brandPage0 = ({Samsung:"samsung.html",Apple:"iphone.html",Motorola:"motorola.html"}[p.marca]);
@@ -835,7 +835,7 @@ function renderArticle(){
       : k.destaque ? `<aside class="mt-dest"><span class="kicker">${esc(k.destaque[0])}</span><p>${inl(k.destaque[1])}</p></aside>`
       : k.tabela ? `<div class="ficha mt-tab"><h3>${esc(k.tabela.titulo||"")}</h3><div class="fc-wrap"><table><thead><tr>${k.tabela.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${k.tabela.linhas.map(r=>`<tr>${r.map((x,j)=>j?`<td>${inl(x)}</td>`:`<th>${inl(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></div>` : "";
     let n = 0; const corpo = (S.blocos||[]).map(k=>blocoHTML(k, k.item ? n++ : 0)).join("");
-    const kick = a.tipo==="noticia" ? "Notícia" : (a.cat || "Guia");
+    const kick = a.tipo==="noticia" ? (a.cat==="Curiosidade" ? "Curiosidade" : "Notícia") : (a.cat || "Guia");
     main.innerHTML = `
   <article class="post post-mt post-${a.tipo}">
     <nav class="crumb" aria-label="Você está em"><a href="${R}index.html">Início</a> / ${esc(kick)}</nav>
@@ -2368,7 +2368,8 @@ function renderOfertas(){
         <div class="of-pr"><b>${brl(x.melhor.preco)}</b>${x.p.precoN?`<s>${brl(x.p.precoN)}</s>`:""}</div>
         <span class="of-loja">Menor preço ${lojaPrep(x.melhor.loja)} <strong>${esc(x.melhor.loja)}</strong>${x.lista.length>1?` · <button type="button" class="of-ver" aria-expanded="false">ver ${x.lista.length} lojas</button>`:""}</span>
         <div class="of-lojas" hidden>${lojas}</div>
-        <div class="of-acts"><a class="of-btn"${trk(x.melhor,x.p,"ofertas")} href="${esc(x.melhor.url)}" target="_blank" rel="sponsored noopener">Ver oferta <i aria-hidden="true">↗</i></a><button type="button" class="of-btn2" data-compare="${x.id}">Comparar</button>${PA_ON ? `<button type="button" class="of-sino${paTem(x.id) ? " on" : ""}" data-alerta="${x.id}" aria-label="${paTem(x.id) ? "Alerta de preço ativo" : "Criar alerta de preço"}" title="Me avise quando baixar">${ICO_SINO}</button>` : ""}</div>
+        <div class="of-acts"><a class="of-btn"${trk(x.melhor,x.p,"ofertas")} href="${esc(x.melhor.url)}" target="_blank" rel="sponsored noopener">Ver oferta <i aria-hidden="true">↗</i></a>${PA_ON ? `<button type="button" class="of-sino${paTem(x.id) ? " on" : ""}" data-alerta="${x.id}">${ICO_SINO}<span>${paTem(x.id) ? "Alerta ativo" : "Ativar alerta"}</span></button>` : ""}</div>
+      <button type="button" class="of-cmp" data-compare="${x.id}">Comparar com outro celular</button>
       </div></article>`;
   };
   const tags = () => {
@@ -2471,7 +2472,7 @@ function renderOfertas(){
     if(t){ const f = t.dataset.f, k = t.dataset.k; if(f==="seg"||f==="marca") st[f] = st[f].filter(x=>x!==k); else if(f==="uso") st.uso = null; else if(f==="ids"){ st.ids = null; st.idsMatch = null; } else { st.min = 0; st.max = maxP; } desenha(); return; }
     if(e.target.closest(".of-limpa")){ Object.assign(st, {seg:[], marca:[], uso:null, min:0, max:maxP, ids:null, idsMatch:null}); desenha(); return; }
     const sino = e.target.closest(".of-sino");
-    if(sino){ const x = todos.find(t=>t.id===sino.dataset.alerta); if(x) paAbre(x, ()=>{ const on = paTem(x.id); sino.classList.toggle("on", on); sino.setAttribute("aria-label", on ? "Alerta de preço ativo" : "Criar alerta de preço"); }); return; }
+    if(sino){ const x = todos.find(t=>t.id===sino.dataset.alerta); if(x) paAbre(x, ()=>{ const on = paTem(x.id); sino.classList.toggle("on", on); sino.querySelector("span").textContent = on ? "Alerta ativo" : "Ativar alerta"; }); return; }
     const v = e.target.closest(".of-ver");
     if(v){ const box = v.closest(".of-info").querySelector(".of-lojas"); box.hidden = !box.hidden; v.setAttribute("aria-expanded", !box.hidden); v.textContent = box.hidden ? v.textContent.replace("esconder","ver") : "esconder lojas"; if(box.hidden) v.textContent = `ver ${box.children.length} lojas`; }
   });

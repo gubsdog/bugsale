@@ -1395,5 +1395,125 @@
     ]
    ]
   }
+ },
+ {
+  "slug": "celular-menos-mah-dura-mais",
+  "celular": "iphone-17",
+  "tipo": "noticia",
+  "categoria": "Curiosidade",
+  "titulo": "Por que um celular com menos mAh pode durar mais que um com bateria maior",
+  "resumo": "O iPhone 17 tem 3.692 mAh e aguenta o dia como celulares de 5.000 mAh. Explicamos o que pesa mais do que o número da bateria e como não cair na armadilha da ficha técnica.",
+  "data": "2026-11-29",
+  "publicar": "2026-11-29T19:00",
+  "teaser": true,
+  "pronto": true,
+  "capa": {
+   "posicao": "50% 50%",
+   "credito": "Arte Bugsale. Imagens dos aparelhos: divulgação"
+  },
+  "chamada": "Na ficha técnica, o iPhone 17 parece perder feio: 3.692 mAh contra 5.000 mAh de muito Android. Só que, nos testes de bateria, ele roda cerca de 15 horas de uso ativo, colado em aparelhos com bateria bem maior. O número de mAh conta, mas está longe de ser a história toda.",
+  "veredito": "Na hora de comprar, use o mAh só para comparar celulares parecidos (mesma marca, mesmo processador, mesmo tamanho de tela). Entre aparelhos diferentes, olhe teste de autonomia em horas. E não pague a mais por bateria que você não vai usar: se o seu dia acaba com 30% sobrando, um celular de 5.000 mAh bem otimizado já resolve.",
+  "secoes": {
+   "blocos": [
+    {
+     "h": "O que o mAh mede (e o que ele não mede)"
+    },
+    {
+     "p": [
+      "O mAh diz quanta carga cabe na bateria. É como o tamanho do tanque de um carro: importa, mas ninguém escolhe carro só pelo tanque. O que decide quantos quilômetros você roda é o consumo do motor.",
+      "No celular, o consumo vem de três lugares principais: o processador, a tela e o sistema. Um aparelho que gasta pouco vai mais longe com um tanque menor."
+     ]
+    },
+    {
+     "h": "Os números que mostram isso"
+    },
+    {
+     "p": [
+      "No teste de navegação contínua do site Tom's Guide, o **iPhone 17 Pro Max**, com 5.088 mAh, durou 17h54. O **Galaxy S26 Ultra**, com 5.000 mAh, ficou em 16h10. E o **Pixel 10 Pro XL**, com 5.200 mAh (a maior bateria dos três), parou em 14h20.",
+      "Num teste do youtuber Mrwhosetheboss, o **Xiaomi 17 Ultra**, com 6.000 mAh, durou só 11h27 e ficou atrás do Galaxy S26 Ultra, que tem 1.000 mAh a menos.",
+      "Bateria gigante ainda ajuda, claro: o OnePlus 15, com 7.300 mAh, chegou a 25h13 no mesmo teste do Tom's Guide. A questão é que a ficha técnica sozinha não prevê o resultado."
+     ]
+    },
+    {
+     "tabela": {
+      "titulo": "Bateria x horas no mesmo teste (navegação contínua, Tom's Guide)",
+      "cols": [
+       "Celular",
+       "Bateria",
+       "Durou"
+      ],
+      "linhas": [
+       [
+        "iPhone 17 Pro Max",
+        "5.088 mAh",
+        "17h54"
+       ],
+       [
+        "Galaxy S26 Ultra",
+        "5.000 mAh",
+        "16h10"
+       ],
+       [
+        "Pixel 10 Pro XL",
+        "5.200 mAh",
+        "14h20"
+       ],
+       [
+        "OnePlus 15",
+        "7.300 mAh",
+        "25h13"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Por que alguns gastam menos"
+    },
+    {
+     "p": [
+      "**Processador.** Chips mais novos e mais eficientes fazem o mesmo trabalho com menos energia. É por isso que dois celulares com bateria igual podem ter horas de diferença.",
+      "**Sistema.** A Apple faz o processador e o iOS, e isso ajuda a controlar o que roda em segundo plano. Fabricantes de Android também otimizam, mas em graus bem diferentes, e cada marca faz do seu jeito.",
+      "**Tela.** Tela maior e mais brilhante gasta mais. Telas que baixam a taxa de atualização quando a imagem está parada economizam bastante no uso do dia a dia."
+     ]
+    },
+    {
+     "h": "Duas curiosidades que quase ninguém sabe"
+    },
+    {
+     "p": [
+      "**O mAh do anúncio é o \"típico\", não o mínimo.** Pela etiqueta de energia da União Europeia, a bateria do Galaxy S26 tem capacidade nominal de 4.175 mAh; os 4.300 mAh do anúncio são a capacidade típica. É prática comum no mercado, mas mostra que o número da caixa já vem arredondado para cima.",
+      "**O mesmo iPhone pode ter bateria de tamanho diferente.** Nos países onde ele é vendido só com eSIM, o iPhone 17 Pro tem 4.252 mAh. Na versão com gaveta de chip, a bateria é de 3.998 mAh. No teste do GSMArena, a versão só com eSIM durou 49 minutos a mais."
+     ]
+    },
+    {
+     "destaque": [
+      "Na Bugsale",
+      "No game Celular ideal, a gente não escolhe o celular pelo maior mAh. Estimamos quantos dias a bateria dura no uso real, levando em conta o processador, o sistema e o tamanho da tela, e comparamos com o que você disse que precisa."
+     ]
+    }
+   ],
+   "fontes": [
+    [
+     "Tom's Guide: teste de bateria do Galaxy S26 Ultra contra iPhone 17 Pro Max e outros",
+     "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s26-ultra-battery-life-tested-heres-how-it-stacks-up-to-iphone-17-pro-max-and-more"
+    ],
+    [
+     "GSMArena: review do iPhone 17 (bateria)",
+     "https://m.gsmarena.com/apple_iphone_17-review-2886p3.php"
+    ],
+    [
+     "GSMArena: iPhone 17 Pro só com eSIM no teste de bateria",
+     "https://www.gsmarena.com/iphone_17_pro_esim_battery_life_test-news-70221.php"
+    ],
+    [
+     "GSMArena: etiquetas de energia da UE confirmam as baterias do Galaxy S26",
+     "https://m.gsmarena.com/samsung_galaxy_s26_s26_and_s26_ultras_eu_energy_labels_confirm_their_battery_capacities-amp-71683.php"
+    ],
+    [
+     "Notebookcheck: teste de bateria com Galaxy S26 Ultra e Xiaomi 17 Ultra",
+     "https://www.notebookcheck.net/Galaxy-S26-Ultra-proves-specs-aren-t-everything-as-testing-reveals-cool-thermals-and-12-longer-battery-vs-Galaxy-S25-Ultra.1239338.0.html"
+    ]
+   ]
+  }
  }
 ]
