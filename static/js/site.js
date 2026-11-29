@@ -2239,7 +2239,7 @@ function ofertasLista(){
     const usos = Object.fromEntries(OF_USOS.map(([k,,,,f])=>[k, f(n,p)]));
     const s = p.specs || {};
     const tela = (s.tela||"").split(" ")[0];
-    const chips = [tela, s.bateria].filter(Boolean);
+    const chips = [tela, s.bateria, melhor.ram ? melhor.ram + " GB RAM" : null, gbTxt(melhor.gb)].filter(Boolean);   /* specs técnicas no mesmo formato; RAM e armazenamento são os da oferta */
     /* versão exata da oferta: o preço só vale para esta combinação de RAM e armazenamento */
     const versao = [melhor.ram ? melhor.ram + " GB RAM" : null, gbTxt(melhor.gb)].filter(Boolean).join(" · ");
     const minimo = p.specs && p.specs.minimoN && melhor.preco <= p.specs.minimoN + 1;
@@ -2279,6 +2279,11 @@ function renderOfertas(){
 
   const $ = s => main.querySelector(s);
   const grid = $(".of-grid"), pop = $(".of-pop"), bar = $(".of-bar");
+  /* barra de filtros fixa logo abaixo do menu ao rolar */
+  const hdrH = () => { const h = document.querySelector(".hdr"); document.documentElement.style.setProperty("--hdr-h", (h ? h.offsetHeight : 64) + "px"); };
+  hdrH(); addEventListener("resize", hdrH);
+  const fixa = () => bar.classList.toggle("fixa", bar.getBoundingClientRect().top <= (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr-h"))||64) + 1);
+  addEventListener("scroll", fixa, {passive:true}); fixa();
 
   /* ---- match do game: o próprio aparelho (se tiver oferta) e os parecidos ---- */
   const matchInfo = () => {
@@ -2362,7 +2367,6 @@ function renderOfertas(){
       <div class="of-info">
         <span class="of-seg">${esc(segN(x.seg))}</span>
         <h3><a href="${modeloURL(x.p)}">${esc(x.p.nome)}</a></h3>
-        ${x.versao ? `<span class="of-versao">${esc(x.versao)}</span>` : ""}
         <div class="of-chips">${x.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>
         ${u ? `<div class="of-nota-b"><span>${u[3]}</span><i><b style="width:${Math.round(v*10)}%"></b></i><strong>${v.toFixed(1).replace(".",",")}</strong></div>` : ""}
         <div class="of-pr"><b>${brl(x.melhor.preco)}</b>${x.p.precoN?`<s>${brl(x.p.precoN)}</s>`:""}</div>
