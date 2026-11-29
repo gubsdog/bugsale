@@ -1379,8 +1379,12 @@ function infoLanc(c){
     ? `${ICO_NBR} Sem venda oficial no Brasil${pr ? ` · ≈ ${brl(pr)} em importadoras${quando}` : ""}`
     : pr ? `Preço médio hoje: <b>≈ ${brl(pr)}</b>${quando}` : "Preço médio hoje: em pesquisa";
   const upd = c.upd ? `Atualizações: ${c.upd.replace(/\(([^)]+)\)/g,"de $1")}` : (updMarca(c.marca) ? `Sem prazo informado; ${updMarca(c.marca)}` : "Atualizações: não informado");
-  return `<span class="cp-info"><span>${linha1}</span><span>${esc(upd)}</span></span>`;
+  const of = cpOferta(c);
+  const btn = of ? `<a class="cp-of"${trk(of, c, "comparador")} href="${esc(of.url)}" target="_blank" rel="sponsored nofollow noopener">Ver oferta · ${brl(of.preco)} ↗</a>` : `<span class="cp-of cp-of-sem">Sem ofertas no momento</span>`;
+  return `<span class="cp-info"><span>${linha1}</span><span>${esc(upd)}</span></span>${btn}`;
 }
+/* melhor oferta de hoje de um modelo do catálogo (das ofertas conferidas), ou null */
+const cpOferta = c => { const q = catP(c), l = q && q.ofertas && q.ofertas.lista ? q.ofertas.lista.filter(o=>o.preco) : []; return l.length ? l.slice().sort((a,b)=>a.preco-b.preco)[0] : null; };
 /* comparador: quem faz sentido comparar com quem (categoria do catálogo + preço de hoje) */
 const SEG_RANK = {entrada:0, intermediario_entrada:1, intermediario:2, intermediario_premium:3, topo_de_linha:4};
 const SEG_LONGO = {entrada:"entrada", intermediario_entrada:"intermediário de entrada", intermediario:"intermediário", intermediario_premium:"intermediário premium", topo_de_linha:"topo de linha"};
@@ -1452,7 +1456,7 @@ function renderComparador(){
     const box = document.getElementById("cpFicha");
     if(cs.length < 2){ box.innerHTML = `<p class="cp-vazio">Escolha pelo menos dois celulares para ver a ficha técnica lado a lado.</p>`; return; }
     const ns = cs.map(notasCat);
-    const cab = c => `<span class="cp-th"><span class="cp-th-img">${catImg(c)}</span><span><small>${esc(c.marca)}</small>${esc(c.nome)}</span></span>`;
+    const cab = c => { const of = cpOferta(c); return `<span class="cp-th"><span class="cp-th-img">${catImg(c)}</span><span><small>${esc(c.marca)}</small>${esc(c.nome)}${of ? `<a class="cp-th-of"${trk(of, c, "comparador-topo")} href="${esc(of.url)}" target="_blank" rel="sponsored nofollow noopener">Melhor oferta ↗</a>` : ""}</span></span>`; };
     const rk = cs.map(c=>SEG_RANK[c.segOrig] ?? 2), longe = Math.max(...rk) - Math.min(...rk) >= 2;
     const aviso = longe ? `<div class="cp-aviso"><b>Categorias bem diferentes</b><span>Você está comparando ${(l=>l.length>2 ? l.slice(0,-1).join(", ")+" e "+l[l.length-1] : l.join(" com "))(cs.map(c=>`o ${esc(c.nome)} (${esc(SEG_LONGO[c.segOrig]||SEG_NOME[c.seg])})`))}. A comparação vale, mas as diferenças tendem a ser grandes em quase tudo. Para um comparativo mais equilibrado, escolha celulares da mesma categoria: a lista de modelos mostra primeiro os mais parecidos.</span></div>` : "";
     box.innerHTML = aviso + `<table class="cp-tab" data-k="${cs.map(c=>c.id).join()}" style="--n:${cs.length}"><colgroup><col class="cp-c0">${cs.map(()=>`<col>`).join("")}</colgroup><thead><tr><th></th>${cs.map(c=>`<th>${cab(c)}</th>`).join("")}</tr></thead><tbody>${
@@ -1471,7 +1475,13 @@ function renderComparador(){
     if(!on) return;
     const ths = [...tab.tHead.rows[0].cells];
     if(fixIn.dataset.k !== tab.dataset.k){ fixIn.innerHTML = ths.slice(1).map(th=>`<div class="cp-fix-cel">${th.innerHTML}</div>`).join(""); fixIn.dataset.k = tab.dataset.k; }
-    [...fixIn.children].forEach((d,i)=>{ const b = ths[i+1].getBoundingClientRect(); d.style.left = b.left+"px"; d.style.width = b.width+"px"; });
+    const vis = document.getElementById("cpFicha").getBoundingClientRect(), rs = ths.slice(1).map(t=>t.getBoundingClientRect());
+    /* no celular as colunas quebram em linhas: a barra fixa divide a largura em partes iguais */
+    const quebra = rs.some((b,k)=>rs.some((o,m)=>m!==k && Math.abs(o.left-b.left) < 4));
+    fix.classList.toggle("cp-fix-eq", quebra);
+    [...fixIn.children].forEach((d,k)=>{ const b = rs[k], n = rs.length;
+      if(quebra){ d.style.left = (vis.left + k*vis.width/n) + "px"; d.style.width = (vis.width/n) + "px"; }
+      else { d.style.left = b.left+"px"; d.style.width = b.width+"px"; } });
   };
   addEventListener("scroll", posFix, {passive:true}); addEventListener("resize", posFix);
   document.getElementById("cpFicha").addEventListener("scroll", posFix, {passive:true});

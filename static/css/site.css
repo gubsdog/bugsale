@@ -2915,3 +2915,12 @@ html.v2 .post-body .mt-game p,.mt-game p{color:#fff !important;opacity:.92;font-
 .gc-mini:hover{background:color-mix(in srgb,var(--v-purple) 12%,var(--v-surface))}
 .gc-mini img{width:32px;height:40px;object-fit:contain}.gc-mini b{display:block;font-size:13px}.gc-mini small{font-size:12px;color:var(--v-soft)}
 @media (max-width:640px){.gc-grid{grid-template-columns:1fr}}
+/* comparador: oferta de cada modelo */
+.cp-of{display:inline-flex;justify-content:center;align-items:center;margin-top:12px;padding:10px 16px;border-radius:999px;background:var(--v-gold);color:#141416 !important;font:700 13px var(--body);text-decoration:none;max-width:100%;box-sizing:border-box;text-align:center}
+.cp-of:hover{filter:brightness(1.06)}
+.cp-of-sem{background:none;border:1px solid var(--v-line);color:var(--v-soft) !important;font-weight:600}
+.cp-th-of{display:none}
+.cp-fix .cp-th-of{display:block;font:700 12px var(--body);color:var(--v-gold);text-decoration:none;margin-top:2px}
+.cp-fix .cp-th-of:hover{text-decoration:underline}
+.cp-fix.on .cp-th-of{pointer-events:auto}
+.cp-fix-eq .cp-th small{display:none}.cp-fix-eq .cp-th{gap:6px;font-size:12px}.cp-fix-eq .cp-th-img img{width:24px;height:32px}.cp-fix-eq .cp-th-of{font-size:11px}
