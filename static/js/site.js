@@ -569,7 +569,23 @@ function renderTodos(){
   const main = document.getElementById("content");
   main.classList.add("h2","hx");
   const arts = publicados().sort(porData);
-  main.innerHTML = `<h1 class="b-tit">Guias e análises</h1><p class="hx-lead">Reviews, comparativos, notícias e curiosidades sobre celulares, do mais novo para o mais antigo.</p><div class="hx-arts hx-arts-todos">${arts.map(artCardV).join("")}</div>`;
+  let modo = "lista"; try{ modo = localStorage.getItem("bs-artigos-modo") || "lista"; }catch(e){}
+  const ICO_L = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>';
+  const ICO_G = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+  const dt = a => { const d = a.pub || a.data; return `${d.slice(8,10)}/${d.slice(5,7)}/${d.slice(0,4)}`; };
+  const linha = a => { const p = PA(a), cv = a.capa ? `<img src="${R}${a.capa.card||a.capa.src}" alt="" loading="lazy" style="object-position:${a.capa.pos||"50% 50%"}">` : img2(p, true);
+    return `<a class="al-i" href="${artURL(a)}"><span class="al-t"><small>${esc(a.cat)} · ${dt(a)}</small><b>${esc(a.titulo)}</b>${a.dek ? `<span class="al-d">${esc(a.dek)}</span>` : ""}</span><span class="al-cv">${cv}</span></a>`; };
+  main.innerHTML = `<div class="al-top"><div><h1 class="b-tit">Guias e análises</h1><p class="hx-lead">Reviews, comparativos, notícias e curiosidades sobre celulares, do mais novo para o mais antigo.</p></div>
+    <div class="al-modo" role="group" aria-label="Modo de exibição"><button type="button" data-m="lista" aria-label="Ver em lista">${ICO_L}<span>Lista</span></button><button type="button" data-m="grid" aria-label="Ver em grade">${ICO_G}<span>Grade</span></button></div></div>
+    <div class="al-box"></div>`;
+  const box = main.querySelector(".al-box");
+  const desenha = () => {
+    box.className = "al-box al-" + modo;
+    box.innerHTML = modo === "grid" ? `<div class="hx-arts hx-arts-todos">${arts.map(artCardV).join("")}</div>` : `<div class="al-lista">${arts.map(linha).join("")}</div>`;
+    main.querySelectorAll(".al-modo button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.m === modo));
+  };
+  main.querySelectorAll(".al-modo button").forEach(b=>b.onclick = ()=>{ modo = b.dataset.m; try{ localStorage.setItem("bs-artigos-modo", modo); }catch(e){} desenha(); });
+  desenha();
 }
 
 function grupoHTML2(largo){

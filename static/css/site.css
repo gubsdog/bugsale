@@ -3241,3 +3241,29 @@ main.h2.hx{padding-top:24px}
 @media (min-width:761px){ .hx-cmp .hx-tx,.hx-game .hx-tx{width:54%} }
 .mt-item.mt-sem-img{grid-template-columns:1fr !important}
 .mt-tab th,.mt-tab td{vertical-align:top}
+/* página de todos os artigos: lista (estilo Medium) ou grade */
+.al-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.al-top .hx-lead{margin:8px 0 0}
+.al-modo{display:inline-flex;padding:4px;gap:4px;border:1px solid var(--v-line);border-radius:999px;background:var(--v-surface);flex:none}
+.al-modo button{height:32px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--v-soft);font:600 13px/32px Inter,var(--body);display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.al-modo button[aria-pressed="true"]{background:var(--v-ink);color:var(--v-bg)}
+.al-lista{max-width:720px;margin:0 0 64px}
+.al-i{display:flex;align-items:center;gap:32px;padding:24px 0;border-top:1px solid var(--v-line);color:var(--v-ink) !important;text-decoration:none}
+.al-i:first-child{border-top:0;padding-top:0}
+.al-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.al-t small{font:600 11px/16px Inter,var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--v-soft)}
+.al-t b{font:700 20px/28px Inter,var(--body);letter-spacing:-.01em}
+.al-d{font:400 15px/24px Inter,var(--body);color:var(--v-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.al-cv{width:160px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;flex:none;background:var(--v-surface)}
+.al-cv img,.al-cv picture,.al-cv .studio{width:100%;height:100%;object-fit:cover;display:block}
+.al-i:hover b{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .al-top{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:24px}
+  .al-i{gap:16px;padding:16px 0}
+  .al-t b{font-size:16px;line-height:24px}
+  .al-d{display:none}
+  .al-cv{width:96px}
+}
+.al-cv,.hx-ar-cv{position:relative}
+.al-cv .studio,.hx-ar-cv .studio{position:absolute;inset:0;display:grid;place-items:center;background:var(--v-surface)}
+.al-cv .studio img,.hx-ar-cv .studio img{width:auto !important;height:auto !important;max-width:70%;max-height:80%;object-fit:contain !important}
