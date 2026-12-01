@@ -7,6 +7,7 @@ on:
     branches: [main]
   schedule:
     - cron: "2 10 * * *"   # 7h02 BRT
+    - cron: "2 13 * * *"   # 10h02 BRT (artigos agendados para as 10h)
     - cron: "2 15 * * *"   # 12h02 BRT
     - cron: "2 20 * * *"   # 17h02 BRT
     - cron: "2 22 * * *"   # 19h02 BRT
