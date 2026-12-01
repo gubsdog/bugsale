@@ -2399,12 +2399,15 @@ function paAbre(x, aoMudar){
       if(!v){ err.textContent = "Digite o valor que você quer pagar."; inp.focus(); return; }
       if(v >= o.preco){ err.textContent = `Escolha um valor abaixo de hoje (${brl(o.preco)}).`; inp.focus(); return; }
       if(v < o.preco*.3){ err.textContent = "Esse valor está baixo demais para este celular."; inp.focus(); return; }
+      const bt = c.querySelector('[data-a="ativa"]'); bt.disabled = true; bt.textContent = "Ativando…";
       const os = await paOS();
       if(ativo){ if(os) await paTag(os, x.id, v); salva(v, ativo.canal, ativo.email); pronto(v, ativo.canal); return; }
       if(!("Notification" in window) || paIOSsemApp()) return email(v, os);
       if(os){
-        if(!os.Notifications.permission){ try{ await os.Notifications.requestPermission(); }catch(e){} }
-        if(os.Notifications.permission){ try{ await os.User.PushSubscription.optIn(); }catch(e){} await paTag(os, x.id, v); salva(v, "push"); pronto(v, "push"); }
+        /* nada do OneSignal pode travar o botão: cada passo tem prazo; sem permissão, cai para o e-mail */
+        const prazo = (p, ms) => Promise.race([Promise.resolve(p).catch(()=>{}), new Promise(r=>setTimeout(r, ms))]);
+        if(!os.Notifications.permission && Notification.permission !== "denied") await prazo(os.Notifications.requestPermission(), 15000);
+        if(os.Notifications.permission && Notification.permission === "granted"){ await prazo(os.User.PushSubscription.optIn(), 6000); await prazo(paTag(os, x.id, v), 4000); salva(v, "push"); pronto(v, "push"); }
         else email(v, os);
         return;
       }
