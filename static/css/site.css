@@ -3239,3 +3239,5 @@ main.h2.hx{padding-top:24px}
 @media (min-width:761px){ .ox-ctl .of-pop-tudo .of-sh-hd::before{display:none} .ox-ctl .of-pop-tudo{padding:24px} .ox-ctl .of-pop-tudo .of-sbar{position:sticky;bottom:-24px;margin:24px -24px -24px;padding:16px 24px;background:var(--v-surface);border-top:1px solid var(--v-line);display:flex;gap:8px;justify-content:flex-end} }
 @media (min-width:761px){ .hx-cmp-art{width:44%;top:48px;bottom:48px;right:24px} .hx-cmp-art img{height:80%;max-width:62%} .hx-cmp-art .f1{left:0;bottom:10%} .hx-cmp-art .f2{right:0;bottom:0} }
 @media (min-width:761px){ .hx-cmp .hx-tx,.hx-game .hx-tx{width:54%} }
+.mt-item.mt-sem-img{grid-template-columns:1fr !important}
+.mt-tab th,.mt-tab td{vertical-align:top}

@@ -947,20 +947,22 @@ function renderArticle(){
     const itemHTML = (it, i) => {
       let q = P(it.id);
       if(!q){ /* celular só do catálogo (sem página própria): foto, nome e preço médio do catálogo */
-        const c = CAT().find(x=>x.id===it.id); if(!c) return "";
-        q = {id:c.id, full:`${c.marca==="Apple"?"":c.marca+" "}${c.nome}`, catImg:c.img, atualN:c.preco, precoN:null, ofertas:null, soCat:true};
+        const c = CAT().find(x=>x.id===it.id);
+        if(!c && !it.nome) return "";
+        q = c ? {id:c.id, full:`${c.marca==="Apple"?"":c.marca+" "}${c.nome}`, catImg:c.img, atualN:c.preco, precoN:null, ofertas:null, soCat:true}
+              : {id:it.id, full:it.nome, catImg:it.img||null, atualN:null, precoN:null, ofertas:null, soCat:true, fora:true};   /* ainda não vendido no Brasil */
       }
       const ofs = (q.ofertas && q.ofertas.lista || []).filter(o=>o.preco).slice().sort((x,y)=>x.preco-y.preco), o = ofs[0];
       const hoje = o ? o.preco : q.atualN, art = publicados().find(x=>x.phone===q.id && x.id!==a.id);
-      return `<section class="mt-item${it.alerta?" mt-alerta":""}">
-        <div class="mt-item-img">${q.catImg ? `<img src="${R}${q.catImg}" alt="${esc(q.full)}" loading="lazy">` : img2(q)}</div>
+      return `<section class="mt-item${it.alerta?" mt-alerta":""}${q.fora && !q.catImg?" mt-sem-img":""}">
+        ${q.catImg ? `<div class="mt-item-img"><img src="${R}${q.catImg}" alt="${esc(q.full)}" loading="lazy"></div>` : q.fora ? "" : `<div class="mt-item-img">${img2(q)}</div>`}
         <div class="mt-item-txt">
           <span class="mt-faixa">${it.faixa ? esc(it.faixa) : String(i+1).padStart(2,"0")}</span>
           <h3>${esc(it.titulo || q.full)}</h3>
           ${pars(it.texto)}
           ${it.alt ? `<p class="mt-alt"><b>${it.altRot ? esc(it.altRot) : "Alternativa"}:</b> ${inl(it.alt)}</p>` : ""}
-          <div class="mt-preco"><span><small>${o ? `menor preço hoje · ${esc(o.loja)}${versaoTxt(o) ? ` · ${esc(versaoTxt(o))}` : ""}` : q.soCat ? "preço médio nas lojas" : "preço médio hoje"}</small><b>${brl(hoje)}</b></span>${it.alvo ? `<span><small>bom preço</small><b class="mt-ok">até ${brl(it.alvo)}</b></span>` : ""}${q.precoN ? `<span><small>lançamento</small><s>${brl(q.precoN)}</s></span>` : ""}</div>
-          <div class="mt-acoes">${o ? `<a class="btn primary"${trk(o,q,"artigo")} href="${esc(o.url)}" target="_blank" rel="sponsored nofollow noopener">Ver oferta ${o.loja==="Mercado Livre"?"no":"na"} ${esc(o.loja)} →</a>` : ""}${art ? `<a class="btn" href="${artURL(art)}">Ler a análise</a>` : q.soCat ? `<a class="btn" href="${R}comparador.html">Ver no comparador</a>` : `<button class="btn" type="button" data-compare="${q.id}">Abrir no comparador</button>`}</div>
+          <div class="mt-preco">${it.preco ? `<span><small>${esc(it.preco[0])}</small><b>${typeof it.preco[1]==="number" ? brlC(it.preco[1]) : esc(it.preco[1])}</b></span>` : `<span><small>${o ? `menor preço hoje · ${esc(o.loja)}${versaoTxt(o) ? ` · ${esc(versaoTxt(o))}` : ""}` : q.soCat ? "preço médio nas lojas" : "preço médio hoje"}</small><b>${brlC(hoje)}</b></span>`}${it.alvo ? `<span><small>bom preço</small><b class="mt-ok">até ${brl(it.alvo)}</b></span>` : ""}${q.precoN ? `<span><small>lançamento</small><s>${brl(q.precoN)}</s></span>` : ""}</div>
+          <div class="mt-acoes">${o ? `<a class="btn primary"${trk(o,q,"artigo")} href="${esc(o.url)}" target="_blank" rel="sponsored nofollow noopener">Ver oferta ${o.loja==="Mercado Livre"?"no":"na"} ${esc(o.loja)} →</a>` : ""}${art ? `<a class="btn" href="${artURL(art)}">Ler a análise</a>` : q.fora ? "" : q.soCat ? `<a class="btn" href="${R}comparador.html">Ver no comparador</a>` : `<button class="btn" type="button" data-compare="${q.id}">Abrir no comparador</button>`}</div>
         </div></section>`;
     };
     const blocoHTML = (k, i) => k.h ? `<h2>${esc(k.h)}</h2>` : k.p ? pars(k.p) : k.item ? itemHTML(k.item, i) : k.lista ? `<ul>${k.lista.map(t=>`<li>${inl(t)}</li>`).join("")}</ul>`

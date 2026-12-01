@@ -1529,5 +1529,531 @@
     ]
    ]
   }
+ },
+ {
+  "slug": "guia-definitivo-topos-de-linha-2026",
+  "celular": "galaxy-s26-ultra",
+  "tipo": "lista",
+  "categoria": "Guia",
+  "titulo": "Guia definitivo dos topos de linha de 2026: o campeão em cada categoria (e o que ninguém te conta)",
+  "resumo": "iPhone 18 Pro Max, Galaxy S26 Ultra, Motorola Signature 27 e Xiaomi 18 Pro Max lado a lado: câmera, bateria, tela, jogos, redes sociais, atualizações e preço, com os números dos laboratórios.",
+  "data": "2026-12-02",
+  "publicar": "2026-12-02T17:00",
+  "teaser": true,
+  "pronto": true,
+  "capa": {
+   "posicao": "50% 50%",
+   "credito": "Arte Bugsale. Imagens dos aparelhos: divulgação"
+  },
+  "chamada": "Quatro celulares disputam o posto de melhor do ano, e cada fabricante jura que o seu é o campeão. A gente juntou os testes de laboratório que importam (DXOMARK para câmera, o selo de energia da União Europeia e o GSMArena para bateria, Geekbench e 3DMark para desempenho) e comparou categoria por categoria. Spoiler: não existe um vencedor absoluto, e o mais caro está longe de ganhar tudo.",
+  "para_quem": "",
+  "veredito": "Se você quer **a melhor câmera e a bateria que mais dura**, o Signature 27 é o mais completo, mas cobra caro por isso. Se você filma muito, joga e quer revender bem depois, o **iPhone 18 Pro Max** é o mais redondo. Se o orçamento pesa, o **Galaxy S26 Ultra** já custa quase metade do preço de lançamento e ainda tem 7 anos de atualização. E o **Xiaomi 18 Pro Max** vale a espera só se você ama selfie e bateria e topa aguardar o preço no Brasil, que sai no fim de janeiro.",
+  "secoes": {
+   "blocos": [
+    {
+     "h": "Os quatro na disputa"
+    },
+    {
+     "p": [
+      "**iPhone 18 Pro Max**: o chip A20 Pro, câmera com abertura variável e a maior bateria que a Apple já colocou num iPhone.",
+      "**Galaxy S26 Ultra**: o mais antigo da turma (lançado em março) e, por isso mesmo, o que mais caiu de preço. Tem a tela com modo de privacidade e a famosa caneta S Pen.",
+      "**Motorola Signature 27**: o lançamento mais recente no Brasil, com tela tandem OLED, bateria de 7.000 mAh e uma teleobjetiva de 200 MP.",
+      "**Xiaomi 18 Pro Max**: câmeras Leica, uma segunda tela na traseira e bateria de silício-carbono. Ainda não é vendido oficialmente aqui."
+     ]
+    },
+    {
+     "tabela": {
+      "titulo": "Ficha rápida",
+      "cols": [
+       "",
+       "iPhone 18 Pro Max",
+       "Galaxy S26 Ultra",
+       "Signature 27",
+       "Xiaomi 18 Pro Max"
+      ],
+      "linhas": [
+       [
+        "Processador",
+        "Apple A20 Pro",
+        "Snapdragon 8 Elite Gen 5",
+        "Snapdragon 8 Elite Extreme Gen 6",
+        "Snapdragon 8 Elite Extreme Gen 6"
+       ],
+       [
+        "Tela",
+        "6,9\" OLED 120 Hz",
+        "6,9\" AMOLED 120 Hz (QHD+)",
+        "6,8\" tandem OLED 120 Hz",
+        "6,9\" AMOLED 120 Hz + tela traseira"
+       ],
+       [
+        "Bateria",
+        "5.391 mAh",
+        "5.000 mAh",
+        "7.000 mAh",
+        "7.050 mAh (versão global)"
+       ],
+       [
+        "Câmera principal",
+        "48 MP",
+        "200 MP",
+        "50 MP",
+        "200 MP"
+       ],
+       [
+        "Zoom",
+        "48 MP · 4x",
+        "10 MP · 3x e 50 MP · 5x",
+        "200 MP · 3x",
+        "200 MP · 3,2x"
+       ],
+       [
+        "Recarga com fio",
+        "até 60 W",
+        "60 W",
+        "90 W",
+        "100 W"
+       ],
+       [
+        "Peso",
+        "249 g",
+        "214 g",
+        "227 g",
+        "240 g"
+       ],
+       [
+        "Preço de lançamento no Brasil",
+        "R$ 12.999",
+        "R$ 11.499",
+        "R$ 10.999",
+        "não vendido (chega em jan/2027)"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Melhor câmera: Signature 27, por um ponto"
+    },
+    {
+     "p": [
+      "No ranking da DXOMARK, o laboratório francês que é referência em câmera de celular, o **Signature 27 fez 173 pontos**, a maior nota entre os celulares lançados em 2026 e a segunda do mundo. O iPhone 18 Pro, que tem o mesmo conjunto de câmeras do Pro Max, ficou com 172. O Galaxy S26 Ultra parou em 157.",
+      "O ponto forte do Motorola é a teleobjetiva de 200 MP: ela recebeu 157 pontos só em fotos com zoom, a melhor nota entre os celulares vendidos nos Estados Unidos. O laboratório nota, porém, que o zoom é excelente entre 3x e 6x e perde para rivais com lentes mais longas daí para cima. Também apontou ruído em fotos com pouca luz."
+     ]
+    },
+    {
+     "grafico": {
+      "titulo": "Nota geral de câmera na DXOMARK",
+      "sub": "Quanto maior, melhor. O iPhone testado foi o 18 Pro, que usa as mesmas câmeras do Pro Max.",
+      "itens": [
+       [
+        "Signature 27",
+        "Motorola",
+        173,
+        "173"
+       ],
+       [
+        "iPhone 18 Pro",
+        "Apple",
+        172,
+        "172"
+       ],
+       [
+        "Galaxy S26 Ultra",
+        "Samsung",
+        157,
+        "157"
+       ]
+      ]
+     }
+    },
+    {
+     "p": [
+      "**E o Xiaomi?** A DXOMARK ainda não publicou o teste do 18 Pro Max. Quem testou gostou: o Digital Camera World o colocou entre os seus celulares de câmera favoritos do ano, elogiando as cores Leica e as fotos de perto (macro).",
+      "**Para vídeo, o iPhone segue na frente.** A câmera principal do iPhone 18 Pro tem a maior nota de vídeo já registrada pela DXOMARK (189 pontos), contra 182 do Signature 27. Se você grava mais do que fotografa, isso pesa."
+     ]
+    },
+    {
+     "h": "Melhor bateria (que não é a maior)"
+    },
+    {
+     "p": [
+      "Aqui mora a pegadinha da ficha técnica. Para comparar de forma justa, usamos o **selo de energia da União Europeia**: todo celular vendido lá passa pelo mesmo teste padronizado, que mistura ligação, internet, vídeo, jogo e tempo parado. É o único número em que os quatro aparecem medidos do mesmo jeito."
+     ]
+    },
+    {
+     "grafico": {
+      "titulo": "Quanto dura uma carga no teste padrão da União Europeia",
+      "sub": "Horas por carga completa (selo EPREL). Embaixo do nome, o tamanho da bateria.",
+      "itens": [
+       [
+        "Signature 27",
+        "7.000 mAh",
+        77.75,
+        "77h45"
+       ],
+       [
+        "Xiaomi 18 Pro Max",
+        "7.050 mAh",
+        70.67,
+        "70h40"
+       ],
+       [
+        "iPhone 18 Pro Max",
+        "5.391 mAh",
+        62,
+        "62h"
+       ],
+       [
+        "Galaxy S26 Ultra",
+        "5.000 mAh",
+        55,
+        "55h"
+       ]
+      ]
+     }
+    },
+    {
+     "p": [
+      "O Signature 27 vence com folga. Agora repare no Xiaomi: ele tem a maior bateria dos quatro e, mesmo assim, dura menos que o Motorola. E o iPhone, com quase 1.700 mAh a menos que o Xiaomi, fica só oito horas atrás.",
+      "Fizemos a conta de quantas horas cada um entrega para cada 1.000 mAh de bateria, que mostra quem gasta menos energia:"
+     ]
+    },
+    {
+     "grafico": {
+      "titulo": "Quem aproveita melhor cada mAh",
+      "sub": "Horas no teste da União Europeia a cada 1.000 mAh de bateria. Cálculo Bugsale.",
+      "itens": [
+       [
+        "iPhone 18 Pro Max",
+        "mais eficiente",
+        11.5,
+        "11,5 h"
+       ],
+       [
+        "Signature 27",
+        "",
+        11.1,
+        "11,1 h"
+       ],
+       [
+        "Galaxy S26 Ultra",
+        "",
+        11.0,
+        "11,0 h"
+       ],
+       [
+        "Xiaomi 18 Pro Max",
+        "",
+        10.0,
+        "10,0 h"
+       ]
+      ]
+     }
+    },
+    {
+     "p": [
+      "No teste de uso ativo do GSMArena (tela ligada o tempo todo), o resultado vai na mesma linha: **Xiaomi 18 Pro Max com 23h34**, iPhone 18 Pro Max com 19h20 e Galaxy S26 Ultra com 16h23. O Signature 27 ainda não passou por esse teste.",
+      "**Atenção a um detalhe:** na Alemanha, o Signature 27 é vendido com bateria menor, de 5.500 mAh. A versão vendida no Brasil é a de 7.000 mAh."
+     ]
+    },
+    {
+     "destaque": [
+      "Na prática",
+      "Os quatro passam o dia sem sufoco. Se você é daqueles que esquecem o carregador ou passam o dia na rua, o Signature 27 é o que mais chega perto de dois dias. Se carrega toda noite, a diferença some."
+     ]
+    },
+    {
+     "h": "Mais rápido e melhor para jogar: iPhone 18 Pro Max"
+    },
+    {
+     "p": [
+      "No Geekbench 6, que mede o processador em tarefas do dia a dia, o iPhone 18 Pro Max e o Signature 27 praticamente empatam. O Galaxy S26 Ultra, com o chip da geração anterior, e o Xiaomi ficam um degrau abaixo."
+     ]
+    },
+    {
+     "grafico": {
+      "titulo": "Desempenho do processador (Geekbench 6, vários núcleos)",
+      "sub": "Quanto maior, melhor. Resultados publicados por GSMArena, cellphones.ca e NanoReview.",
+      "itens": [
+       [
+        "iPhone 18 Pro Max",
+        "A20 Pro",
+        12794,
+        "12.794"
+       ],
+       [
+        "Signature 27",
+        "8 Elite Extreme Gen 6",
+        12703,
+        "12.703"
+       ],
+       [
+        "Galaxy S26 Ultra",
+        "8 Elite Gen 5",
+        11566,
+        "11.566"
+       ],
+       [
+        "Xiaomi 18 Pro Max",
+        "8 Elite Extreme Gen 6",
+        11459,
+        "11.459"
+       ]
+      ]
+     }
+    },
+    {
+     "p": [
+      "Nos jogos, quem manda é a parte gráfica. No 3DMark Wild Life Extreme, o iPhone fez 7.931 pontos, o Galaxy S26 Ultra 7.744 e o Xiaomi 7.509. No Solar Bay, que testa o *ray tracing* (os reflexos e sombras realistas dos jogos mais novos), a vantagem da Apple cresce: 17.850 pontos, contra 12.984 do S26 Ultra no mesmo teste do Tom's Guide e 13.875 do Xiaomi no banco de dados da UL.",
+      "**Resumo para quem joga:** o iPhone tem a GPU mais forte e os jogos costumam chegar otimizados primeiro ao iOS. No Android, o Signature 27 e o Xiaomi usam o chip mais novo da Qualcomm e rodam qualquer jogo atual no máximo."
+     ]
+    },
+    {
+     "h": "Melhor tela para filmes e séries: Signature 27"
+    },
+    {
+     "p": [
+      "O Signature 27 estreia a tela **tandem OLED**, com duas camadas de luz. A Motorola anuncia até 12.000 nits em conteúdo HDR, e o TechRadar deu nota máxima para a tela, destacando o contraste em filmes com Dolby Vision. Somado ao som assinado pela Bang & Olufsen, é o melhor dos quatro para maratonar.",
+      "**Para usar no sol**, o Xiaomi foi o mais brilhante medido: 4.065 nits numa área pequena da tela, no teste do GSMArena. O Galaxy S26 Ultra tem a maior resolução (QHD+) e o modo de privacidade, que esconde a tela de quem está do lado. Ele também ficou mais claro que o iPhone no brilho automático do dia a dia: 1.480 contra 969 nits, segundo o GSMArena."
+     ]
+    },
+    {
+     "h": "Melhor para redes sociais e vídeo"
+    },
+    {
+     "lista": [
+      "**iPhone 18 Pro Max:** o melhor vídeo pela DXOMARK, câmera frontal de 18 MP que enquadra sozinha e os apps de redes sociais costumam funcionar melhor no iOS. É o favorito de quem grava Reels e TikTok.",
+      "**Xiaomi 18 Pro Max:** a tela traseira deixa você fazer selfie e vídeo de si mesmo com a câmera principal de 200 MP, vendo o enquadramento. Para criador de conteúdo, é um diferencial real.",
+      "**Signature 27:** câmera frontal de 50 MP, que grava em 4K a 60 quadros, boa para chamadas e vídeos verticais.",
+      "**Galaxy S26 Ultra:** a S Pen ajuda a editar foto e vídeo com precisão, e o zoom de 5x é ótimo para shows."
+     ]
+    },
+    {
+     "h": "Qual dura mais: atualizações"
+    },
+    {
+     "tabela": {
+      "titulo": "Quanto tempo cada um recebe atualizações",
+      "cols": [
+       "",
+       "Promessa",
+       "Na prática"
+      ],
+      "linhas": [
+       [
+        "Signature 27",
+        "7 versões do Android",
+        "Segurança até 2034"
+       ],
+       [
+        "Galaxy S26 Ultra",
+        "7 versões do Android",
+        "Até 2033"
+       ],
+       [
+        "iPhone 18 Pro Max",
+        "A Apple não divulga prazo",
+        "Historicamente, de 6 a 7 anos"
+       ],
+       [
+        "Xiaomi 18 Pro Max",
+        "4 versões do Android (até o Android 21)",
+        "Menor prazo dos quatro"
+       ]
+      ]
+     }
+    },
+    {
+     "p": [
+      "Se a ideia é ficar 5 anos ou mais com o celular, Signature 27, Galaxy S26 Ultra e iPhone ficam praticamente empatados. O iPhone ainda tem uma vantagem que não aparece na tabela: costuma valer mais na hora de revender."
+     ]
+    },
+    {
+     "h": "Preço: quanto custa cada um hoje"
+    },
+    {
+     "item": {
+      "id": "galaxy-s26-ultra",
+      "faixa": "o melhor custo",
+      "titulo": "Galaxy S26 Ultra",
+      "texto": [
+       "Lançado a R$ 11.499, hoje sai por pouco mais da metade disso. Perde em câmera e bateria para os rivais mais novos, mas continua com tela excelente, S Pen e 7 anos de atualização. É, de longe, o topo de linha com melhor preço do momento."
+      ]
+     }
+    },
+    {
+     "item": {
+      "id": "apple-iphone-18-pro-max",
+      "faixa": "o mais equilibrado",
+      "titulo": "iPhone 18 Pro Max",
+      "texto": [
+       "O mais caro do grupo e o mais redondo: melhor desempenho, melhor vídeo, bateria muito eficiente e alta revenda. Já aparece abaixo do preço de lançamento de R$ 12.999 na versão de 256 GB."
+      ],
+      "preco": [
+       "menor preço visto no Buscapé · 256 GB",
+       11699.1
+      ]
+     }
+    },
+    {
+     "item": {
+      "id": "motorola-signature-27",
+      "faixa": "o mais completo",
+      "titulo": "Motorola Signature 27",
+      "texto": [
+       "Melhor câmera do ano pela DXOMARK, a bateria que mais dura no teste europeu e a tela mais impressionante. Recém-lançado, ainda está perto do preço cheio. Vale ficar de olho: o Signature anterior caiu mais de 40% em poucos meses."
+      ],
+      "preco": [
+       "preço de lançamento · 256 GB",
+       10999
+      ]
+     }
+    },
+    {
+     "item": {
+      "id": "xiaomi-18-pro-max",
+      "nome": "Xiaomi 18 Pro Max",
+      "faixa": "vale esperar?",
+      "titulo": "Xiaomi 18 Pro Max",
+      "texto": [
+       "Chega ao Brasil no fim de janeiro de 2027, ainda sem preço. Na Europa, sai a partir de 1.600 euros, o mesmo patamar do iPhone. Só vale esperar se a tela traseira para selfies e a bateria forem prioridade."
+      ],
+      "preco": [
+       "no Brasil",
+       "jan/2027"
+      ]
+     }
+    },
+    {
+     "tabela": {
+      "titulo": "Placar final",
+      "cols": [
+       "",
+       "Campeão",
+       "Por quê"
+      ],
+      "linhas": [
+       [
+        "Câmera",
+        "Signature 27",
+        "173 pontos na DXOMARK, o maior entre os lançamentos de 2026"
+       ],
+       [
+        "Bateria",
+        "Signature 27",
+        "77h45 no teste europeu; o iPhone é o mais eficiente por mAh"
+       ],
+       [
+        "Desempenho e jogos",
+        "iPhone 18 Pro Max",
+        "Maior pontuação no Geekbench e na parte gráfica"
+       ],
+       [
+        "Tela (filmes e séries)",
+        "Signature 27",
+        "Tandem OLED com HDR de até 12.000 nits"
+       ],
+       [
+        "Redes sociais e vídeo",
+        "iPhone 18 Pro Max",
+        "Melhor nota de vídeo já registrada pela DXOMARK"
+       ],
+       [
+        "Atualizações",
+        "Empate: Signature 27 e S26 Ultra",
+        "7 versões do Android garantidas"
+       ],
+       [
+        "Preço",
+        "Galaxy S26 Ultra",
+        "Quase metade do preço de lançamento"
+       ]
+      ]
+     }
+    },
+    {
+     "game": [
+      "Ainda na dúvida?",
+      "Descubra qual combina com o seu dia a dia",
+      "Em um minuto, o nosso game cruza o seu jeito de usar o celular com o seu orçamento e mostra o seu match, com as ofertas dele.",
+      "Descobrir meu celular →"
+     ]
+    }
+   ],
+   "fontes": [
+    [
+     "DXOMARK via Notebookcheck",
+     "https://www.notebookcheck.net/Motorola-s-Signature-27-beats-iPhone-18-Pro-Max-in-DxOMark-camera-test.1443216.0.html"
+    ],
+    [
+     "Forbes",
+     "https://www.forbes.com/sites/paulmonckton/2026/11/24/motorola-signature-27-dxomark-camera/"
+    ],
+    [
+     "Android Headlines (DXOMARK do S26 Ultra)",
+     "https://www.androidheadlines.com/2026/03/unsurprisingly-galaxy-s26-ultra-struggles-in-dxomark-camera-review.html"
+    ],
+    [
+     "EPREL (iPhone 18 Pro Max)",
+     "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2774823"
+    ],
+    [
+     "GSMArena (S26 Ultra, selo europeu)",
+     "https://www.gsmarena.com/samsung_galaxy_s26_ultra_5g-14320.php"
+    ],
+    [
+     "Newsy Today (Signature 27, selo europeu)",
+     "https://www.newsy-today.com/motorola-signature-27-eu-pre-orders-open-with-price-gap-and-smaller-german-battery/"
+    ],
+    [
+     "Memeburn (Xiaomi 18 Pro Max, selo europeu)",
+     "https://memeburn.com/xiaomi-18-pro-max-global-battery-7050mah-on-eu-label/"
+    ],
+    [
+     "GSMArena (Xiaomi 18 Pro Max)",
+     "https://www.gsmarena.com/xiaomi_18_pro_max-review-3013p3.php"
+    ],
+    [
+     "GSMArena (iPhone 18 Pro Max x S26 Ultra)",
+     "https://www.gsmarena.com/compare.php3?idPhone1=14716&idPhone2=14320"
+    ],
+    [
+     "Tom's Guide",
+     "https://www.tomsguide.com/phones/i-put-the-iphone-18-pro-max-vs-galaxy-s26-ultra"
+    ],
+    [
+     "UL Benchmarks",
+     "https://benchmarks.ul.com/en/hardware/phone/Xiaomi+18+Pro+Max+review"
+    ],
+    [
+     "cellphones.ca",
+     "https://www.cellphones.ca/cell-phones/motorola-signature-27/"
+    ],
+    [
+     "NanoReview",
+     "https://nanoreview.net/en/phone/xiaomi-18-pro-max"
+    ],
+    [
+     "TechRadar",
+     "https://www.techradar.com/phones/motorola-phones/motorola-signature-27-review"
+    ],
+    [
+     "Tecnoblog",
+     "https://tecnoblog.net/noticias/venda-dos-novos-iphone-18-pro-e-pro-max-comeca-hoje-no-brasil/"
+    ],
+    [
+     "Buscapé",
+     "https://www.buscape.com.br/celular/celular-apple-iphone-18-pro-max-256gb-12-gb"
+    ],
+    [
+     "Canaltech",
+     "https://canaltech.com.br/smartphone/xiaomi-18-pro-max-e-oficial-veja-o-que-muda-no-novo-top-de-linha/"
+    ],
+    [
+     "PhoneArena",
+     "https://www.phonearena.com/reviews/xiaomi-18-pro-max-review_id8085"
+    ]
+   ]
+  }
  }
 ]
