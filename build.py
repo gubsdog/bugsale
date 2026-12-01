@@ -296,6 +296,10 @@ for a in paginas:
 page('ofertas.html', 'Ofertas de celulares hoje · Bugsale', 'As melhores ofertas de celulares do dia na Amazon, no Mercado Livre e no Magalu, com filtros por categoria, marca, uso e faixa de preço.', 'ofertas', 'MQ.renderOfertas();',
      content=ssr_lista('Ofertas de celulares', 'Encontre as melhores ofertas de celulares do dia. Use os filtros para achar o celular mais adequado para você.', [], ''))
 
+# ---------- todos os artigos ----------
+page('artigos.html', 'Guias e análises de celulares · Bugsale', 'Reviews, comparativos, notícias e curiosidades sobre celulares, do mais novo para o mais antigo.', 'artigos', 'MQ.renderTodos();',
+     content=ssr_lista('Guias e análises', 'Reviews, comparativos, notícias e curiosidades sobre celulares.', _vistos, ''))
+
 # ---------- comparador (visual novo, até 3 aparelhos do catálogo) ----------
 page('comparador.html', 'Comparador de celulares · Bugsale', 'Compare até 3 celulares lado a lado: ficha técnica, preço de lançamento, preço de hoje e promessa de atualizações.', 'comparador', 'MQ.renderComparador();',
      content=ssr_lista('Comparador de celulares', 'Compare até 3 celulares lado a lado: ficha técnica, preço de lançamento, preço de hoje e promessa de atualizações. São ' + str(len(cat)) + ' modelos de Samsung, Apple, Motorola, Xiaomi e Huawei.', [], ''))

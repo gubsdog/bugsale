@@ -441,38 +441,135 @@ function homeTopo(){
     <span class="hm-bug-btn">Ver oferta ↗</span></a>
     <div class="hm-lado"><div class="hm-lado-top"><h2 class="hm-lado-h">Preços do dia</h2><a class="hm-lado-mais" href="${R_}">Ver todas →</a></div>${lado.map(x=>`<a class="hm-cq" href="${R_}#of-${esc(x.p.id)}"><span class="hm-cq-img">${fotoP(x.p)}</span><span class="hm-cq-t"><b>${esc(x.p.nome)}</b><small>${esc(vers(x.o))}</small></span><span class="hm-cq-v"><b>${brl(x.o.preco)}</b>${x.queda ? `<em class="cai">▼ ${x.queda}% <small>desde ${x.p.semana.data.slice(8,10)}/${x.p.semana.data.slice(5,7)}</small></em>` : x.pct >= 10 ? `<em>-${x.pct}% do lançamento</em>` : ""}</span></a>`).join("")}</div></section>` : ""}`;
 }
+/* ================= tela inicial nova: ofertas primeiro, análises como complemento ================= */
+/* cor do corpo de cada aparelho (a foto usada nos cards): o fundo da imagem segue essa cor, em tom claro */
+const TONS = {azul:"#E2ECFA", verde:"#E4EFDC", menta:"#DFF1F0", roxo:"#ECE6FA", rosa:"#FAE4EC", bege:"#F4ECDF", gelo:"#E9ECF0", vermelho:"#F8E1E1", grafite:"#E4E5E8"};
+const TONS_FORTES = {azul:"#24448A", verde:"#24533A", menta:"#1E5F5C", roxo:"#4B3E8A", rosa:"#8A3558", bege:"#6E5734", gelo:"#3A4458", vermelho:"#7E1F2B", grafite:"#2B2D33"};
+const COR_AP = {"galaxy-a07":"verde","galaxy-a17-5g":"azul","galaxy-a57":"gelo","galaxy-s26":"gelo","galaxy-s26-ultra":"roxo","iphone-15":"rosa","iphone-16":"azul","iphone-17":"roxo",
+  "moto-g86":"vermelho","moto-g-max":"rosa","edge-70":"verde","edge-70-pro":"azul","razr-70-ultra":"roxo","poco-x8-pro":"menta","poco-x8-pro-max":"grafite","razr-flex":"verde",
+  "redmi-note-17-pro":"roxo","nova-15-max":"bege","pura-80-pro":"vermelho","mate-80-pro":"menta","mate-xt":"vermelho"};
+const tomAp = id => TONS[COR_AP[id]] || TONS.gelo;
+const brlC = n => "R$ " + (+n).toLocaleString("pt-BR", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
+const fotoAp = p => `${R}${p.catImg || p.cut || p.img}`;
+const ICO_SETA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+/* card de oferta (tela inicial e página de ofertas) */
+function oxCard(x, extra){
+  extra = extra || {};
+  const lojas = x.lista.map(o=>`<a${trk(o,x.p,"ofertas")} href="${esc(o.url)}" target="_blank" rel="sponsored noopener"><span>${esc(o.loja)}${(o.gb && o.gb!==x.melhor.gb) || (o.ram && x.melhor.ram && o.ram!==x.melhor.ram) ? ` <small class="of-outra">${esc([o.ram ? o.ram + " GB RAM" : null, gbTxt(o.gb)].filter(Boolean).join(" · "))}</small>` : ""}</span><b>${brlC(o.preco)}</b><em>Ver ↗</em></a>`).join("");
+  return `<article class="of-card ox" id="of-${x.id}">
+    <div class="ox-img" style="background:${tomAp(x.id)}"><img src="${fotoAp(x.p)}" alt="${esc(x.p.full)}" loading="lazy">${x.pct>=10 ? `<span class="ox-pct" title="Em relação ao preço de lançamento">-${x.pct}%</span>` : ""}${extra.selo || (x.minimo ? `<span class="ox-selo">Menor preço já visto</span>` : "")}</div>
+    <div class="ox-bd"><h3>${esc(x.p.full)}</h3>
+      <div class="of-chips ox-sp">${x.melhor.ram ? `<span>${x.melhor.ram} GB RAM</span>` : ""}${x.melhor.gb ? `<span>${esc(gbTxt(x.melhor.gb))}</span>` : ""}</div>
+      ${extra.nota || ""}
+      <div class="ox-pr">${brlC(x.melhor.preco)}</div>
+      <div class="ox-de">${esc(x.melhor.loja)}${x.p.precoN ? ` · <s>${brl(x.p.precoN)}</s> no lançamento` : ""}</div>${x.lista.length>1 ? `<button type="button" class="of-ver ox-lj" aria-haspopup="dialog">Ver todas as lojas (${x.lista.length})</button>` : ""}
+      <div class="of-lojas" hidden>${lojas}</div>
+      <div class="ox-bts${PA_ON ? "" : " um"}"><a class="ox-b1"${trk(x.melhor,x.p,extra.onde||"ofertas")} href="${esc(x.melhor.url)}" target="_blank" rel="sponsored noopener">Ver oferta</a>${PA_ON ? `<button type="button" class="ox-b2 of-sino${paTem(x.id) ? " on" : ""}" data-alerta="${x.id}"><span>${paTem(x.id) ? "Alerta ativo" : "Ativar alerta"}</span></button>` : ""}</div>
+      <button type="button" class="ox-cmp" data-compare="${x.id}">Comparar</button>
+    </div></article>`;
+}
+/* cliques comuns dos cards novos (tela inicial e ofertas) */
+document.addEventListener("click", e=>{
+  const v = e.target.closest(".ox .of-ver"); if(v){ e.preventDefault(); ljAbre(v); return; }
+  const sino = e.target.closest(".ox .of-sino");
+  if(sino){ const x = ofertasLista().find(t=>t.id===sino.dataset.alerta); if(x) paAbre(x, ()=>{ const on = paTem(x.id); sino.classList.toggle("on", on); sino.querySelector("span").textContent = on ? "Alerta ativo" : "Ativar alerta"; }); return; }
+  if(e.target.closest("[data-game-res]")){ e.preventDefault(); gameAbre(false); return; }
+  if(e.target.closest("[data-lista]")){ e.preventDefault(); listaAbre(); }
+});
+/* faixa "Seu match no game" (só para quem já jogou) */
+function matchFaixa(href){
+  try{ const g = gLer(); if(!g || !g.r) return "";
+    const m = gameCalcula(g.r).match.c, q = catP(m), of = q && q.ofertas && q.ofertas.lista && q.ofertas.lista.length ? Math.min(...q.ofertas.lista.map(o=>o.preco)) : null;
+    return `<a class="mx" href="${href}"><span class="mx-img">${catImg(m)}</span><span class="mx-t"><small>Seu match no game</small><b>${esc(m.nome)}</b></span><span class="mx-p">${of ? `hoje <strong>${brlC(of)}</strong>` : "ver parecidos"} ${ICO_SETA}</span></a>`;
+  }catch(e){ return ""; }
+}
+const conferido = iso => { if(!iso) return ""; const [d,t] = iso.split("T"), [,m,dd] = d.split("-"); return `Conferido em ${dd}/${m}` + (t ? ` às ${+t.slice(0,2)}h${t.slice(3,5)}` : ""); };
+/* "Minha lista": aparelhos salvos com alerta, preço de hoje e preço-alvo (fica só neste navegador) */
+function listaAbre(){
+  document.querySelectorAll(".ml-fundo").forEach(n=>n.remove());
+  const todos = ofertasLista(), a = paLer(), ids = Object.keys(a);
+  const linhas = ids.map(id=>{ const x = todos.find(t=>t.id===id), p = x ? x.p : P(id); if(!p) return "";
+    const hoje = x ? x.melhor.preco : null, alvo = a[id].valor, chegou = hoje && hoje <= alvo;
+    return `<div class="ml-i"><span class="ml-img"><img src="${fotoAp(p)}" alt=""></span><span class="ml-t"><b>${esc(p.full || p.nome)}</b><small>Alvo: <strong>${brl(alvo)}</strong> · Hoje: ${hoje ? brlC(hoje) : "sem oferta"}</small>${chegou ? `<em>Chegou no seu preço!</em>` : ""}</span>
+      <span class="ml-a">${x ? `<a class="ox-b1" href="${esc(x.melhor.url)}" target="_blank" rel="sponsored noopener">Ver</a>` : ""}<button type="button" class="ml-rm" data-rm="${id}" aria-label="Tirar da lista">×</button></span></div>`; }).join("");
+  const f = document.createElement("div"); f.className = "ml-fundo";
+  f.innerHTML = `<div class="ml" role="dialog" aria-modal="true" aria-labelledby="mlT"><button type="button" class="pa-x" aria-label="Fechar">×</button><b class="ml-h" id="mlT">Minha lista</b>
+    <p class="ml-s">Os celulares que você salvou e o preço que quer pagar. A lista fica guardada neste navegador.</p>
+    ${linhas || `<div class="ml-vazio">Você ainda não salvou nenhum celular. Nas ofertas, toque em <b>Ativar alerta</b> e escolha o preço que quer pagar. A gente avisa quando chegar lá.</div>`}
+    <a class="ml-go" href="${R}ofertas.html">Ver ofertas ${ICO_SETA}</a></div>`;
+  document.body.appendChild(f); document.documentElement.classList.add("ml-on");
+  const fecha = () => { f.remove(); document.documentElement.classList.remove("ml-on"); document.removeEventListener("keydown", tecla); };
+  const tecla = e => { if(e.key==="Escape") fecha(); };
+  document.addEventListener("keydown", tecla);
+  f.addEventListener("click", async e=>{
+    if(e.target===f || e.target.closest(".pa-x")) return fecha();
+    const rm = e.target.closest("[data-rm]");
+    if(rm){ const v = paLer(); delete v[rm.dataset.rm]; paGrava(v); const os = await paOS(); if(os) paTag(os, rm.dataset.rm, null); fecha(); listaAbre(); }
+  });
+  f.querySelector(".pa-x").focus();
+}
 function renderHome(){
   const main = document.getElementById("content");
-  const arts = publicados().sort(porData);
-  const teasers = MQ_DATA.articles.filter(a=>a.locked && a.teaser).sort((a,b)=>a.pub.localeCompare(b.pub));
-  const [first, ...rest] = arts;
-  const fila = rest.concat(teasers);              /* publicados mais novos primeiro, depois os que serão lançados */
-  const lado = fila.slice(0,3), recentes = fila.slice(3,7);
-  const ofs = melhoresOfertas(6);
-  main.classList.add("h2");
-  main.innerHTML = `
-    <div class="hb" aria-roledescription="carrossel" aria-label="Destaques da Bugsale"><div class="hb-trilho">
-    <a class="cmp3 hb-i" href="${R}comparador.html" aria-label="Abrir o comparador de celulares">
-      <span class="cmp3-txt"><b class="cmp3-t"><span class="so-desk">Em dúvida entre dois celulares?</span><span class="so-mob">Compare os dois modelos que mais combinam com você</span></b><span class="cmp3-d">Coloque lado a lado ficha, preço de hoje e quanto tempo cada um recebe atualização.</span><span class="cmp3-btn">Comparar agora <i aria-hidden="true">→</i></span></span>
-      <span class="cmp3-art" aria-hidden="true"><img class="f1" src="${R}img/cat/samsung-galaxy-s26-ultra.webp" alt=""><img class="f2" src="${R}img/cat/apple-iphone-17.webp" alt=""><span class="cmp3-vs">VS</span></span>
-    </a>
-    <a class="gm3 hb-i" href="#celular-ideal" data-game-abre aria-label="Abrir o game Celular ideal">
-      <span class="gm3-txt"><span class="of-k">Game · 1 minuto</span><b class="gm3-t">Qual celular combina com você?</b><span class="gm3-d">Responda perguntas rápidas sobre o seu dia a dia e descubra o seu match, com as ofertas dele.</span><span class="gm3-btn"><span class="so-desk">Descobrir meu celular →</span><span class="so-mob">Jogar agora →</span></span></span>
-      <span class="of-chars" aria-hidden="true"><img src="${R}img/game/menina.webp" alt=""><img src="${R}img/game/menino.webp" alt=""><img src="${R}img/game/besouro.webp" alt=""></span>
-    </a></div><div class="hb-dots"><button type="button" aria-label="Banner do comparador" aria-current="true"></button><button type="button" aria-label="Banner do game"></button></div></div>
-    ${homeTopo()}
-    <section class="h-top" aria-label="Destaques">${first ? heroHTML2(first) : ""}<div class="h-lados">${lado.map(ladoHTML2).join("")}</div></section>
-    ${recentes.length ? `<h2 class="h-sec">Mais recentes</h2><div class="h-grid">${recentes.map(recenteHTML2).join("")}</div>` : ""}
-    <h2 class="h-sec">Melhores ofertas</h2>
-    <section class="h-ofertas o3-grade"><div class="o3-lista">${ofs.map(ofertaCard2).join("")}</div>
-      ${(()=>{ const d = ofs.map(x=>x.p.ofertas.pesquisa).filter(Boolean).sort().pop(); return `<small class="o2-nota">Preços pesquisados${d ? ` em ${dataHora(d)}` : ""}.</small>`; })()}
-    </section>`;
+  const R_ = R + "ofertas.html";
+  const todos = ofertasLista();
+  const pesq = todos.map(x=>(x.p.ofertas||{}).pesquisa).filter(Boolean).sort().pop();
+  /* bug do dia: o maior desconto do dia; ao lado, primeiro quem caiu de preço (mesma versão), depois os maiores descontos */
+  const L = todos.map(x=>{ const w = x.p.semana, o = x.melhor, mesma = w && w.gb === o.gb && (!w.ram || !o.ram || w.ram === o.ram);
+    return Object.assign({}, x, {queda: mesma && o.preco < w.preco ? Math.round((1 - o.preco/w.preco)*100) : 0}); });
+  const bug = L.slice().sort((a,b)=>b.pct-a.pct)[0];
+  const quedas = L.filter(x=>x !== bug && x.queda >= 3).sort((a,b)=>b.queda-a.queda);
+  const lado = [...quedas, ...L.filter(x=>x !== bug && !quedas.includes(x)).sort((a,b)=>b.pct-a.pct)].slice(0,3);
+  const mais = L.filter(x=>x !== bug && !lado.includes(x)).sort((a,b)=>b.pct-a.pct).slice(0,6);
+  const arts = publicados().sort(porData), ult = arts[0];
+  const forte = TONS_FORTES[COR_AP[bug && bug.id]] || TONS_FORTES.grafite;
+  const slides = [];
+  if(bug) slides.push(["Bug do dia", `<a class="hx-bug hb-i" href="${R_}#of-${bug.id}" style="--c:${forte}">
+      <span class="hx-bug-tx"><span class="hx-k">Bug do dia</span><b class="hx-bug-n">${esc(bug.p.full)}</b><span class="hx-bug-v">${esc(bug.versao)}</span>
+      ${bug.p.precoN ? `<s class="hx-bug-de">${brl(bug.p.precoN)} no lançamento</s>` : ""}<strong class="hx-bug-p">${brlC(bug.melhor.preco)}</strong>
+      <span class="hx-bug-l">${esc(bug.melhor.loja)} · ${conferido(bug.p.ofertas.pesquisa || pesq)}</span>
+      <span class="hx-bug-btn">Ver detalhes da oferta ${ICO_SETA}</span></span>
+      ${bug.pct >= 10 ? `<span class="hx-bug-off">-${bug.pct}%</span>` : ""}<span class="hx-bug-img"><img src="${fotoAp(bug.p)}" alt="${esc(bug.p.full)}"></span></a>`]);
+  slides.push(["Comparador", `<a class="hx-cmp hb-i" href="${R}comparador.html"><span class="hx-tx"><span class="hx-k">Comparador</span><b class="hx-t">Em dúvida entre dois celulares?</b><span class="hx-d">Coloque lado a lado ficha, preço de hoje e quanto tempo cada um recebe atualização.</span><span class="hx-btn">Comparar agora ${ICO_SETA}</span></span>
+      <span class="hx-cmp-art" aria-hidden="true"><img class="f1" src="${R}img/cat/samsung-galaxy-s26-ultra.webp" alt=""><img class="f2" src="${R}img/cat/apple-iphone-17.webp" alt=""><span class="hx-vs">VS</span></span></a>`]);
+  if(ult){ slides.push(["Último artigo", `<a class="hx-art hb-i" href="${artURL(ult)}">${ult.capa ? `<img class="hx-art-bg" src="${R}${ult.capa.card||ult.capa.src}" alt="" style="object-position:${ult.capa.pos||"50% 50%"}">` : `<span class="hx-art-bg">${img2(PA(ult,true), true)}</span>`}
+      <span class="hx-tx"><span class="hx-k">Último artigo · ${esc(ult.cat)}</span><b class="hx-t">${esc(ult.titulo)}</b><span class="hx-btn">Ler artigo ${ICO_SETA}</span></span></a>`]); }
+  slides.push(["Game", `<a class="hx-game hb-i" href="#celular-ideal" data-game-abre><span class="hx-tx"><span class="hx-k">Game · 1 minuto</span><b class="hx-t">Qual celular combina com você?</b><span class="hx-d">Responda perguntas rápidas sobre o seu dia a dia e descubra o seu match, com as ofertas dele.</span><span class="hx-btn">Descobrir meu celular ${ICO_SETA}</span></span>
+      <span class="of-chars" aria-hidden="true"><img src="${R}img/game/menina.webp" alt=""><img src="${R}img/game/menino.webp" alt=""><img src="${R}img/game/besouro.webp" alt=""></span></a>`]);
+  const jogou = (()=>{ try{ const g = gLer(); return !!(g && g.r); }catch(e){ return false; } })();
+  const ICO_A = {
+    cmp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>',
+    game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>',
+    lista:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'};
+  const at = (tag, attr, ic, t, s) => `<${tag} class="hx-act" ${attr}><span class="hx-act-ic">${ICO_A[ic]}</span><span class="hx-act-t"><b>${t}</b><small>${s}</small></span><span class="hx-act-ar">${ICO_SETA}</span></${tag}>`;
+  const chips = [["Até R$ 1.000","?max=1000&ord=menor"],["Até R$ 2.000","?max=2000"],["iPhones","?marca=Apple"],["Samsung","?marca=Samsung"],["Melhores câmeras","?uso=foto"],["Maiores baterias","?uso=bateria"],["Para jogar","?uso=jogos"]];
+  main.classList.add("h2","hx");
+  main.innerHTML = `${matchFaixa(R_ + "?match")}
+    <section class="hx-row">
+      <div class="hb hx-hb" aria-roledescription="carrossel" aria-label="Destaques da Bugsale"><div class="hb-trilho">${slides.map(s=>s[1]).join("")}</div>
+        <div class="hb-dots">${slides.map((s,i)=>`<button type="button" aria-label="${s[0]}"${i?"":' aria-current="true"'}></button>`).join("")}</div></div>
+      <div class="hx-side"><div class="hx-sec-h"><h2>Preços conferidos</h2><a class="hx-lnk" href="${R_}">Ver todas</a></div>
+        ${lado.map(x=>`<a class="hx-pi" href="${R_}#of-${x.id}"><span class="hx-pi-img"><img src="${fotoAp(x.p)}" alt="" loading="lazy"></span><span class="hx-pi-t"><b>${esc(x.p.nome)}</b><small>${esc(x.versao)}</small></span><span class="hx-pi-v"><b>${brlC(x.melhor.preco)}</b><small>${x.queda ? `<em>▼ ${x.queda}% na semana</em>` : esc(x.melhor.loja)}</small></span></a>`).join("")}
+        ${pesq ? `<span class="hx-upd"><i></i>Atualizado ${dataHora(pesq).replace(/^(\d\d\/\d\d)/, (m)=>m===dataHora(new Date(Date.now()-3*3600e3).toISOString().slice(0,16)).slice(0,5) ? "hoje" : "em " + m)}</span>` : ""}</div>
+    </section>
+    <nav class="hx-acts" aria-label="Atalhos">${at("a", `href="${R}comparador.html"`, "cmp", "Comparar celulares", "Veja as diferenças lado a lado")}${at("a", `href="#celular-ideal" ${jogou ? "data-game-res" : "data-game-abre"}`, "game", "Descobrir meu celular", jogou ? "Veja de novo o seu resultado" : "Quiz rápido com recomendações")}${at("button", 'type="button" data-lista', "lista", "Minha lista", "Seus salvos e preços-alvo")}</nav>
+    <nav class="hx-chips" aria-label="Atalhos de ofertas">${chips.map(([t,q])=>`<a href="${R_}${q}">${esc(t)}</a>`).join("")}</nav>
+    <section class="hx-sec"><div class="hx-sec-h"><h2>Mais ofertas de celulares</h2><a class="hx-lnk" href="${R_}">Explorar ofertas ${ICO_SETA}</a></div>
+      <div class="ox-grid">${mais.map(x=>oxCard(x, {onde:"home"})).join("")}</div></section>
+    ${arts.length ? `<section class="hx-sec"><div class="hx-sec-h"><h2>Guias e análises</h2><a class="hx-lnk" href="${R}artigos.html">Ver tudo ${ICO_SETA}</a></div>
+      <div class="hx-arts">${arts.slice(0,4).map(artCardV).join("")}</div></section>` : ""}`;
   hbIniciar(main.querySelector(".hb"));
-  main.querySelectorAll(".locked").forEach(c=>{
-    const go = ()=>{ const ch = c.querySelector(".chip2"); if(!ch) return; ch.classList.remove("shine"); void ch.offsetWidth; ch.classList.add("shine"); };
-    c.addEventListener("click", e=>{ if(!e.target.closest(".prev2")) go(); });
-    c.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
-  });
+}
+/* card de artigo em pé (capa 3:4) */
+function artCardV(a){
+  const p = PA(a), cv = a.capa ? `<img src="${R}${a.capa.card||a.capa.src}" alt="" loading="lazy" style="object-position:${a.capa.pos||"50% 50%"}">` : img2(p, true);
+  return `<a class="hx-ar" href="${artURL(a)}"><span class="hx-ar-cv">${cv}</span><small>${esc(a.cat)} · ${(a.pub||a.data).slice(8,10)}/${(a.pub||a.data).slice(5,7)}</small><b>${esc(a.titulo)}</b></a>`;
+}
+/* página com todos os artigos */
+function renderTodos(){
+  const main = document.getElementById("content");
+  main.classList.add("h2","hx");
+  const arts = publicados().sort(porData);
+  main.innerHTML = `<h1 class="b-tit">Guias e análises</h1><p class="hx-lead">Reviews, comparativos, notícias e curiosidades sobre celulares, do mais novo para o mais antigo.</p><div class="hx-arts hx-arts-todos">${arts.map(artCardV).join("")}</div>`;
 }
 
 function grupoHTML2(largo){
@@ -2324,7 +2421,7 @@ function paAbre(x, aoMudar){
 function ljAbre(btn){
   document.querySelectorAll(".lj-fundo").forEach(n=>n.remove()); document.querySelectorAll(".lj-foco").forEach(n=>n.classList.remove("lj-foco"));
   const card = btn.closest(".of-card"), fonte = card.querySelector(".of-lojas");
-  const nome = card.querySelector("h3").textContent, chips = [...card.querySelectorAll(".of-chips span")].slice(2).map(c=>c.textContent).join(" · ");
+  const nome = card.querySelector("h3").textContent.trim(), chips = [...card.querySelectorAll(".of-chips span")].slice(-2).map(c=>c.textContent).join(" · ");
   const f = document.createElement("div"); f.className = "lj-fundo";
   f.innerHTML = `<div class="lj" role="dialog" aria-modal="true" aria-label="Todas as lojas do ${esc(nome)}"><button type="button" class="pa-x" aria-label="Fechar">×</button><b class="lj-t">Todas as lojas</b><span class="lj-s">${esc(nome)}${chips ? " · " + esc(chips) : ""}</span><div class="lj-l">${fonte.innerHTML}</div><small class="lj-n">Do menor para o maior preço. Preço à vista conferido na loja.</small></div>`;
   document.body.appendChild(f);
@@ -2377,33 +2474,43 @@ function renderOfertas(){
   const pesquisa = todos.map(x=>(x.p.ofertas||{}).pesquisa).filter(Boolean).sort().pop();
   const segN = k => (OF_SEGS.find(s=>s[0]===k)||[,""])[1];
 
-  main.innerHTML = `<h1 class="b-tit">Ofertas</h1>
-    <p class="of-lead">Encontre as melhores ofertas de celulares do dia. Use os filtros abaixo para achar o celular mais adequado para você.</p>
-    <section class="of-game" aria-label="Celular ideal"></section>
-    <div class="of-bar">
-      <div class="of-fs">
-        <button type="button" class="of-fb" data-f="seg" aria-expanded="false">Categoria<i>▾</i></button>
-        <button type="button" class="of-fb" data-f="marca" aria-expanded="false">Marca<i>▾</i></button>
-        <button type="button" class="of-fb" data-f="uso" aria-expanded="false">Uso<i>▾</i></button>
-        <button type="button" class="of-fb" data-f="preco" aria-expanded="false">Preço<i>▾</i></button>
-      </div>
-      <button type="button" class="of-fb of-filtros" data-f="tudo" aria-expanded="false">${ICO_FILTRO}Filtros<b class="of-cnt" hidden></b></button>
-      <button type="button" class="of-fb of-ordb" data-f="ord" aria-expanded="false"><span></span><i>▾</i></button>
+  document.documentElement.classList.add("pg-of");   /* nesta página a busca é o campo grande; o menu esconde a lupa */
+  st.q = "";
+  const RAPIDOS = [["todas","Todas"],["max:1000","Até R$ 1.000"],["max:2000","Até R$ 2.000"],["uso:foto","Câmera"],["uso:jogos","Jogos"],["uso:bateria","Bateria"],["marca:Apple","iPhone"],["marca:Samsung","Samsung"]];
+  main.innerHTML = `<section class="ox-hero"><h1>Encontre a oferta certa para o seu próximo celular</h1>
+      <form class="ox-busca" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Buscar por aparelho" aria-label="Buscar por aparelho" autocomplete="off"><button type="submit" class="ox-go">Buscar</button></form>
+      <p class="ox-sug">Mais buscados: ${["iPhone 17","Galaxy A57","Moto G86"].map(t=>`<button type="button" data-q="${t}">${t}</button>`).join("")}</p></section>
+    <div class="ox-ctl">
+      <div class="ox-chips" role="group" aria-label="Filtros rápidos">${RAPIDOS.map(([k,l])=>`<button type="button" class="ox-chip" data-r="${k}">${l}</button>`).join("")}<button type="button" class="ox-chip ox-mais ox-fb" data-f="tudo" aria-expanded="false">${ICO_FILTRO}Mais filtros<b class="of-cnt" hidden></b></button></div>
+      <div class="ox-match"></div>
+      <p class="of-aviso" hidden></p>
+      <div class="of-tags"></div>
+      <div class="hx-sec-h ox-sec-h"><h2>Melhores ofertas</h2><div class="ox-hbts"><button type="button" class="ox-sel ox-fil ox-fb" data-f="tudo" aria-expanded="false">${ICO_FILTRO}Filtros<b class="of-cnt" hidden></b></button><button type="button" class="ox-sel ox-ord ox-fb" data-f="ord" aria-expanded="false" aria-label="Ordenar"><span class="ox-ord-k">Ordenar por</span><span class="ox-ord-v"></span><svg class="ox-ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg class="ox-ord-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button></div></div>
       <div class="of-pop" hidden></div>
     </div>
-    <div class="of-tags"></div>
-    <p class="of-aviso" hidden></p>
     <p class="of-res"></p>
-    <div class="of-grid"></div>
+    <div class="of-grid ox-grid"></div>
     <p class="of-nota">Desconto calculado sobre o preço de lançamento. Preços pesquisados ${pesquisa ? "em " + dataHora(pesquisa) : "hoje"} na Amazon, no Mercado Livre e no Magalu, e mudam ao longo do dia. Os links levam à loja; a Bugsale pode receber comissão, sem custo extra para você.</p>`;
 
   const $ = s => main.querySelector(s);
-  const grid = $(".of-grid"), pop = $(".of-pop"), bar = $(".of-bar");
-  /* barra de filtros fixa logo abaixo do menu ao rolar */
+  const grid = $(".of-grid"), pop = $(".of-pop"), bar = $(".ox-ctl");
   const hdrH = () => { const h = document.querySelector(".hdr"); document.documentElement.style.setProperty("--hdr-h", (h ? h.offsetHeight : 64) + "px"); };
   hdrH(); addEventListener("resize", hdrH);
-  const fixa = () => bar.classList.toggle("fixa", bar.getBoundingClientRect().top <= (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr-h"))||64) + 1);
-  addEventListener("scroll", fixa, {passive:true}); fixa();
+  const norm = t => (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  const inp = $(".ox-busca input");
+  inp.addEventListener("input", ()=>{ st.q = inp.value; desenha(); });
+  $(".ox-busca").addEventListener("submit", e=>{ e.preventDefault(); st.q = inp.value; desenha(); inp.blur(); grid.scrollIntoView({behavior:"smooth", block:"start"}); });
+  main.querySelectorAll(".ox-sug [data-q]").forEach(b=>b.onclick = ()=>{ inp.value = b.dataset.q; st.q = b.dataset.q; desenha(); });
+  const rapidoOn = k => { if(k==="todas") return !st.q && !st.ids && !st.seg.length && !st.marca.length && !st.uso && st.min===0 && st.max===maxP;
+    const [t,v] = k.split(":"); return t==="max" ? st.min===0 && st.max===+v : t==="uso" ? st.uso===v : st.marca.length===1 && st.marca[0]===v; };
+  main.querySelectorAll(".ox-chip[data-r]").forEach(b=>b.onclick = ()=>{
+    const k = b.dataset.r, on = rapidoOn(k);
+    if(k==="todas"){ Object.assign(st, {seg:[], marca:[], uso:null, min:0, max:maxP, ids:null, idsMatch:null, q:""}); inp.value = ""; }
+    else { const [t,v] = k.split(":");
+      if(t==="max"){ st.min = 0; st.max = on ? maxP : Math.min(maxP, +v); }
+      else if(t==="uso") st.uso = on ? null : v;
+      else st.marca = on ? [] : [v]; }
+    desenha(); });
 
   /* ---- match do game: o próprio aparelho (se tiver oferta) e os parecidos ---- */
   const matchInfo = () => {
@@ -2425,43 +2532,16 @@ function renderOfertas(){
     if(!ids.length) return false;
     Object.assign(st, {seg:[], marca:[], uso:null, min:0, max:maxP, ids, idsNome:c.nome, idsMatch:x ? x.id : null,
       aviso: x ? `Estas são as ofertas do <b>${esc(c.nome)}</b>, o celular que deu match com você, e de aparelhos parecidos.`
-               : `Não encontramos oferta hoje do <b>${esc(c.nome)}</b>, o celular que deu match com você. Veja abaixo ofertas de aparelhos parecidos, da mesma linha e faixa de preço.`});
+               : `Não temos ofertas relacionadas ao seu match, o <b>${esc(c.nome)}</b>, mas seguem abaixo as melhores ofertas de aparelhos da mesma categoria.`});
     return true;
   };
 
-  /* ---- banner do game ---- */
+  /* ---- faixa do match do game ---- */
   const banner = () => {
-    const el = $(".of-game");
-    const salvo = typeof gLer === "function" ? gLer() : null;
-    let match = null;
-    if(salvo && salvo.r){ try{ match = gameCalcula(salvo.r).match; }catch(e){} }
-    const chars = `<span class="of-chars" aria-hidden="true"><img src="${R}img/game/menina.webp" alt=""><img src="${R}img/game/menino.webp" alt=""><img src="${R}img/game/besouro.webp" alt=""></span>`;
-    if(match){
-      const c = match.c, x = todos.find(t=>t.id===c.antigo);
-      const img = R + "img/cat/" + c.id + ".webp";
-      /* match sem oferta acompanhada: mostra os parecidos (mesma categoria e preço perto do dele) */
-      const segCat = {entrada:["entrada","int-entrada"], intermediario:["int-entrada","int","int-pro"], topo:["topo","int-pro"]}[c.seg] || [];
-      const pareci = x ? [] : todos.filter(t=>segCat.includes(t.seg) && t.melhor.preco >= c.preco*.65 && t.melhor.preco <= c.preco*1.35)
-        .sort((a,b)=>Math.abs(a.melhor.preco-c.preco)-Math.abs(b.melhor.preco-c.preco)).slice(0,4);
-      el.classList.add("of-g-match");
-      el.innerHTML = `<div class="of-g-txt"><span class="of-k">Seu match</span><h2>O celular que combina com você</h2>
-        <div class="of-g-acts">${x ? `<button type="button" class="of-g-btn" data-g="ver">Ver ofertas dele →</button>` : pareci.length ? `<button type="button" class="of-g-btn" data-g="parecidos">Ver os parecidos →</button>` : `<button type="button" class="of-g-btn" data-g="res">Ver o resultado →</button>`}<button type="button" class="of-g-link" data-g="nova">Jogar de novo</button></div></div>
-        <div class="of-cena" aria-hidden="true"><span class="of-chars"><img src="${R}img/game/menina.webp" alt=""><img class="of-cel" src="${img}" alt=""><img src="${R}img/game/menino.webp" alt=""><img src="${R}img/game/besouro.webp" alt=""></span>
-        <span class="of-placa"><b>${esc(c.nome)}</b><span>${x ? `a partir de ${brl(x.melhor.preco)} hoje` : pareci.length ? `sem oferta hoje · ${pareci.length} parecidos` : "sem oferta hoje"}</span></span></div>
-        <div class="of-chao"></div>`;
-      const pb = el.querySelector('[data-g="parecidos"]');
-      if(pb) pb.onclick = ()=>{ mostraMatch(); desenha(); $(".of-bar").scrollIntoView({behavior:"smooth", block:"start"}); };
-      const v = el.querySelector('[data-g="ver"]');
-      if(v) v.onclick = ()=>{ mostraMatch(); desenha(); $(".of-bar").scrollIntoView({behavior:"smooth", block:"start"}); };
-      const rb = el.querySelector('[data-g="res"]'); if(rb) rb.onclick = ()=>gameAbre();
-      el.querySelector('[data-g="nova"]').onclick = ()=>gameAbre(true);
-    } else {
-      el.classList.remove("of-g-match");
-      el.innerHTML = `<div class="of-g-txt"><span class="of-k">Game · 1 minuto</span><h2>Qual celular combina com você?</h2>
-        <p>Responda 7 perguntas rápidas sobre o seu dia a dia e veja as ofertas do seu match.</p>
-        <div class="of-g-acts"><button type="button" class="of-g-btn" data-g="jogar">Descobrir meu celular →</button></div></div><span class="of-balao" aria-hidden="true">MATCH?</span>${chars}`;
-      el.querySelector('[data-g="jogar"]').onclick = ()=>gameAbre(true);
-    }
+    const el = $(".ox-match");
+    el.innerHTML = matchFaixa("#");
+    const a = el.querySelector(".mx");
+    if(a) a.onclick = e => { e.preventDefault(); mostraMatch(); desenha(); grid.scrollIntoView({behavior:"smooth", block:"start"}); };
   };
   banner();
   document.addEventListener("bs-game-fim", banner);
@@ -2469,7 +2549,8 @@ function renderOfertas(){
 
   /* ---- lista ---- */
   const filtra = () => {
-    let l = todos.filter(x=>(!st.ids || st.ids.includes(x.id)) && (!st.seg.length || st.seg.includes(x.seg)) && (!st.marca.length || st.marca.includes(x.marca)) && x.melhor.preco >= st.min && x.melhor.preco <= st.max);
+    const q = norm(st.q).trim();
+    let l = todos.filter(x=>(!q || norm(x.p.full + " " + x.marca).includes(q)) && (!st.ids || st.ids.includes(x.id)) && (!st.seg.length || st.seg.includes(x.seg)) && (!st.marca.length || st.marca.includes(x.marca)) && x.melhor.preco >= st.min && x.melhor.preco <= st.max);
     if(st.ids) l.sort((a,b)=>st.ids.indexOf(a.id)-st.ids.indexOf(b.id));
     else if(st.uso) l.sort((a,b)=>b.usos[st.uso]-a.usos[st.uso]);
     else if(st.ord==="menor") l.sort((a,b)=>a.melhor.preco-b.melhor.preco);
@@ -2480,21 +2561,8 @@ function renderOfertas(){
   const usoDe = k => OF_USOS.find(u=>u[0]===k);
   const card = (x, i) => {
     const u = st.uso ? usoDe(st.uso) : null, v = u ? x.usos[st.uso] : 0;
-    const selo = u ? `<span class="of-rk">#${i+1} em ${esc(u[1].toLowerCase())}</span>` : x.minimo ? `<span class="of-selo">⚡ Menor preço já visto</span>` : "";
-    const lojas = x.lista.slice().sort((a,b)=>a.preco-b.preco).map(o=>`<a${trk(o,x.p,"ofertas")} href="${esc(o.url)}" target="_blank" rel="sponsored noopener"><span>${esc(o.loja)}${(o.gb && o.gb!==x.melhor.gb) || (o.ram && x.melhor.ram && o.ram!==x.melhor.ram) ? ` <small class="of-outra">${esc([o.ram ? o.ram + " GB RAM" : null, gbTxt(o.gb)].filter(Boolean).join(" · "))}</small>` : ""}</span><b>${brl(o.preco)}</b><em>Ver ↗</em></a>`).join("");
-    return `<article class="of-card" id="of-${x.id}">
-      <div class="of-img"><img src="${R}${x.p.catImg||x.p.cut}" alt="${esc(x.p.full)}" loading="lazy">${x.pct>0?`<span class="of-off">-${x.pct}%</span>`:""}${selo}</div>
-      <div class="of-info">
-        <span class="of-seg">${esc(segN(x.seg))}</span>
-        <h3><a href="${modeloURL(x.p)}">${esc(x.p.nome)}</a></h3>
-        <div class="of-chips">${x.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>
-        ${u ? `<div class="of-nota-b"><span>${u[3]}</span><i><b style="width:${Math.round(v*10)}%"></b></i><strong>${v.toFixed(1).replace(".",",")}</strong></div>` : ""}
-        <div class="of-pr"><b>${brl(x.melhor.preco)}</b>${x.p.precoN?`<s>${brl(x.p.precoN)}</s>`:""}</div>
-        <span class="of-loja">Menor preço ${lojaPrep(x.melhor.loja)} <strong>${esc(x.melhor.loja)}</strong>${x.lista.length>1?` · <button type="button" class="of-ver" aria-haspopup="dialog">ver todas as lojas</button>`:""}</span>
-        <div class="of-lojas" hidden>${lojas}</div>
-        <div class="of-acts"><a class="of-btn"${trk(x.melhor,x.p,"ofertas")} href="${esc(x.melhor.url)}" target="_blank" rel="sponsored noopener">Ver oferta <i aria-hidden="true">↗</i></a>${PA_ON ? `<button type="button" class="of-sino${paTem(x.id) ? " on" : ""}" data-alerta="${x.id}">${ICO_SINO}<span>${paTem(x.id) ? "Alerta ativo" : "Ativar alerta"}</span></button>` : ""}</div>
-      <button type="button" class="of-cmp" data-compare="${x.id}">Comparar com outro celular</button>
-      </div></article>`;
+    return oxCard(x, {selo: u ? `<span class="ox-selo ox-rk">#${i+1} em ${esc(u[1].toLowerCase())}</span>` : "",
+      nota: u ? `<div class="of-nota-b"><span>${u[3]}</span><i><b style="width:${Math.round(v*10)}%"></b></i><strong>${v.toFixed(1).replace(".",",")}</strong></div>` : ""});
   };
   const tags = () => {
     const t = [...st.seg.map(k=>["seg",k,segN(k)]), ...st.marca.map(k=>["marca",k,k])];
@@ -2502,17 +2570,15 @@ function renderOfertas(){
     if(st.min>0 || st.max<maxP) t.push(["preco","",`${brl(st.min)} a ${brl(st.max)}`]);
     if(st.ids) t.unshift(["ids","",st.idsMatch ? `Seu match: ${st.idsNome} e parecidos` : `Parecidos com o ${st.idsNome}`]);
     $(".of-tags").innerHTML = t.length ? t.map(([f,k,l])=>`<button type="button" class="of-tag" data-f="${f}" data-k="${esc(k)}">${esc(l)} <span aria-hidden="true">×</span><span class="sr">remover filtro</span></button>`).join("") + `<button type="button" class="of-limpa">Limpar filtros</button>` : "";
-    const cnt = $(".of-cnt"); cnt.hidden = !t.length; cnt.textContent = t.length;
-    main.querySelectorAll(".of-fs .of-fb").forEach(b=>{
-      const f = b.dataset.f, on = f==="seg" ? st.seg.length : f==="marca" ? st.marca.length : f==="uso" ? !!st.uso : (st.min>0 || st.max<maxP);
-      b.classList.toggle("on", !!on);
-      b.firstChild.textContent = f==="uso" && st.uso ? "Uso: " + usoDe(st.uso)[1] : {seg:"Categoria",marca:"Marca",uso:"Uso",preco:"Preço"}[f] + (on && f!=="uso" && f!=="preco" ? ` (${f==="seg"?st.seg.length:st.marca.length})` : "");
-    });
-    $(".of-ordb span").textContent = st.uso ? "Melhor em " + usoDe(st.uso)[1].toLowerCase() : "Ordenar: " + OF_ORD.find(o=>o[0]===st.ord)[1];
+    const extra = st.seg.length + (st.marca.length && !(st.marca.length===1 && ["Apple","Samsung"].includes(st.marca[0])) ? 1 : 0) + (st.min>0 || (st.max<maxP && ![1000,2000].includes(st.max)) ? 1 : 0) + (st.uso && !["foto","jogos","bateria"].includes(st.uso) ? 1 : 0);
+    main.querySelectorAll(".ox-mais .of-cnt").forEach(c=>{ c.hidden = !extra; c.textContent = extra; });
+    main.querySelectorAll(".ox-fil .of-cnt").forEach(c=>{ c.hidden = !t.length; c.textContent = t.length; });
+    main.querySelectorAll(".ox-chip[data-r]").forEach(b=>{ const on = rapidoOn(b.dataset.r); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    $(".ox-ord-v").textContent = st.uso ? "Melhor em " + usoDe(st.uso)[1].toLowerCase() : OF_ORD.find(o=>o[0]===st.ord)[1];
   };
   const desenha = () => {
     const l = filtra();
-    grid.innerHTML = l.length ? l.map(card).join("") : `<div class="b-vazio"><span>Nenhum celular com esses filtros. Tente tirar algum.</span></div>`;
+    grid.innerHTML = l.length ? l.map(card).join("") : `<div class="b-vazio"><span>${st.q ? `Nenhuma oferta hoje para “${esc(st.q)}”. Tente outro nome ou tire algum filtro.` : "Nenhum celular com esses filtros. Tente tirar algum."}</span></div>`;
     $(".of-res").innerHTML = `<b>${l.length} ${l.length===1?"celular":"celulares"}</b> · preços pesquisados ${pesquisa ? "em " + dataHora(pesquisa) : "hoje"} na Amazon, no Mercado Livre e no Magalu`;
     tags();
     const av = $(".of-aviso"); av.hidden = !(st.ids && st.aviso); if(!av.hidden) av.innerHTML = st.aviso;
@@ -2521,7 +2587,7 @@ function renderOfertas(){
 
   /* ---- pop-ups dos filtros ---- */
   let aberto = null;
-  const fechaPop = () => { pop.hidden = true; pop.className = "of-pop"; aberto = null; main.querySelectorAll(".of-fb").forEach(b=>b.setAttribute("aria-expanded","false")); document.documentElement.classList.remove("of-sheet-on"); };
+  const fechaPop = () => { pop.hidden = true; pop.className = "of-pop"; aberto = null; main.querySelectorAll(".ox-fb").forEach(b=>b.setAttribute("aria-expanded","false")); document.documentElement.classList.remove("of-sheet-on"); };
   const chk = (grp, k, l, on) => `<button type="button" class="of-op${on?" on":""}" data-grp="${grp}" data-k="${esc(k)}" aria-pressed="${on}">${l}</button>`;
   const precoHTML = (mn, mx) => {
     const barras = Array.from({length:18}, (_,i)=>{ const a = i*maxP/18, b = (i+1)*maxP/18, n = todos.filter(x=>x.melhor.preco>=a && x.melhor.preco<b).length; return `<span style="height:${8+n*24}px" class="${b>mn && a<mx?"in":""}"></span>`; }).join("");
@@ -2562,7 +2628,7 @@ function renderOfertas(){
     pop.innerHTML = h; pop.hidden = false;
     pop.classList.add("of-pop-"+f);
     if(f==="tudo") document.documentElement.classList.add("of-sheet-on");
-    else { const r = btn.getBoundingClientRect(), b = bar.getBoundingClientRect(); const left = Math.min(r.left - b.left, b.width - pop.offsetWidth); pop.style.left = Math.max(0,left) + "px"; }
+    if(f!=="tudo" || innerWidth > 760){ const r = btn.getBoundingClientRect(), b = bar.getBoundingClientRect(); const left = Math.min(r.left - b.left, b.width - pop.offsetWidth); pop.style.left = Math.max(0,left) + "px"; pop.style.top = (r.bottom - b.top + 8) + "px"; }
     const lerPreco = (f==="preco" || f==="tudo") ? ligaPreco(pop) : null;
     /* no "Filtros" do celular, as escolhas só valem ao tocar em "Ver celulares" */
     const rasc = f==="tudo" ? {seg:st.seg.slice(), marca:st.marca.slice(), uso:st.uso} : st;
@@ -2587,22 +2653,19 @@ function renderOfertas(){
       else if(act==="aplica-tudo"){ Object.assign(st, {seg:rasc.seg, marca:rasc.marca, uso:rasc.uso}); [st.min, st.max] = lerPreco(); fechaPop(); desenha(); }
     };
   };
-  main.querySelectorAll(".of-bar > .of-fs > .of-fb, .of-bar > .of-fb").forEach(b=>b.addEventListener("click", e=>{ e.stopPropagation(); abrePop(b.dataset.f, b); }));
+  main.querySelectorAll(".ox-fb").forEach(b=>b.addEventListener("click", e=>{ e.stopPropagation(); abrePop(b.dataset.f, b); }));
   pop.addEventListener("click", e=>e.stopPropagation());
   document.addEventListener("click", e=>{ if(!pop.hidden && !pop.contains(e.target)) fechaPop(); });
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !pop.hidden) fechaPop(); });
   main.addEventListener("click", e=>{
     const t = e.target.closest(".of-tag");
     if(t){ const f = t.dataset.f, k = t.dataset.k; if(f==="seg"||f==="marca") st[f] = st[f].filter(x=>x!==k); else if(f==="uso") st.uso = null; else if(f==="ids"){ st.ids = null; st.idsMatch = null; } else { st.min = 0; st.max = maxP; } desenha(); return; }
-    if(e.target.closest(".of-limpa")){ Object.assign(st, {seg:[], marca:[], uso:null, min:0, max:maxP, ids:null, idsMatch:null}); desenha(); return; }
-    const sino = e.target.closest(".of-sino");
-    if(sino){ const x = todos.find(t=>t.id===sino.dataset.alerta); if(x) paAbre(x, ()=>{ const on = paTem(x.id); sino.classList.toggle("on", on); sino.querySelector("span").textContent = on ? "Alerta ativo" : "Ativar alerta"; }); return; }
-    const v = e.target.closest(".of-ver");
-    if(v){ ljAbre(v); return; }
+    if(e.target.closest(".of-limpa")){ Object.assign(st, {seg:[], marca:[], uso:null, min:0, max:maxP, ids:null, idsMatch:null, q:""}); inp.value = ""; desenha(); return; }
   });
   desenha();
-  if(veioDoGame) setTimeout(()=>$(".of-bar").scrollIntoView({behavior:"smooth", block:"start"}), 300);
+  if(veioDoGame) setTimeout(()=>grid.scrollIntoView({behavior:"smooth", block:"start"}), 300);
+  if(location.hash && location.hash.startsWith("#of-")) setTimeout(()=>{ const c = document.getElementById(location.hash.slice(1)); if(c){ c.scrollIntoView({behavior:"smooth", block:"center"}); c.classList.add("ox-real"); } }, 400);
 }
 
-window.MQ = { header, footer, renderArticles, renderArticle, renderRanking: ()=>renderRanking2(), renderComparador, renderAgendados, renderOfertas };
+window.MQ = { header, footer, renderArticles, renderArticle, renderRanking: ()=>renderRanking2(), renderComparador, renderAgendados, renderOfertas, renderTodos };
 })();
