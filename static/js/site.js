@@ -968,7 +968,7 @@ function renderArticle(){
         q = c ? {id:c.id, full:`${c.marca==="Apple"?"":c.marca+" "}${c.nome}`, catImg:c.img, atualN:c.preco, precoN:null, ofertas:null, soCat:true}
               : {id:it.id, full:it.nome, catImg:it.img||null, atualN:null, precoN:null, ofertas:null, soCat:true, fora:true};   /* ainda não vendido no Brasil */
       }
-      const ofs = (q.ofertas && q.ofertas.lista || []).filter(o=>o.preco).slice().sort((x,y)=>x.preco-y.preco), o = ofs[0];
+      const ofs = (q.ofertas && q.ofertas.lista || []).filter(o=>o.preco).slice().sort((x,y)=>x.preco-y.preco), o = it.oferta || ofs[0];
       const hoje = o ? o.preco : q.atualN, art = publicados().find(x=>x.phone===q.id && x.id!==a.id);
       return `<section class="mt-item${it.alerta?" mt-alerta":""}${q.fora && !q.catImg?" mt-sem-img":""}">
         ${q.catImg ? `<div class="mt-item-img"><img src="${R}${q.catImg}" alt="${esc(q.full)}" loading="lazy"></div>` : q.fora ? "" : `<div class="mt-item-img">${img2(q)}</div>`}
@@ -982,11 +982,22 @@ function renderArticle(){
         </div></section>`;
     };
     const blocoHTML = (k, i) => k.h ? `<h2>${esc(k.h)}</h2>` : k.p ? pars(k.p) : k.item ? itemHTML(k.item, i) : k.lista ? `<ul>${k.lista.map(t=>`<li>${inl(t)}</li>`).join("")}</ul>`
-      : k.grafico ? (g => { const mx = Math.max(...g.itens.map(t=>t[2])); return `<figure class="mt-graf"><figcaption><b>${esc(g.titulo)}</b>${g.sub ? `<span>${esc(g.sub)}</span>` : ""}</figcaption><div class="mg-cols">${g.itens.map((t,n)=>`<div class="mg-c${t[2]===mx ? " top" : ""}"><span class="mg-bar"><span class="mg-col" style="height:${(t[2]/mx*100).toFixed(1)}%"><span class="mg-v">${esc(t[3])}</span><i></i></span></span><span class="mg-n"><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span></div>`).join("")}</div></figure>`; })(k.grafico)
+      : k.grafico ? (g => { const mx = Math.max(...g.itens.map(t=>t[2])); return `<figure class="mt-graf"><figcaption><b>${esc(g.titulo)}</b>${g.sub ? `<span>${esc(g.sub)}</span>` : ""}</figcaption><div class="mg-cols">${g.itens.map((t,n)=>`<div class="mg-c${t[2]===mx ? " top" : ""}"><span class="mg-bar"><span class="mg-col" style="height:${(t[2]/mx*100).toFixed(1)}%"><span class="mg-v">${esc(t[3])}${t[4] ? `<small class="mg-nota">${esc(t[4])}</small>` : ""}</span><i></i></span></span><span class="mg-n"><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span></div>`).join("")}</div></figure>`; })(k.grafico)
       : k.game ? `<section class="of-game mt-game" aria-label="Celular ideal"><div class="of-g-txt"><span class="of-k">${esc(k.game[0])}</span><h2>${esc(k.game[1])}</h2><p>${inl(k.game[2])}</p><div class="of-g-acts"><button type="button" class="of-g-btn" data-game-abre>${esc(k.game[3]||"Descobrir meu celular →")}</button></div></div><span class="of-chars" aria-hidden="true"><img src="${R}img/game/menina.webp" alt=""><img src="${R}img/game/menino.webp" alt=""><img src="${R}img/game/besouro.webp" alt=""></span></section>`
       : k.destaque ? `<aside class="mt-dest"><span class="kicker">${esc(k.destaque[0])}</span><p>${inl(k.destaque[1])}</p></aside>`
       : k.tabela ? `<div class="ficha mt-tab"><h3>${esc(k.tabela.titulo||"")}</h3><div class="fc-wrap"><table><thead><tr>${k.tabela.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${k.tabela.linhas.map(r=>`<tr>${r.map((x,j)=>j?`<td>${inl(x)}</td>`:`<th>${inl(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></div>` : "";
     let n = 0; const corpo = (S.blocos||[]).map(k=>blocoHTML(k, k.item ? n++ : 0)).join("");
+    /* guia com vários aparelhos: um botão por modelo, com a melhor oferta de cada um */
+    const ofTopo = S.ofertas ? (() => {
+      const bts = S.ofertas.map(e=>{
+        const q = P(e.id), l = q && !e.url ? ((q.ofertas && q.ofertas.lista) || []).filter(o=>o.preco).slice().sort((x,y)=>x.preco-y.preco) : [];
+        const o = e.url ? e : l[0], nome = e.nome || (q && q.nome) || "";
+        const vv = o && o.gb ? " · " + (o.gb>=1000 ? o.gb/1000 + " TB" : o.gb + " GB") : "";
+        return o ? `<a class="om-btn omm"${trk(o, q || {id:e.id, full:nome, nome}, "artigo-topo")} href="${esc(o.url)}" target="_blank" rel="sponsored nofollow noopener"><span class="omm-n">${esc(nome)}</span><span class="omm-l"><small>${esc(o.loja)}${vv}</small><b>${brlC(o.preco)} <i aria-hidden="true">↗</i></b></span></a>`
+                 : `<span class="om-btn omm vazio" aria-disabled="true"><span class="omm-n">${esc(nome)}</span><span class="omm-l"><small>${esc(e.txt || "sem oferta hoje")}</small></span></span>`;
+      }).join("");
+      return `<section class="ofertas-mini om-topo om-multi om-varios" aria-label="Melhores ofertas de cada modelo"><div class="om-head"><b>Melhores ofertas de cada um</b><span>Pesquisa em ${dataBR(S.ofertasData || a.data)}</span></div><div class="om-row">${bts}</div></section>`;
+    })() : "";
     const kick = a.tipo==="noticia" ? (a.cat==="Curiosidade" ? "Curiosidade" : "Notícia") : (a.cat || "Guia");
     main.innerHTML = `
   <article class="post post-mt post-${a.tipo}">
@@ -1000,6 +1011,7 @@ function renderArticle(){
         <div class="share"><a class="ico-btn wa" href="https://wa.me/?text=${shareText}%20${encodeURIComponent(location.href)}" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">${ICO_WA}</a><button type="button" class="ico-btn" id="copyLink" aria-label="Copiar link" title="Copiar link">${ICO_LINK}</button></div>
       </div>
     </div>
+    ${ofTopo}
     ${a.capa ? `<figure class="cover"><div class="art ${vcls(pc)}">${visual(pc)}</div><figcaption>${esc(a.capa.credito)}.</figcaption></figure>` : ""}
     <div class="post-body">
       ${b[0] ? `<p class="lede">${inl(b[0])}</p>` : ""}

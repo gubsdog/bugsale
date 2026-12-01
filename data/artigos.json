@@ -1725,9 +1725,10 @@
       "itens": [
        [
         "iPhone 18 Pro Max",
-        "mais eficiente",
+        "",
         11.5,
-        "11,5 h"
+        "11,5 h",
+        "mais eficiente"
        ],
        [
         "Signature 27",
@@ -1887,12 +1888,17 @@
       "faixa": "o mais equilibrado",
       "titulo": "iPhone 18 Pro Max",
       "texto": [
-       "O mais caro do grupo e o mais redondo: melhor desempenho, melhor vídeo, bateria muito eficiente e alta revenda. Já aparece abaixo do preço de lançamento de R$ 12.999 na versão de 256 GB."
+       "O mais caro do grupo e o mais redondo: melhor desempenho, melhor vídeo, bateria muito eficiente e alta revenda. Lançado a R$ 12.999 na versão de 256 GB, já aparece quase R$ 2 mil abaixo disso."
       ],
-      "preco": [
-       "menor preço visto no Buscapé · 256 GB",
-       11699.1
-      ]
+      "oferta": {
+       "id": "apple-iphone-18-pro-max",
+       "nome": "iPhone 18 Pro Max",
+       "loja": "Amazon",
+       "preco": 11083.32,
+       "gb": 256,
+       "ram": 12,
+       "url": "https://www.amazon.com.br/dp/B0HJB1C68N?tag=bugsale-20"
+      }
      }
     },
     {
@@ -1901,12 +1907,17 @@
       "faixa": "o mais completo",
       "titulo": "Motorola Signature 27",
       "texto": [
-       "Melhor câmera do ano pela DXOMARK, a bateria que mais dura no teste europeu e a tela mais impressionante. Recém-lançado, ainda está perto do preço cheio. Vale ficar de olho: o Signature anterior caiu mais de 40% em poucos meses."
+       "Melhor câmera do ano pela DXOMARK, a bateria que mais dura no teste europeu e a tela mais impressionante. Recém-lançado, ainda está no preço cheio, e a entrega na Amazon leva de 2 a 3 semanas. Vale ficar de olho: o Signature anterior caiu mais de 40% em poucos meses."
       ],
-      "preco": [
-       "preço de lançamento · 256 GB",
-       10999
-      ]
+      "oferta": {
+       "id": "motorola-signature-27",
+       "nome": "Signature 27",
+       "loja": "Amazon",
+       "preco": 10999,
+       "gb": 256,
+       "ram": 12,
+       "url": "https://www.amazon.com.br/dp/B0HP3RT7PL?tag=bugsale-20"
+      }
      }
     },
     {
@@ -2053,6 +2064,36 @@
      "PhoneArena",
      "https://www.phonearena.com/reviews/xiaomi-18-pro-max-review_id8085"
     ]
+   ],
+   "ofertasData": "2026-12-01",
+   "ofertas": [
+    {
+     "id": "apple-iphone-18-pro-max",
+     "nome": "iPhone 18 Pro Max",
+     "loja": "Amazon",
+     "preco": 11083.32,
+     "gb": 256,
+     "ram": 12,
+     "url": "https://www.amazon.com.br/dp/B0HJB1C68N?tag=bugsale-20"
+    },
+    {
+     "id": "galaxy-s26-ultra",
+     "nome": "Galaxy S26 Ultra"
+    },
+    {
+     "id": "motorola-signature-27",
+     "nome": "Signature 27",
+     "loja": "Amazon",
+     "preco": 10999,
+     "gb": 256,
+     "ram": 12,
+     "url": "https://www.amazon.com.br/dp/B0HP3RT7PL?tag=bugsale-20"
+    },
+    {
+     "id": "xiaomi-18-pro-max",
+     "nome": "Xiaomi 18 Pro Max",
+     "txt": "chega ao Brasil em jan/2027"
+    }
    ]
   }
  }

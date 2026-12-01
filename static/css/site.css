@@ -3267,3 +3267,35 @@ main.h2.hx{padding-top:24px}
 .al-cv,.hx-ar-cv{position:relative}
 .al-cv .studio,.hx-ar-cv .studio{position:absolute;inset:0;display:grid;place-items:center;background:var(--v-surface)}
 .al-cv .studio img,.hx-ar-cv .studio img{width:auto !important;height:auto !important;max-width:70%;max-height:80%;object-fit:contain !important}
+/* gráficos de colunas: base das barras sempre alinhada, mesmo com legendas de alturas diferentes */
+.mg-cols{align-items:start !important}
+.mg-c .mg-n small{display:block;min-height:16px}
+.mg-c .mg-v{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.mg-nota{font:600 11px/16px Inter,var(--body);color:var(--v-soft);white-space:nowrap}
+/* tabelas dos artigos: rótulos pequenos e colunas dos aparelhos com a mesma largura */
+.mt-tab table{table-layout:fixed;width:100%}
+.mt-tab th:first-child{width:112px}
+.mt-tab tbody th{font:600 12px/16px Inter,var(--body) !important;color:var(--v-soft) !important;padding-right:8px}
+.mt-tab th,.mt-tab td{vertical-align:top;padding-top:8px;padding-bottom:8px;overflow-wrap:anywhere}
+.mt-tab td{font-size:14px;line-height:20px}
+@media (max-width:760px){ .mt-tab th:first-child{width:80px} .mt-tab td{font-size:13px} }
+/* card de ofertas de vários modelos no topo do guia */
+.om-multi .om-loja{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.om-multi .om-v{display:block}
+.om-multi .om-btn.vazio .om-dir b{color:var(--v-soft)}
+@media (max-width:760px){ .mt-tab .fc-wrap{overflow-x:auto} .mt-tab table:has(thead th:nth-child(5)){min-width:560px} }
+.om-multi .om-btn .om-loja{flex:1;overflow:visible;white-space:normal;text-overflow:clip;text-align:left}
+.om-multi .om-row{gap:8px !important}
+html.v2 .ofertas-mini.om-multi .om-btn{padding:8px 16px 8px 24px !important}
+html.v2 .ofertas-mini.om-multi .om-btn.omm{display:flex !important;flex-direction:column;align-items:stretch;justify-content:center;gap:0;min-height:56px !important;padding:8px 16px !important;border-radius:16px !important;text-align:left}
+.omm-n{font:600 14px/20px Inter,var(--body)}
+.omm-l{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.omm-l small{font:500 12px/20px Inter,var(--body);opacity:.7;white-space:nowrap}
+.omm-l b{font:700 14px/20px Inter,var(--body) !important;white-space:nowrap}
+.omm-l b i{font-style:normal;opacity:.7}
+html.v2 .ofertas-mini.om-multi .om-btn.omm{gap:4px !important;margin:0 !important}
+html.v2 .ofertas-mini.om-multi .om-row{display:flex !important;flex-direction:column;gap:8px !important}
+html.v2 .ofertas-mini.om-multi .omm-l{height:20px;align-items:center}html.v2 .ofertas-mini.om-multi .omm-l *{line-height:20px !important;margin:0 !important;padding:0 !important;height:auto !important}
+.ox-cmp{padding:0 8px}
+.rk-mais{padding:0 8px}
+.al-tag{padding:4px 8px !important}
