@@ -3299,3 +3299,6 @@ html.v2 .ofertas-mini.om-multi .omm-l{height:20px;align-items:center}html.v2 .of
 .ox-cmp{padding:0 8px}
 .rk-mais{padding:0 8px}
 .al-tag{padding:4px 8px !important}
+.mt-tab td{padding-right:16px}
+.mt-tab tbody th{line-height:20px !important}
+.mt-tab thead th{color:#F4F4F1 !important}

@@ -2071,7 +2071,7 @@
      "id": "apple-iphone-18-pro-max",
      "nome": "iPhone 18 Pro Max",
      "loja": "Amazon",
-     "preco": 11083.32,
+     "preco": 11083.34,
      "gb": 256,
      "ram": 12,
      "url": "https://www.amazon.com.br/dp/B0HJB1C68N?tag=bugsale-20"
@@ -2094,6 +2094,513 @@
      "nome": "Xiaomi 18 Pro Max",
      "txt": "chega ao Brasil em jan/2027"
     }
+   ]
+  }
+ },
+ {
+  "slug": "iphone-18-pro-max-vs-signature-27-camera",
+  "celular": "iphone-17",
+  "tipo": "lista",
+  "categoria": "Comparativo",
+  "titulo": "iPhone 18 Pro Max ou Signature 27: qual tem a melhor câmera?",
+  "resumo": "O Motorola tirou a melhor nota de câmera do ano e o iPhone tem o melhor vídeo já medido. Comparamos sensor por sensor, nota por nota, e mostramos os pontos fortes e fracos de cada um, além de bateria, tela e preço.",
+  "data": "2026-12-04",
+  "publicar": "2026-12-04T12:00",
+  "teaser": true,
+  "pronto": true,
+  "capa": {
+   "posicao": "50% 50%",
+   "credito": "Arte Bugsale. Imagens dos aparelhos: divulgação"
+  },
+  "chamada": "Um ponto separa os dois no ranking de câmera mais respeitado do mundo: 173 para o Signature 27, 172 para o iPhone 18 Pro. Mas esse empate técnico esconde dois celulares muito diferentes. Um é imbatível no zoom; o outro, no vídeo. A gente abriu as notas do laboratório, comparou as lentes uma a uma e conta onde cada um ganha, onde cada um perde e para quem vale cada real.",
+  "para_quem": "",
+  "veredito": "Para **foto**, principalmente com **zoom** (show, palco, viagem, retrato de longe), o **Signature 27** é a melhor escolha: nota maior, teleobjetiva de 200 MP e ainda leva a bateria que mais dura e a tela mais brilhante, por um preço parecido. Para **vídeo**, Reels e TikTok, o **iPhone 18 Pro Max** continua sendo o melhor celular do mercado, com a melhor estabilização, a câmera frontal mais confiável para redes sociais e o maior valor de revenda. Se você fotografa mais do que filma, vá de Motorola. Se filma mais do que fotografa, vá de iPhone.",
+  "secoes": {
+   "ofertas": [
+    {
+     "id": "apple-iphone-18-pro-max",
+     "nome": "iPhone 18 Pro Max",
+     "loja": "Amazon",
+     "preco": 11083.34,
+     "gb": 256,
+     "ram": 12,
+     "url": "https://www.amazon.com.br/dp/B0HJB1C68N?tag=bugsale-20"
+    },
+    {
+     "id": "motorola-signature-27",
+     "nome": "Signature 27",
+     "loja": "Amazon",
+     "preco": 10999,
+     "gb": 256,
+     "ram": 12,
+     "url": "https://www.amazon.com.br/dp/B0HP3RT7PL?tag=bugsale-20"
+    }
+   ],
+   "ofertasData": "2026-12-03",
+   "blocos": [
+    {
+     "h": "O placar geral: empate técnico"
+    },
+    {
+     "p": [
+      "A DXOMARK, laboratório francês que testa câmeras de celular há mais de dez anos, deu **173 pontos ao Signature 27** e **172 ao iPhone 18 Pro**. O iPhone 18 Pro Max usa exatamente as mesmas câmeras do 18 Pro, então a nota vale para os dois. Só o Huawei Pura 80 Ultra, com 175, está acima deles no ranking mundial.",
+      "Na prática, um ponto é empate. A diferença aparece quando você abre a nota por categoria: o Motorola ganha em zoom e retrato; o iPhone, em vídeo e na câmera principal."
+     ]
+    },
+    {
+     "grafico": {
+      "titulo": "Nota geral de câmera na DXOMARK",
+      "sub": "Quanto maior, melhor. O iPhone testado foi o 18 Pro, com as mesmas câmeras do Pro Max.",
+      "itens": [
+       [
+        "Signature 27",
+        "Motorola",
+        173,
+        "173"
+       ],
+       [
+        "iPhone 18 Pro",
+        "Apple",
+        172,
+        "172"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "As câmeras, lente por lente"
+    },
+    {
+     "tabela": {
+      "titulo": "Ficha das câmeras",
+      "cols": [
+       "",
+       "iPhone 18 Pro Max",
+       "Signature 27"
+      ],
+      "linhas": [
+       [
+        "Principal",
+        "48 MP · sensor 1/1,28\" · abertura variável f/1,48 a f/4",
+        "50 MP Sony LYTIA 910 · sensor 1/1,28\" · f/1,6 · LOFIC"
+       ],
+       [
+        "Ultrawide",
+        "48 MP · 13 mm · 120°",
+        "50 MP · 12 mm · 122°"
+       ],
+       [
+        "Teleobjetiva",
+        "48 MP · 4x (100 mm) · também faz 8x com recorte",
+        "200 MP · 3x (66 mm) · zoom digital até 100x"
+       ],
+       [
+        "Câmera frontal",
+        "18 MP com enquadramento automático",
+        "50 MP"
+       ],
+       [
+        "Vídeo",
+        "4K a 120 quadros",
+        "até 8K a 60 quadros"
+       ],
+       [
+        "Diferencial",
+        "Abertura variável, que controla o fundo desfocado",
+        "Sensor de ação (EVS), que ajuda a congelar movimento"
+       ]
+      ]
+     }
+    },
+    {
+     "p": [
+      "Os dois usam um sensor principal do mesmo tamanho (1/1,28 polegada), que é o que mais pesa na qualidade da foto do dia a dia. As diferenças estão nas pontas.",
+      "**No iPhone**, a novidade é a **abertura variável**: um diafragma de seis lâminas, como o de uma câmera profissional, que fecha para deixar mais coisas em foco (ótimo para foto de grupo) e abre para desfocar o fundo e captar mais luz. **No Motorola**, o destaque é a **teleobjetiva de 200 MP**, que permite cortar a foto e ainda manter detalhe, e o sensor LOFIC, que segura melhor as áreas muito claras e muito escuras na mesma cena, como num show com luz de palco."
+     ]
+    },
+    {
+     "h": "Câmera principal: iPhone na frente"
+    },
+    {
+     "p": [
+      "Na câmera principal, que é a que você mais usa, o iPhone leva vantagem pequena: **181 pontos contra 178** do Motorola em foto. No desfoque de fundo (bokeh) os dois empatam com 175. Em pouca luz também é empate: 150 para o iPhone, a melhor nota do ranking quando foi testado, e 151 para o Signature."
+     ]
+    },
+    {
+     "h": "Zoom: Signature 27 com folga"
+    },
+    {
+     "p": [
+      "Aqui o Motorola abre vantagem. A teleobjetiva de 200 MP recebeu **157 pontos em foto, contra 143 do iPhone**. No uso real com zoom, a diferença é ainda maior: **153 a 138**. Segundo a DXOMARK, o Signature 27 vai muito bem entre **3x e 6x**, a faixa de foto de show, de criança no palco da escola e de prato do outro lado da mesa."
+     ]
+    },
+    {
+     "grafico": {
+      "titulo": "Fotos com zoom (DXOMARK)",
+      "sub": "Nota no uso com zoom. Quanto maior, melhor.",
+      "itens": [
+       [
+        "Signature 27",
+        "teleobjetiva 3x de 200 MP",
+        153,
+        "153"
+       ],
+       [
+        "iPhone 18 Pro",
+        "teleobjetiva 4x de 48 MP",
+        138,
+        "138"
+       ]
+      ]
+     }
+    },
+    {
+     "p": [
+      "**Mas não acredite no \"100x\" da caixa.** O próprio laboratório aponta que, a partir de uns 10x, o Motorola perde detalhe para celulares com lentes mais longas. Acima disso, a foto é reconstruída por inteligência artificial. E a teleobjetiva do iPhone, com 4x, enxerga mais longe sem recorte do que a de 3x do Motorola."
+     ]
+    },
+    {
+     "h": "Vídeo: iPhone, o melhor já medido"
+    },
+    {
+     "p": [
+      "Quando o assunto é filmar, o iPhone segue imbatível. Ele tem a **maior nota de vídeo da história da DXOMARK (176)**, e a câmera principal dele fez **189 em vídeo**, também recorde. O laboratório destacou a estabilização mesmo correndo, o detalhe e o ruído bem controlado. O Signature 27 fica perto, com 173 em vídeo e 182 na câmera principal, e tem um trunfo: a **melhor nota de vídeo com zoom já registrada (143)**."
+     ]
+    },
+    {
+     "grafico": {
+      "titulo": "Vídeo na câmera principal (DXOMARK)",
+      "sub": "Quanto maior, melhor.",
+      "itens": [
+       [
+        "iPhone 18 Pro",
+        "recorde da DXOMARK",
+        189,
+        "189"
+       ],
+       [
+        "Signature 27",
+        "",
+        182,
+        "182"
+       ]
+      ]
+     }
+    },
+    {
+     "destaque": [
+      "Para quem cria conteúdo",
+      "Se você grava Reels, TikTok ou vlog, o iPhone ainda é a escolha mais segura: melhor estabilização, câmera frontal que se enquadra sozinha e os apps de redes sociais costumam processar melhor o vídeo do iPhone. O Motorola compensa com a frontal de 50 MP, que grava em 4K, e o 8K na traseira."
+     ]
+    },
+    {
+     "h": "Placar completo da DXOMARK"
+    },
+    {
+     "tabela": {
+      "titulo": "Notas por categoria",
+      "cols": [
+       "",
+       "iPhone 18 Pro",
+       "Signature 27"
+      ],
+      "linhas": [
+       [
+        "Geral",
+        "172",
+        "**173**"
+       ],
+       [
+        "Foto",
+        "171",
+        "**173**"
+       ],
+       [
+        "Vídeo",
+        "**176**",
+        "173"
+       ],
+       [
+        "Principal (foto)",
+        "**181**",
+        "178"
+       ],
+       [
+        "Desfoque (bokeh)",
+        "175",
+        "175"
+       ],
+       [
+        "Teleobjetiva (foto)",
+        "143",
+        "**157**"
+       ],
+       [
+        "Principal (vídeo)",
+        "**189**",
+        "182"
+       ],
+       [
+        "Pouca luz",
+        "150",
+        "**151**"
+       ],
+       [
+        "Retrato",
+        "157",
+        "**160**"
+       ],
+       [
+        "Zoom",
+        "138",
+        "**153**"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Pontos fracos de cada um"
+    },
+    {
+     "p": [
+      "Nenhum dos dois é perfeito, e a DXOMARK listou os defeitos que encontrou."
+     ]
+    },
+    {
+     "lista": [
+      "**iPhone 18 Pro Max:** cores imprecisas e balanço de branco que \"pula\" entre uma foto e outra; zoom de longe atrás dos rivais; reflexos (flare) contra a luz; e diferença de brilho entre a prévia na tela e o vídeo gravado.",
+      "**Signature 27:** ruído visível em cenas escuras, com textura fina apagada pela redução de ruído; tons de pele mais escuros nem sempre fiéis; perda de contraste com luz forte por trás; e, apesar do sensor de ação, mais borrão em pessoas se mexendo com pouca luz do que em rivais da Vivo e da Huawei."
+     ]
+    },
+    {
+     "h": "Além da câmera"
+    },
+    {
+     "tabela": {
+      "titulo": "O resto da ficha",
+      "cols": [
+       "",
+       "iPhone 18 Pro Max",
+       "Signature 27"
+      ],
+      "linhas": [
+       [
+        "Tela",
+        "6,9\" OLED 120 Hz",
+        "6,8\" tandem OLED 120 Hz, até 12.000 nits em HDR"
+       ],
+       [
+        "Processador",
+        "Apple A20 Pro",
+        "Snapdragon 8 Elite Extreme Gen 6"
+       ],
+       [
+        "Bateria",
+        "5.391 mAh",
+        "7.000 mAh"
+       ],
+       [
+        "Duração (teste da União Europeia)",
+        "62 horas",
+        "77h45"
+       ],
+       [
+        "Recarga com fio",
+        "até 60 W",
+        "90 W"
+       ],
+       [
+        "Peso",
+        "249 g",
+        "227 g"
+       ],
+       [
+        "Atualizações",
+        "sem prazo oficial; histórico de 6 a 7 anos",
+        "7 versões do Android, segurança até 2034"
+       ]
+      ]
+     }
+    },
+    {
+     "grafico": {
+      "titulo": "Quanto dura uma carga no teste da União Europeia",
+      "sub": "Horas por carga completa (selo EPREL). Quanto maior, melhor.",
+      "itens": [
+       [
+        "Signature 27",
+        "7.000 mAh",
+        77.75,
+        "77h45"
+       ],
+       [
+        "iPhone 18 Pro Max",
+        "5.391 mAh",
+        62,
+        "62h"
+       ]
+      ]
+     }
+    },
+    {
+     "p": [
+      "Fora da câmera, o Motorola leva bateria, recarga e peso: dura quase 16 horas a mais no teste europeu, carrega mais rápido e é 22 gramas mais leve. O iPhone responde com desempenho (12.794 pontos no Geekbench 6 contra 12.703, praticamente empate), a melhor eficiência de bateria por mAh e o valor de revenda, que costuma ser bem maior."
+     ]
+    },
+    {
+     "h": "Preço: quase o mesmo"
+    },
+    {
+     "item": {
+      "id": "motorola-signature-27",
+      "faixa": "melhor para foto",
+      "titulo": "Motorola Signature 27",
+      "texto": [
+       "Melhor nota de câmera do ano, o melhor zoom, a bateria que mais dura e a tela mais brilhante. Por R$ 10.999 na versão de 256 GB, sai uns R$ 80 mais barato que o iPhone."
+      ],
+      "oferta": {
+       "id": "motorola-signature-27",
+       "nome": "Signature 27",
+       "loja": "Amazon",
+       "preco": 10999,
+       "gb": 256,
+       "ram": 12,
+       "url": "https://www.amazon.com.br/dp/B0HP3RT7PL?tag=bugsale-20"
+      }
+     }
+    },
+    {
+     "item": {
+      "id": "apple-iphone-18-pro-max",
+      "faixa": "melhor para vídeo",
+      "titulo": "iPhone 18 Pro Max",
+      "texto": [
+       "O melhor vídeo já medido, câmera principal um pouco melhor e o celular que mais segura valor na revenda. Lançado a R$ 12.999, já aparece quase R$ 2 mil abaixo na versão de 256 GB."
+      ],
+      "oferta": {
+       "id": "apple-iphone-18-pro-max",
+       "nome": "iPhone 18 Pro Max",
+       "loja": "Amazon",
+       "preco": 11083.34,
+       "gb": 256,
+       "ram": 12,
+       "url": "https://www.amazon.com.br/dp/B0HJB1C68N?tag=bugsale-20"
+      }
+     }
+    },
+    {
+     "tabela": {
+      "titulo": "Quem ganha em cada ponto",
+      "cols": [
+       "",
+       "Vencedor",
+       "Por quê"
+      ],
+      "linhas": [
+       [
+        "Nota geral",
+        "Signature 27",
+        "173 contra 172: empate técnico"
+       ],
+       [
+        "Câmera principal",
+        "iPhone 18 Pro Max",
+        "181 contra 178 em foto"
+       ],
+       [
+        "Zoom",
+        "Signature 27",
+        "153 contra 138 no uso com zoom"
+       ],
+       [
+        "Vídeo",
+        "iPhone 18 Pro Max",
+        "Maior nota de vídeo já registrada"
+       ],
+       [
+        "Selfie e redes sociais",
+        "iPhone 18 Pro Max",
+        "Enquadramento automático e vídeo mais estável"
+       ],
+       [
+        "Bateria",
+        "Signature 27",
+        "77h45 contra 62h no teste europeu"
+       ],
+       [
+        "Preço",
+        "Empate",
+        "Diferença de uns R$ 80"
+       ]
+      ]
+     }
+    },
+    {
+     "game": [
+      "Ainda em dúvida?",
+      "Descubra qual combina com o seu dia a dia",
+      "Em um minuto, o nosso game cruza o seu jeito de usar o celular com o seu orçamento e mostra o seu match, com as ofertas dele.",
+      "Descobrir meu celular →"
+     ]
+    }
+   ],
+   "fontes": [
+    [
+     "DXOMARK via Gizmochina (Signature 27)",
+     "https://www.gizmochina.com/2026/11/06/motorola-signature-27-ranks-second-over-iphone-18-pro-in-dxomark-camera-test/"
+    ],
+    [
+     "The Gadgeteer (notas do Signature 27)",
+     "https://the-gadgeteer.com/2026/11/06/motorola-signature-27-dxomark-camera-test/"
+    ],
+    [
+     "My Mobile India (Signature 27)",
+     "https://www.mymobileindia.com/motorola-signature-27-becomes-the-worlds-no-2-camera-phone-on-dxomark/"
+    ],
+    [
+     "Memeburn (Signature 27)",
+     "https://memeburn.com/motorola-signature-27-camera-the-action-sensor-didnt-stop-the-blur/"
+    ],
+    [
+     "tech-ish (iPhone 18 Pro)",
+     "https://tech-ish.com/2026/09/20/iphone-18-pro-gets-dxomarks-highest-video-score-but-trails-huawei-overall/"
+    ],
+    [
+     "GSMDome (iPhone 18 Pro)",
+     "https://www.gsmdome.com/iphone-18-pro-takes-dxomark-s-top-video-score-ranks-second-overall"
+    ],
+    [
+     "Mobidevices (iPhone 18 Pro)",
+     "https://mobidevices.com/en/iphone-18-pro-dxomark"
+    ],
+    [
+     "Homescreen (iPhone 18 Pro)",
+     "https://homescreen.pl/en/blog/iphone-18-pro-teardown-dxomark"
+    ],
+    [
+     "Apple (ficha do iPhone 18 Pro Max)",
+     "https://support.apple.com/en-us/148591"
+    ],
+    [
+     "PhoneArena (Signature 27)",
+     "https://www.phonearena.com/news/motorola-signature-27-official_id184398"
+    ],
+    [
+     "HotHardware (Signature 27)",
+     "https://hothardware.com/reviews/motorola-signature-27-snapdragon-8-elite-extreme-gen-6-tandem-oled"
+    ],
+    [
+     "Phototrend (iPhone 18 Pro Max)",
+     "https://phototrend.fr/en/2026/10/iphone-18-pro-max-review/"
+    ],
+    [
+     "EPREL (iPhone 18 Pro Max)",
+     "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2774823"
+    ],
+    [
+     "Newsy Today (Signature 27, selo europeu)",
+     "https://www.newsy-today.com/motorola-signature-27-eu-pre-orders-open-with-price-gap-and-smaller-german-battery/"
+    ]
    ]
   }
  }
