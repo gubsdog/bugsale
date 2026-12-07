@@ -168,7 +168,7 @@ agendados_preview = [a for a in artigos if a.get('status') != 'rascunho' and a['
 paginas = publicados + agendados_preview
 
 def art_json(a, locked=False):
-    d = dict(id=a['slug'], phone=a['celular'], data=a['data'], pub=a['publicar'], cat=a['categoria'], tipo=a.get('tipo', 'review'),
+    d = dict(id=a['slug'], phone=a['celular'], tag=a.get('tag'), data=a['data'], pub=a['publicar'], cat=a['categoria'], tipo=a.get('tipo', 'review'),
              titulo=a['titulo'], dek=a['resumo'])
     for k in ('alvo', 'alvoVs', 'vs', 'indicado'):
         if a.get(k): d[k] = a[k]

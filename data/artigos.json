@@ -2603,5 +2603,321 @@
     ]
    ]
   }
+ },
+ {
+  "slug": "pulseira-ou-smartwatch-fit3-band10-redmi-watch-5-active",
+  "celular": "galaxy-a07",
+  "tag": "Gadgets",
+  "tipo": "lista",
+  "categoria": "Comparativo",
+  "titulo": "Pulseira ou relógio? Galaxy Fit3, Huawei Band 10 ou Redmi Watch 5 Active",
+  "resumo": "Três vestíveis baratos que contam passos, medem o sono e avisam das mensagens. Comparamos tela, bateria, chamadas e preço e mostramos qual combina com a sua rotina.",
+  "data": "2026-12-07",
+  "publicar": "2026-12-07T17:00",
+  "teaser": true,
+  "pronto": true,
+  "capa": {
+   "posicao": "50% 50%",
+   "credito": "Arte Bugsale. Imagens dos aparelhos: divulgação"
+  },
+  "chamada": "Você não precisa gastar mil reais para saber quanto andou, como dormiu ou quem mandou mensagem enquanto o celular estava na bolsa. Por menos de R$ 400 dá para escolher entre duas pulseiras fininhas e um relógio de tela grande. A dúvida é outra: você quer algo que some no pulso ou algo que faça as vezes do celular? A gente comparou os três mais procurados e conta para quem cada um foi feito.",
+  "para_quem": "",
+  "veredito": "Se você quer **gastar pouco e esquecer que está usando**, o **Galaxy Fit3** é a escolha: o mais barato, tela grande para uma pulseira e queda detectada, ótimo para quem usa Samsung. Se você **dorme com ele e quer a pulseira mais leve**, vá de **Huawei Band 10**: 15 gramas, tela bonita e bateria de duas semanas. Se você **quer atender ligação pelo pulso** e prefere uma tela de relógio de verdade, o **Redmi Watch 5 Active** entrega isso e a maior bateria dos três. Nenhum tem GPS: para correr com mapa, guarde o celular no bolso.",
+  "secoes": {
+   "ofertas": [
+    {
+     "id": "fit3",
+     "nome": "Galaxy Fit3",
+     "loja": "Magalu",
+     "preco": 179.1,
+     "url": "https://www.magazineluiza.com.br/smartband-samsung-galaxy-fit3-grafite/p/237271000/te/smba/?partner_id=3440&promoter_id=5850299&seller_id=magazineluiza"
+    },
+    {
+     "id": "band10",
+     "nome": "Huawei Band 10",
+     "loja": "Magalu",
+     "preco": 269.1,
+     "url": "https://www.magazineluiza.com.br/smartband-huawei-band-10-preto/p/240744700/te/smba/?partner_id=3440&promoter_id=5850299&seller_id=magazineluiza"
+    },
+    {
+     "id": "rw5a",
+     "nome": "Redmi Watch 5 Active",
+     "loja": "Magalu",
+     "preco": 359.99,
+     "url": "https://www.magazineluiza.com.br/relogio-smartwatch-xiaomi-redmi-watch-5-active-alexa-18-dias-bateria-chamadas-bluetooth-preto/p/dge206b088/te/rw5a/?partner_id=3440&promoter_id=5850299"
+    }
+   ],
+   "ofertasData": "2026-12-07",
+   "blocos": [
+    {
+     "h": "Pulseira ou relógio: o que muda no dia a dia"
+    },
+    {
+     "p": [
+      "A **pulseira** é a escolha de quem quer usar o tempo todo, inclusive para dormir, sem sentir nada no braço. A tela é estreita, boa para ver hora, passos e notificações, mas apertada para ler mensagem longa.",
+      "O **relógio** tem tela quadrada e grande. Dá para ler a mensagem inteira, ver o mapa do treino e, no caso do Redmi, falar ao telefone sem tirar o celular do bolso. Em troca, pesa mais e chama mais atenção no pulso.",
+      "Os três fazem o básico muito bem: contam passos, medem batimentos e oxigênio no sangue, acompanham o sono, avisam das mensagens e aguentam banho e piscina (5 ATM)."
+     ]
+    },
+    {
+     "tabela": {
+      "titulo": "Ficha lado a lado",
+      "cols": [
+       "",
+       "Galaxy Fit3",
+       "Huawei Band 10",
+       "Redmi Watch 5 Active"
+      ],
+      "linhas": [
+       [
+        "Formato",
+        "Pulseira",
+        "Pulseira",
+        "Relógio"
+       ],
+       [
+        "Tela",
+        "1,6\" AMOLED",
+        "1,47\" AMOLED",
+        "**2\" LCD**"
+       ],
+       [
+        "Bateria",
+        "até 13 dias",
+        "até 14 dias",
+        "**até 18 dias**"
+       ],
+       [
+        "Chamadas",
+        "Não",
+        "Não",
+        "**Sim, com microfone**"
+       ],
+       [
+        "Assistente",
+        "Não",
+        "Não",
+        "Alexa"
+       ],
+       [
+        "GPS",
+        "Não",
+        "Não",
+        "Não"
+       ],
+       [
+        "Água",
+        "5 ATM",
+        "5 ATM",
+        "5 ATM"
+       ],
+       [
+        "Peso sem pulseira",
+        "18,5 g",
+        "**15 g**",
+        "30,6 g"
+       ],
+       [
+        "Preço hoje",
+        "**R$ 179,10**",
+        "R$ 269,10",
+        "R$ 359,99"
+       ]
+      ]
+     }
+    },
+    {
+     "grafico": {
+      "titulo": "Quanto dura uma carga",
+      "sub": "Dias em uso típico, segundo os fabricantes. Quanto maior, melhor.",
+      "itens": [
+       [
+        "Redmi Watch 5 Active",
+        "Xiaomi · 470 mAh",
+        18,
+        "18 dias"
+       ],
+       [
+        "Huawei Band 10",
+        "Huawei",
+        14,
+        "14 dias"
+       ],
+       [
+        "Galaxy Fit3",
+        "Samsung · 208 mAh",
+        13,
+        "13 dias",
+        "3,5 dias com tela sempre ligada"
+       ]
+      ]
+     }
+    },
+    {
+     "p": [
+      "Na prática, todo mundo vai carregar uma vez por semana ou a cada dez dias. A diferença aparece quando você liga a **tela sempre acesa**: no Fit3, a bateria cai para uns três dias e meio. No Redmi, como a tela é LCD, essa opção pesa menos do que parece porque ele começa com folga."
+     ]
+    },
+    {
+     "h": "Galaxy Fit3: para quem quer o básico bem feito"
+    },
+    {
+     "p": [
+      "Pense em quem trabalha sentado, quer lembrar de levantar, contar os passos do dia e ver quem mandou mensagem sem pegar o celular na reunião. O Fit3 é isso: uma pulseira discreta, com a **maior tela entre as pulseiras** e corpo de alumínio que não parece brinquedo.",
+      "Ele tem **detecção de queda**, que avisa um contato se você cair e não responder, um detalhe que faz diferença para quem pedala ou para dar de presente aos pais. Funciona com qualquer Android, mas brilha mais em celular Samsung, onde conversa direto com o app Samsung Health."
+     ]
+    },
+    {
+     "item": {
+      "id": "fit3",
+      "nome": "Samsung Galaxy Fit3",
+      "img": "img/gadgets/fit3.webp",
+      "faixa": "o mais barato",
+      "titulo": "Samsung Galaxy Fit3",
+      "texto": [
+       "Lançado a R$ 549, hoje sai por **R$ 179,10** no Pix. Tela de 1,6\" AMOLED, mais de 100 exercícios, detecção de queda e até 13 dias de bateria. Ponto fraco: com a tela sempre ligada, dura só uns três dias e meio."
+      ],
+      "preco": [
+       "Hoje no Pix, na Magalu",
+       "R$ 179,10"
+      ],
+      "oferta": {
+       "loja": "Magalu",
+       "preco": 179.1,
+       "url": "https://www.magazineluiza.com.br/smartband-samsung-galaxy-fit3-grafite/p/237271000/te/smba/?partner_id=3440&promoter_id=5850299&seller_id=magazineluiza"
+      }
+     }
+    },
+    {
+     "h": "Huawei Band 10: para quem esquece que está usando"
+    },
+    {
+     "p": [
+      "Se a sua ideia é medir o sono, a Band 10 é a mais confortável para dormir: **15 gramas**, a mais leve dos três, com cantos arredondados que não marcam o pulso. A tela AMOLED é bonita e o app Huawei Health traz relatórios de sono bem detalhados.",
+      "É a pulseira de quem caminha, faz academia e quer acompanhar a evolução sem complicação. Num teste independente, a bateria passou de dez dias com uso real. O ponto de atenção é a **leitura de batimentos**, que oscilou mais do que a dos concorrentes no teste da Altroconsumo durante exercícios intensos."
+     ]
+    },
+    {
+     "item": {
+      "id": "band10",
+      "nome": "Huawei Band 10",
+      "img": "img/gadgets/band10.webp",
+      "faixa": "a mais leve",
+      "titulo": "Huawei Band 10",
+      "texto": [
+       "Por **R$ 269,10** no Pix, leva tela AMOLED de 1,47\", 100 modos de esporte e até 14 dias de bateria em só 15 gramas. Ponto fraco: os batimentos podem variar no treino pesado."
+      ],
+      "oferta": {
+       "loja": "Magalu",
+       "preco": 269.1,
+       "url": "https://www.magazineluiza.com.br/smartband-huawei-band-10-preto/p/240744700/te/smba/?partner_id=3440&promoter_id=5850299&seller_id=magazineluiza"
+      },
+      "preco": [
+       "Hoje no Pix, na Magalu",
+       "R$ 269,10"
+      ]
+     }
+    },
+    {
+     "h": "Redmi Watch 5 Active: para quem quer largar o celular"
+    },
+    {
+     "p": [
+      "Este é para quem vive com as mãos ocupadas: quem dirige o dia inteiro, cozinha, cuida de criança ou trabalha na rua. Com **microfone e alto-falante**, você atende ligação pelo pulso, e com a **Alexa** pede um lembrete ou um alarme falando com o relógio.",
+      "A tela de **2 polegadas** é a maior dos três e deixa ler mensagem inteira. A bateria também é a maior: até 18 dias. Em troca, a tela é LCD, então fica menos nítida sob sol forte, e o corpo é de plástico. Também não tem modos para esportes na água, apesar de aguentar mergulho de piscina."
+     ]
+    },
+    {
+     "item": {
+      "id": "rw5a",
+      "nome": "Xiaomi Redmi Watch 5 Active",
+      "img": "img/gadgets/rw5a.webp",
+      "faixa": "o mais completo",
+      "titulo": "Xiaomi Redmi Watch 5 Active",
+      "texto": [
+       "Lançado a R$ 599, hoje sai por **R$ 359,99** no Pix. Chamadas pelo pulso, Alexa, mais de 140 modos de treino e 18 dias de bateria. Pontos fracos: tela LCD que perde brilho no sol forte e o dobro do peso das pulseiras (30,6 g sem pulseira)."
+      ],
+      "preco": [
+       "Hoje no Pix, na Magalu",
+       "R$ 359,99"
+      ],
+      "oferta": {
+       "loja": "Magalu",
+       "preco": 359.99,
+       "url": "https://www.magazineluiza.com.br/relogio-smartwatch-xiaomi-redmi-watch-5-active-alexa-18-dias-bateria-chamadas-bluetooth-preto/p/dge206b088/te/rw5a/?partner_id=3440&promoter_id=5850299"
+      }
+     }
+    },
+    {
+     "destaque": [
+      "Nenhum dos três tem GPS",
+      "Para ver o trajeto e o ritmo da corrida, eles usam o GPS do celular. Ou seja: se você quer correr sem levar o telefone, nenhum deles serve. Nesse caso, vale subir de faixa para um relógio com GPS próprio."
+     ]
+    },
+    {
+     "h": "Qual combina com você"
+    },
+    {
+     "tabela": {
+      "titulo": "Escolha pelo seu jeito",
+      "cols": [
+       "",
+       "Melhor escolha",
+       "Por quê"
+      ],
+      "linhas": [
+       [
+        "Gastar pouco",
+        "Galaxy Fit3",
+        "O mais barato, com tela grande e queda detectada"
+       ],
+       [
+        "Dormir com ele",
+        "Huawei Band 10",
+        "15 gramas e bons relatórios de sono"
+       ],
+       [
+        "Atender ligação",
+        "Redmi Watch 5 Active",
+        "O único com microfone e Alexa"
+       ],
+       [
+        "Carregar menos",
+        "Redmi Watch 5 Active",
+        "Até 18 dias por carga"
+       ],
+       [
+        "Celular Samsung",
+        "Galaxy Fit3",
+        "Integração direta com o Samsung Health"
+       ],
+       [
+        "Presente para os pais",
+        "Galaxy Fit3",
+        "Detecção de queda e uso simples"
+       ]
+      ]
+     }
+    }
+   ],
+   "fontes": [
+    [
+     "Samsung (especificações do Galaxy Fit3)",
+     "https://www.samsung.com/br/watches/galaxy-fit/galaxy-fit3-gray-bluetooth-sm-r390nzaazto/"
+    ],
+    [
+     "Huawei (especificações da Band 10)",
+     "https://consumer.huawei.com/br/wearables/band10/specs/"
+    ],
+    [
+     "Xiaomi Brasil (especificações do Redmi Watch 5 Active)",
+     "https://www.mi.com/br/product/redmi-watch-5-active/specs"
+    ],
+    [
+     "Magazine Luiza (preços de 07/12/2026)",
+     "https://www.magazineluiza.com.br/"
+    ]
+   ]
+  }
  }
 ]

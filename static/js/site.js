@@ -235,7 +235,7 @@ function readLink(a){ return `<a class="btn primary" href="${artURL(a)}">Leia o 
 const byline = a => `<span class="avatar">${LOGO_SQ}</span> Equipe Bugsale · <time datetime="${a.data}">${dataBR(a.data)}</time>`;
 /* o celular do artigo, com a capa própria do artigo no lugar da foto quando houver */
 const PA = (a, inteira) => !a.capa ? P(a.phone) : Object.assign({}, P(a.phone), {capa:true, foto: inteira || !a.capa.card ? a.capa : Object.assign({}, a.capa, {src:a.capa.card, sm:a.capa.cardSm})});
-const kicker = a => `<span class="kicker">${esc(a.cat)} · <span class="brandtag">${esc(P(a.phone).marcaMenu)}</span></span>`;
+const kicker = a => `<span class="kicker">${esc(a.cat)} · <span class="brandtag">${esc(a.tag || P(a.phone).marcaMenu)}</span></span>`;
 
 function heroHTML(a){
   const p = PA(a);
@@ -354,7 +354,7 @@ const PERFIL_CURTO = {
   "moto-g-max":"Para quem quer câmera de 200 MP gastando pouco.",
   "poco-x8-pro":"Para quem joga e quer bateria enorme sem pagar preço de topo."
 };
-const tag2 = a => `<span class="tg"><span>${esc(a.cat)}</span><b>${esc(P(a.phone).marcaMenu)}</b></span>`;
+const tag2 = a => `<span class="tg"><span>${esc(a.cat)}</span><b>${esc(a.tag || P(a.phone).marcaMenu)}</b></span>`;
 function img2(p, grande){
   if(p.foto && grande && p.foto.card) return `<picture><source media="(max-width:760px)" srcset="${R}${p.foto.card}"><img src="${R}${p.foto.src}" alt="${esc(p.capa ? "Montagem de comparativo com o " + p.full : p.full + " em uso")}" style="object-position:${p.foto.pos}" loading="lazy"></picture>`;
   if(p.foto) return `<img src="${R}${grande ? p.foto.src : p.foto.sm}" alt="${esc(p.capa ? "Montagem de comparativo com o " + p.full : p.full + " em uso")}" style="object-position:${p.foto.pos}" loading="lazy">`;
@@ -597,7 +597,7 @@ function renderBrand2(brand){
   const modelo = new URLSearchParams(location.search).get("modelo");
   const label = brand==="Apple" ? "iPhone" : brand, pg = BRAND_PAGE[brand];
   const ids = Object.keys(MQ_DATA.phones).filter(id=>P(id).marca===brand);
-  let arts = publicados().filter(a => P(a.phone).marca === brand || (a.vs && P(a.vs).marca === brand)).sort(porData);
+  let arts = publicados().filter(a => !a.tag && P(a.phone).marca === brand || (a.vs && P(a.vs).marca === brand)).sort(porData);
   if(modelo){
     arts = arts.filter(a => a.phone===modelo || a.vs===modelo);
     if(MQ_DATA.preview) arts = arts.concat(MQ_DATA.articles.filter(a => prevOK(a) && (a.phone===modelo || a.vs===modelo)));
@@ -623,7 +623,7 @@ function renderArticles(brand){
   if(document.documentElement.classList.contains("v2")) return renderBrand2(brand);
   const main = document.getElementById("content");
   const modelo = new URLSearchParams(location.search).get("modelo");
-  let arts = publicados().filter(a => !brand || P(a.phone).marca === brand || (a.vs && P(a.vs).marca === brand)).sort(porData);
+  let arts = publicados().filter(a => !brand || !a.tag && P(a.phone).marca === brand || (a.vs && P(a.vs).marca === brand)).sort(porData);
   if(brand && modelo) arts = arts.filter(a => a.phone===modelo || a.vs===modelo);
   const teasers = brand ? [] : MQ_DATA.articles.filter(a=>a.locked && a.teaser).sort((a,b)=>a.pub.localeCompare(b.pub));
   const fila = (!brand && MQ_DATA.preview) ? MQ_DATA.articles.filter(a=>a.locked && !a.teaser).sort((a,b)=>a.pub.localeCompare(b.pub)) : [];
