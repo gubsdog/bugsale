@@ -8,7 +8,7 @@
   "specs": {
    "lancamento": "Set/2025",
    "precoN": 899,
-   "atualN": 737,
+   "atualN": 767,
    "minimoN": 533,
    "tela": "6,7\" PLS LCD · 720×1600",
    "taxaN": 90,
@@ -34,7 +34,7 @@
    "updSeg": "6 anos",
    "updSegN": 6,
    "preco": "R$ 899",
-   "atual": "R$ 737",
+   "atual": "R$ 767",
    "minimo": "R$ 533",
    "taxa": "90 Hz",
    "bateria": "5.000 mAh",
@@ -85,6 +85,10 @@
    {
     "data": "2026-11-30",
     "preco": 737
+   },
+   {
+    "data": "2026-12-07",
+    "preco": 767
    }
   ]
  },
@@ -97,7 +101,7 @@
   "specs": {
    "lancamento": "Ago/2025",
    "precoN": 1699,
-   "atualN": 1203,
+   "atualN": 1193,
    "minimoN": 764,
    "tela": "6,7\" Super AMOLED · 1080×2340",
    "taxaN": 90,
@@ -123,7 +127,7 @@
    "updSeg": "6 anos",
    "updSegN": 6,
    "preco": "R$ 1.699",
-   "atual": "R$ 1.203",
+   "atual": "R$ 1.193",
    "minimo": "R$ 764",
    "taxa": "90 Hz",
    "bateria": "5.000 mAh",
@@ -160,6 +164,10 @@
    {
     "data": "2026-11-30",
     "preco": 1203
+   },
+   {
+    "data": "2026-12-07",
+    "preco": 1193
    }
   ]
  },
@@ -172,7 +180,7 @@
   "specs": {
    "lancamento": "Mar/2026",
    "precoN": 3599,
-   "atualN": 1752,
+   "atualN": 1961,
    "minimoN": 1457,
    "tela": "6,7\" Super AMOLED Plus · 1080×2340",
    "taxaN": 120,
@@ -198,7 +206,7 @@
    "updSeg": null,
    "updSegN": null,
    "preco": "R$ 3.599",
-   "atual": "R$ 1.752",
+   "atual": "R$ 1.961",
    "minimo": "R$ 1.457",
    "taxa": "120 Hz",
    "bateria": "5.000 mAh",
@@ -268,6 +276,10 @@
    {
     "data": "2026-11-30",
     "preco": 1752
+   },
+   {
+    "data": "2026-12-07",
+    "preco": 1961
    }
   ],
   "historicoFonte": "Zoom"
@@ -281,7 +293,7 @@
   "specs": {
    "lancamento": "Fev/2026",
    "precoN": 7499,
-   "atualN": 4264,
+   "atualN": 4631,
    "minimoN": 3523,
    "tela": "6,3\" Dynamic LTPO AMOLED 2X · 1080×2340",
    "taxaN": 120,
@@ -307,7 +319,7 @@
    "updSeg": null,
    "updSegN": null,
    "preco": "R$ 7.499",
-   "atual": "R$ 4.264",
+   "atual": "R$ 4.631",
    "minimo": "R$ 3.523",
    "taxa": "120 Hz",
    "bateria": "4.300 mAh",
@@ -358,6 +370,10 @@
    {
     "data": "2026-11-30",
     "preco": 4264
+   },
+   {
+    "data": "2026-12-07",
+    "preco": 4631
    }
   ]
  },
@@ -648,7 +664,7 @@
   "specs": {
    "lancamento": "Set/2025",
    "precoN": 7999,
-   "atualN": 6209,
+   "atualN": 6981,
    "minimoN": 4669,
    "tela": "6,3\" LTPO Super Retina XDR OLED · 1206×2622",
    "taxaN": 120,
@@ -674,7 +690,7 @@
    "updSeg": "Sem número oficial",
    "updSegN": null,
    "preco": "R$ 7.999",
-   "atual": "R$ 6.209",
+   "atual": "R$ 6.981",
    "minimo": "R$ 4.669",
    "taxa": "120 Hz",
    "bateria": "3.692 mAh",
@@ -741,6 +757,10 @@
    {
     "data": "2026-11-30",
     "preco": 6209
+   },
+   {
+    "data": "2026-12-07",
+    "preco": 6981
    }
   ],
   "historicoFonte": "Zoom"
@@ -754,7 +774,7 @@
   "specs": {
    "lancamento": "Mai/2025",
    "precoN": 2499,
-   "atualN": 1777,
+   "atualN": 1986,
    "minimoN": 1334,
    "tela": "6,67\" pOLED · 1220×2712",
    "taxaN": 120,
@@ -780,7 +800,7 @@
    "updSeg": "4 anos",
    "updSegN": 4,
    "preco": "R$ 2.499",
-   "atual": "R$ 1.777",
+   "atual": "R$ 1.986",
    "minimo": "R$ 1.334",
    "taxa": "120 Hz",
    "bateria": "5.200 mAh",
@@ -891,6 +911,10 @@
    {
     "data": "2026-11-30",
     "preco": 1777
+   },
+   {
+    "data": "2026-12-07",
+    "preco": 1986
    }
   ],
   "historicoFonte": "Zoom"
@@ -979,7 +1003,7 @@
   "specs": {
    "lancamento": "Mar/2026 (Brasil)",
    "precoN": 4499,
-   "atualN": 2946,
+   "atualN": 2752,
    "minimoN": 1703,
    "tela": "6,7\" pOLED · 1220×2712",
    "taxaN": 120,
@@ -1005,7 +1029,7 @@
    "updSeg": "5 anos",
    "updSegN": 5,
    "preco": "R$ 4.499",
-   "atual": "R$ 2.946",
+   "atual": "R$ 2.752",
    "minimo": "R$ 1.703",
    "taxa": "120 Hz",
    "bateria": "4.800 mAh",
@@ -1034,6 +1058,10 @@
    {
     "data": "2026-11-30",
     "preco": 2946
+   },
+   {
+    "data": "2026-12-07",
+    "preco": 2752
    }
   ]
  },
@@ -1121,7 +1149,7 @@
   "specs": {
    "lancamento": "Abr/2026",
    "precoN": 12999,
-   "atualN": 4529,
+   "atualN": 4532,
    "minimoN": 4499,
    "tela": "7,0\" LTPO AMOLED dobrável · 1224×2992",
    "taxaN": 165,
@@ -1148,7 +1176,7 @@
    "updSegN": 5,
    "cores": "Orient Blue, Cocoa",
    "preco": "R$ 12.999",
-   "atual": "R$ 4.529",
+   "atual": "R$ 4.532",
    "minimo": "R$ 4.499",
    "taxa": "165 Hz",
    "bateria": "5.000 mAh",
@@ -1213,6 +1241,10 @@
    {
     "data": "2026-11-30",
     "preco": 4529
+   },
+   {
+    "data": "2026-12-07",
+    "preco": 4532
    }
   ],
   "historicoFonte": "Zoom"

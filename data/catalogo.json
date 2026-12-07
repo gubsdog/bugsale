@@ -1,6 +1,6 @@
 {
  "versao": "1.4.1-beta",
- "data_consulta": "2026-11-30",
+ "data_consulta": "2026-12-07",
  "mercado_alvo": "BR",
  "total_modelos": 77,
  "convencoes": {
@@ -139,34 +139,41 @@
      "posicao": null
     }
    ],
-   "preco_medio_brl": 737,
+   "preco_medio_brl": 767,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
-    "quantidade_canais": 3,
+    "quantidade_canais": 4,
     "menor_brl": 718.0,
-    "maior_brl": 774.9,
+    "maior_brl": 809.1,
     "cotacoes": [
      {
-      "titulo": "Celular Galaxy A07 128GB 4g Samsung",
+      "titulo": "Celular Galaxy A07 128GB 4G Samsung",
       "loja": "KaBuM!",
       "preco_brl": 718.0,
       "fonte": "https://www.kabum.com.br/produto/921237/smartphone-galaxy-a07-128gb-4g-samsung",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Smartphone Samsung Galaxy A07 128GB 4GB RAM Violeta",
-      "loja": "Americanas",
-      "preco_brl": 719.0,
-      "fonte": "https://www.americanas.com.br/celular-samsung-galaxy-a07-128gb--4gb--camera-50mp--tela-6-7---protecao-ip54--violeta/p",
+      "titulo": "Smartphone Galaxy A07 128GB 4GB Câmera 50MP Tela 6.7 IP54 Samsung",
+      "loja": "Americanas (loja oficial no Magalu)",
+      "preco_brl": 758.95,
+      "fonte": "https://m.magazineluiza.com.br/smartphone-galaxy-a07-128gb-4gb-camera-50mp-tela-6-7-protecao-ip54-samsung/p/kc4f1c2cga/te/ga07/?seller_id=oficialamericanas",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Celular Samsung Galaxy A07 128GB Violeta 4GB RAM Tela 6,7\" Câm. Dupla + Selfie 8MP",
+      "titulo": "Smartphone A07 128GB 4G Preto A075M Samsung",
+      "loja": "Lojas Colombo (loja oficial no Magalu)",
+      "preco_brl": 780.27,
+      "fonte": "https://m.magazineluiza.com.br/smartphone-a07-128-gb-camera-50-mp-2-mp-4g-preto-a075m-samsung/p/kbg315fa28/te/ga07/?seller_id=lojascolombooficial",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Celular Samsung Galaxy A07 128GB Verde 4GB RAM Tela 6,7\"",
       "loja": "Magazine Luiza",
-      "preco_brl": 774.9,
-      "fonte": "https://www.magazineluiza.com.br/celular-samsung-galaxy-a07-128gb-violeta-4gb-ram-tela-67-cam-dupla-selfie-8mp/p/240466100/te/ga07/?seller_id=magazineluiza",
+      "preco_brl": 809.1,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-a07-128gb-verde-4gb-ram-tela-67-cam-dupla-selfie-8mp/p/240466200/te/ga07/?seller_id=magazineluiza",
       "armazenamento_gb": 128
      }
     ]
@@ -572,34 +579,34 @@
      "posicao": 2
     }
    ],
-   "preco_medio_brl": 918,
+   "preco_medio_brl": 964,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
     "quantidade_canais": 3,
-    "menor_brl": 879.0,
-    "maior_brl": 949.05,
+    "menor_brl": 927.91,
+    "maior_brl": 1014.82,
     "cotacoes": [
      {
-      "titulo": "Smartphone Samsung Galaxy A17, 128GB, RAM 4GB, Câmera Tripla 50MP + Selfie 13MP, Tela 6.7\", Preto - SM-A175FZKLZTO",
-      "loja": "KaBuM!",
-      "preco_brl": 879.0,
-      "fonte": "https://www.kabum.com.br/produto/927085/smartphone-ssg-glxy-a17-4g-128gb-sm-a175fzklzto-preto",
+      "titulo": "Celular Samsung Galaxy A17 com IA, 128GB, 4GB RAM, Cam 50MP, Tela 6,7\", NFC, IP54",
+      "loja": "Samsung (loja oficial no Magalu)",
+      "preco_brl": 927.91,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-a17-com-ia-128gb-4gb-ram-cam-de-50mp-tela-de-6-7-nfc-ip54/p/kff0ggf3g2/te/ga17/?seller_id=samsung",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Smartphone Samsung Galaxy A17 128GB 4GB RAM 4G Preto",
-      "loja": "Magazine Luiza",
-      "preco_brl": 926.1,
-      "fonte": "https://www.magazineluiza.com.br/smartphone-samsung-galaxy-a17-128gb-4gb-ram-4g-preto/p/cb0h8c31h9/te/ga17/?seller_id=commcenter",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Samsung Galaxy A17 128GB 4GB RAM Preto Tela 6.7\" Super AMOLED Câmera 50MP IA NFC IP54",
-      "loja": "Americanas",
+      "titulo": "Smartphone Samsung Galaxy A17 com IA 128GB 4GB RAM Azul",
+      "loja": "Americanas (loja oficial no Magalu)",
       "preco_brl": 949.05,
-      "fonte": "https://www.americanas.com.br/celular-samsung-galaxy-a17-com-ia--128gb--4gb-ram--camera-de-50mp--tela-de-6-7---nfc--ip54--preto/p",
+      "fonte": "https://m.magazineluiza.com.br/smartphone-samsung-galaxy-a17-com-ia-128gb-4gb-ram-camera-de-50mp-tela-de-6-7-nfc-ip54-azul/p/ge8484hg5e/te/ga17/?seller_id=oficialamericanas",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Smartphone Samsung Galaxy A17 128GB 4GB 50MP IP54 Cinza",
+      "loja": "Lojas Edmil (Magalu)",
+      "preco_brl": 1014.82,
+      "fonte": "https://m.magazineluiza.com.br/smartphone-samsung-galaxy-a17-128gb-4gb-50mp-tela-6-7-ip54-cinza/p/gb3a93effj/te/ga17/?seller_id=lojasedmil",
       "armazenamento_gb": 128
      }
     ]
@@ -785,34 +792,34 @@
      "posicao": null
     }
    ],
-   "preco_medio_brl": 1203,
+   "preco_medio_brl": 1193,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
     "quantidade_canais": 3,
-    "menor_brl": 1099.0,
-    "maior_brl": 1386.9,
+    "menor_brl": 1043.95,
+    "maior_brl": 1399.0,
     "cotacoes": [
      {
-      "titulo": "Celular Samsung Galaxy A17 5G, 128GB, 4GB, 50MP Tela 6.7\"",
-      "loja": "Samsung",
-      "preco_brl": 1099.0,
-      "fonte": "https://shop.samsung.com/br/galaxy-a17-5g/p",
+      "titulo": "Smartphone Samsung Galaxy A17 5G com IA 128GB 4GB RAM Preto",
+      "loja": "Americanas (loja oficial no Magalu)",
+      "preco_brl": 1043.95,
+      "fonte": "https://m.magazineluiza.com.br/smartphone-samsung-galaxy-a17-5g-com-ia-128gb-4gb-ram-camera-50mp-tela-de-6-7-nfc-ip54-preto/p/kg46h8fgbj/te/ga17/?seller_id=oficialamericanas",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Smartphone Ssg Glxy A17 5g 128gb Sm-a176bzkuzto Preto",
+      "titulo": "Celular Samsung Galaxy A17 5G com IA, 128GB, 4GB RAM, NFC, IP54",
+      "loja": "Samsung (loja oficial no Magalu)",
+      "preco_brl": 1135.63,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-a17-5g-com-ia-128gb-4gb-ram-cam-de-50mp-tela-de-6-7-nfc-ip54/p/cfj088ede6/te/ga17/?seller_id=samsung",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Celular Samsung Galaxy A17 128GB 5G 4GB RAM Cinza",
       "loja": "Magazine Luiza",
-      "preco_brl": 1123.9,
-      "fonte": "https://www.magazineluiza.com.br/smartphone-ssg-glxy-a17-5g-128gbb-sm-a176bzkuzto-preto-samsung/p/cca1j377gg/te/ga17/?seller_id=primetek",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Smartphone Samsung Galaxy A17 5G, 128GB, 4GB RAM, 90Hz, 50MP, Preto",
-      "loja": "KaBuM!",
-      "preco_brl": 1386.9,
-      "fonte": "https://www.kabum.com.br/produto/921236/smartphone-samsung-galaxy-a17-5g-128gb-preto-ram-4gb-tela-6-7-camera-tripla-50mp-selfie-13mp",
+      "preco_brl": 1399.0,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-a17-128gb-5g-4gb-ram-cinza-67-cam-tripla-selfie-13mp/p/240466700/te/ga17/?seller_id=magazineluiza",
       "armazenamento_gb": 128
      }
     ]
@@ -1919,41 +1926,41 @@
      "posicao": 9
     }
    ],
-   "preco_medio_brl": 1752,
+   "preco_medio_brl": 1961,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
     "quantidade_canais": 4,
-    "menor_brl": 1699.0,
-    "maior_brl": 1799.1,
+    "menor_brl": 1799.1,
+    "maior_brl": 2157.31,
     "cotacoes": [
      {
-      "titulo": "Samsung Galaxy A57 128GB",
-      "loja": "Magazine Luiza",
-      "preco_brl": 1699.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-a57",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Celular Samsung Galaxy A57 5G 128GB, 8GB RAM",
-      "loja": "Mercado Livre",
-      "preco_brl": 1709.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-a57",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Samsung Galaxy A57 5G 128GB 8GB RAM Azul Escuro",
-      "loja": "Americanas",
-      "preco_brl": 1799.0,
-      "fonte": "https://www.americanas.com.br/samsung-galaxy-a57-5g-128gb-8gb-ram-camera-tripla-50mp-tela-super-amoled-6-7--recursos-azul-escuro/p",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Celular Samsung Galaxy A57 5G 128GB, 8GB RAM, Recursos AI",
-      "loja": "Samsung",
+      "titulo": "Celular Samsung Galaxy A57 5G 128GB 8GB RAM Câmera 50MP IP68 Super AMOLED 6,7\"",
+      "loja": "Samsung (loja oficial no Magalu)",
       "preco_brl": 1799.1,
-      "fonte": "https://shop.samsung.com/br/galaxy-a57/p",
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-a57-5g-128gb-8gb-ram-camera-50mp-ip68-super-amoled-6-7-recursos-ai/p/eh3e7eg1c8/te/ga57/?seller_id=samsung",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Smartphone Samsung Galaxy A57 128GB 8GB RAM 5G Cinza",
+      "loja": "Commcenter (Magalu)",
+      "preco_brl": 1889.1,
+      "fonte": "https://m.magazineluiza.com.br/smartphone-samsung-galaxy-a57-128gb-8gb-ram-5g-cinza/p/bk74hbj064/te/ga57/?seller_id=commcenter",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Celular Samsung Galaxy A57 128GB 5G 8GB RAM Azul Claro 6,7\"",
+      "loja": "Magazine Luiza",
+      "preco_brl": 1999.0,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-a57-128gb-5g-8gb-ram-azul-claro-67-cam-tripla-selfie-12mp/p/241492700/te/ga57/?seller_id=magazineluiza",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Smartphone Galaxy A57 128GB 8GB RAM 5G Tela 6,7\" Samsung",
+      "loja": "Carrefour (loja oficial no Magalu)",
+      "preco_brl": 2157.31,
+      "fonte": "https://m.magazineluiza.com.br/smartphone-galaxy-a57-128gb-8gb-ram-5g-tela-67-samsung/p/acg7h44bh7/te/ga57/?seller_id=carrefouroficial",
       "armazenamento_gb": 128
      }
     ]
@@ -2413,41 +2420,34 @@
     "bateria": "https://shop.samsung.com/br/galaxy-s26-fe-256gb/p"
    },
    "sinais_demanda": [],
-   "preco_medio_brl": 3390,
+   "preco_medio_brl": 3532,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
-    "quantidade_canais": 4,
-    "menor_brl": 3098.7,
-    "maior_brl": 3799.0,
+    "quantidade_canais": 3,
+    "menor_brl": 3198.6,
+    "maior_brl": 3899.0,
     "cotacoes": [
      {
-      "titulo": "Samsung Galaxy S26 FE 128GB 5G 8GB",
+      "titulo": "Celular Samsung Galaxy S26 FE 128GB, 8GB RAM, Tela 6,7\" Azul Grafite",
+      "loja": "Samsung (loja oficial no Magalu)",
+      "preco_brl": 3198.6,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-s26-fe-128gb-8gb-ram-tela-67-cam-traseira-50mp-12mp-8mp-frontal-12mp/p/dccj9173be/te/galx/?seller_id=samsung",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Smartphone Samsung Galaxy S26 FE 128GB 5G 8GB RAM Grafite",
       "loja": "Magazine Luiza",
-      "preco_brl": 3098.7,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s26-fe",
+      "preco_brl": 3499.0,
+      "fonte": "https://m.magazineluiza.com.br/smartphone-samsung-galaxy-s26-fe-128gb-5g-8gb-ram-grafite-67-cam-tripla-selfie-12mp/p/242540400/te/g26f/?seller_id=magazineluiza",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Samsung Galaxy S26 FE 128GB",
-      "loja": "Mercado Livre",
-      "preco_brl": 3109.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s26-fe",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Samsung Galaxy S26 FE 128GB, 8GB RAM Tela 6,7 - Verde Pistache",
-      "loja": "Amazon",
-      "preco_brl": 3554.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s26-fe",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Celular Samsung Galaxy S26 FE 128GB",
-      "loja": "Samsung",
-      "preco_brl": 3799.0,
-      "fonte": "https://shop.samsung.com/br/galaxy-s26-fe/p?skuId=16125",
+      "titulo": "Smartphone SM-S741B Galaxy S26 FE 6.7 Deca-Core 128GB 8GB",
+      "loja": "Gazin (Magalu)",
+      "preco_brl": 3899.0,
+      "fonte": "https://m.magazineluiza.com.br/smartphone-sm-s741b-galaxy-s26-fe-6-7-deca-core-128gb-8gb-camera-tripla-quadriband-samsung/p/hh354fg580/te/g26f/?seller_id=gazin",
       "armazenamento_gb": 128
      }
     ]
@@ -2673,34 +2673,34 @@
      "posicao": 10
     }
    ],
-   "preco_medio_brl": 3499,
+   "preco_medio_brl": 3851,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
     "quantidade_canais": 3,
-    "menor_brl": 3498.3,
-    "maior_brl": 3499.2,
+    "menor_brl": 3499.2,
+    "maior_brl": 4155.3,
     "cotacoes": [
      {
-      "titulo": "Samsung Galaxy S25 5G 256GB",
-      "loja": "Amazon",
-      "preco_brl": 3498.3,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s25",
+      "titulo": "Celular Samsung Galaxy S25 5G 256GB 12GB RAM Câmera Tripla Tela 6,2\"",
+      "loja": "Samsung (loja oficial no Magalu)",
+      "preco_brl": 3499.2,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-s25-5g-256gb-12gb-ram-camera-tripla-de-50-12-10-tela-grande-de-6-2/p/ce02723bh5/te/gs25/?seller_id=samsung",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Samsung Galaxy S25 5G 12GB/256GB",
+      "titulo": "Celular Samsung Galaxy S25 5G 256GB Galaxy AI Azul Marinho 6,2\" 12GB RAM",
       "loja": "Magazine Luiza",
-      "preco_brl": 3499.2,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s25",
+      "preco_brl": 3899.0,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-marinho-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/p/238921100/te/gs25/?seller_id=magazineluiza",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Samsung Galaxy S25 5G, 256GB, 12GB",
-      "loja": "Mercado Livre",
-      "preco_brl": 3499.2,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s25",
+      "titulo": "Smartphone Samsung Galaxy S25 256GB 5G Azul Galaxy AI 12GB RAM",
+      "loja": "Lojas Mastercell (Magalu)",
+      "preco_brl": 4155.3,
+      "fonte": "https://m.magazineluiza.com.br/smartphone-samsung-galaxy-s25-256gb-5g-azul-galaxy-ai-camera-tripla-50mp-selfie-12mp-ram-12gb-tela-6-2/p/hjgg5ff2hb/te/gs25/?seller_id=lojasmastercell",
       "armazenamento_gb": 256
      }
     ]
@@ -2952,41 +2952,34 @@
      "posicao": 8
     }
    ],
-   "preco_medio_brl": 5049,
+   "preco_medio_brl": 5333,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
-    "quantidade_canais": 4,
-    "menor_brl": 4798.76,
-    "maior_brl": 5799.0,
+    "quantidade_canais": 3,
+    "menor_brl": 4798.8,
+    "maior_brl": 5899.0,
     "cotacoes": [
      {
-      "titulo": "Samsung Galaxy S25 Ultra 5G, 256GB, 12GB RAM",
-      "loja": "Amazon",
-      "preco_brl": 4798.76,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s25-ultra",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Samsung Galaxy S25 Ultra 5G 256GB",
-      "loja": "Mercado Livre",
+      "titulo": "Celular Samsung Galaxy S25 Ultra 5G 256GB 12GB RAM Câmera Quádrupla Tela 6,9\"",
+      "loja": "Samsung (loja oficial no Magalu)",
       "preco_brl": 4798.8,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s25-ultra",
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-s25-ultra-5g-256gb-12gb-ram-camera-quadrupla-de-200-50-10-50-tela-grande-de-6-9/p/fg229kecd7/te/g25u/?seller_id=samsung",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Smartphone Samsung Galaxy S25 Ultra 256GB 5G Titânio Prata com Caneta S Pen",
-      "loja": "KaBuM!",
-      "preco_brl": 4798.8,
-      "fonte": "https://www.kabum.com.br/produto/703043/smartphone-samsung-galaxy-s25-ultra-256gb-5g-titanio-prata-com-caneta-s-pen-galaxy-ai-camera-quadrupla-200mp-selfie-12mp-ram-12gb-tela-6-9-",
+      "titulo": "Smartphone Samsung Galaxy S25 Ultra 5G 256GB 12GB RAM Tela 6.9 Titânio Cinza",
+      "loja": "Negociun Oficial (Magalu)",
+      "preco_brl": 5300.05,
+      "fonte": "https://m.magazineluiza.com.br/smartphone-samsung-galaxy-s25-ultra-5g-256gb-12gb-ram-tela-6-9-pol-camera-quadrupla-titanio-cinza/p/he24ge7cfa/te/g25u/?seller_id=negociunoficial",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Celular Samsung Galaxy S25 Ultra 5G 256GB Titânio Cinza",
+      "titulo": "Celular Samsung Galaxy S25 Ultra 5G 256GB Galaxy AI Titânio Prata 6,9\" 12GB RAM",
       "loja": "Magazine Luiza",
-      "preco_brl": 5799.0,
-      "fonte": "https://www.magazineluiza.com.br/busca/samsung+s25+ultra/",
+      "preco_brl": 5899.0,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-s25-ultra-5g-256gb-galaxy-ai-titanio-prata-69-12gb-ram-cam-quadrupla-200-50-10-50mp-bateria-5000mah-dual-chip/p/238921700/te/g25u/?seller_id=magazineluiza",
       "armazenamento_gb": 256
      }
     ]
@@ -3210,41 +3203,34 @@
     "processador": "https://www.samsung.com/br/campaign/galaxy-s26-battery-performance-security/"
    },
    "sinais_demanda": [],
-   "preco_medio_brl": 4264,
+   "preco_medio_brl": 4631,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
-    "quantidade_canais": 4,
-    "menor_brl": 3819.0,
-    "maior_brl": 4797.08,
+    "quantidade_canais": 3,
+    "menor_brl": 3998.7,
+    "maior_brl": 4999.0,
     "cotacoes": [
      {
-      "titulo": "Samsung Galaxy S26 5G - 256GB",
-      "loja": "Mercado Livre",
-      "preco_brl": 3819.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s26",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Samsung Galaxy S26 5G 256GB (Cupom: BF2026)",
-      "loja": "Samsung",
+      "titulo": "Celular Samsung Galaxy S26 5G 256GB 12GB RAM Galaxy AI Câmera Tripla Tela 6,3\" Branco Dourado",
+      "loja": "Samsung (loja oficial no Magalu)",
       "preco_brl": 3998.7,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s26",
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-s26-5g-256gb-12gb-ram-galaxy-ai-camera-tripla-de-50-12-10-tela-de-6-3/p/hfghddccgj/te/gs26/?seller_id=samsung",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Samsung Galaxy S26 5G, 256GB, 12GB RAM, Câmera Tripla de 50+12+10, Tela Grande de 6.3 - Violeta",
-      "loja": "Amazon",
-      "preco_brl": 4442.94,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-s26",
+      "titulo": "Samsung Galaxy S26 5G 256GB 12GB RAM Galaxy AI Tela 6,3\" Azul",
+      "loja": "Shopnext (Magalu)",
+      "preco_brl": 4896.28,
+      "fonte": "https://m.magazineluiza.com.br/samsung-galaxy-s26-5g-256gb-12gb-ram-galaxy-ai-camera-tripla-de-50-12-10-tela-de-6-3-azul/p/bg4hejbddd/te/gs26/?seller_id=shopnext",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Celular Samsung Galaxy S26 5G, 256GB, Tela Grande de 6.3\" Violeta",
+      "titulo": "Celular Samsung Galaxy S26 Azul 5G 256GB Galaxy AI 6,3\" 12GB RAM",
       "loja": "Magazine Luiza",
-      "preco_brl": 4797.08,
-      "fonte": "https://www.magazineluiza.com.br/busca/s+26+256/",
+      "preco_brl": 4999.0,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-s26-azul-5g-256gb-galaxy-ai-63-12gb-ram-cam-tripla-50-12-10mp-bateria-4300mah-dual-chip/p/241149500/te/gs26/?seller_id=magazineluiza",
       "armazenamento_gb": 256
      }
     ]
@@ -3996,42 +3982,35 @@
    },
    "sinais_demanda": [],
    "tipo_dobravel": "concha",
-   "preco_medio_brl": 5831.84,
+   "preco_medio_brl": 6881,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-21",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
-    "quantidade_canais": 4,
-    "menor_brl": 4668.2,
-    "maior_brl": 7221.11,
+    "quantidade_canais": 3,
+    "menor_brl": 6354.58,
+    "maior_brl": 7789.05,
     "cotacoes": [
      {
-      "loja": "directeletronicos.com.br",
-      "titulo": "Samsung Galaxy Z Flip7 256 GB — Direct Eletrônicos",
-      "armazenamento_gb": 256,
-      "preco_brl": 4939.05,
-      "fonte": "https://directeletronicos.com.br/produtos/samsung-galaxy-z-flip7-256-gb"
+      "titulo": "Celular Samsung Galaxy Z Flip7 5G, 256GB, 12GB RAM, 6.9\", Câmera Dupla 50MP, Galaxy AI",
+      "loja": "Samsung (loja oficial no Magalu)",
+      "preco_brl": 6354.58,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-z-flip7-5g-256gb-12gb-ram-6-9-camera-dupla-50mp-galaxy-ai/p/hgc4g40a3d/te/gaz7/?seller_id=samsung",
+      "armazenamento_gb": 256
      },
      {
-      "loja": "appvtex.samsung.com.br",
-      "titulo": "Celular Samsung Galaxy Z Flip7 5G 256GB, 12GB RAM, Tela 6.9\"",
-      "armazenamento_gb": 256,
-      "preco_brl": 7221.11,
-      "fonte": "https://appvtex.samsung.com.br/galaxy-z-flip7/p"
+      "titulo": "Smartphone Samsung Galaxy Z Flip7 256GB 12GB RAM Preto",
+      "loja": "Americanas (vendido por Magazine Luiza)",
+      "preco_brl": 6498.9,
+      "fonte": "https://www.americanas.com.br/smartphone-samsung-galaxy-z-flip7-256gb-preto-5g-tela-69--cam--dupla-50mp-galaxy-ai-8296953/p",
+      "armazenamento_gb": 256
      },
      {
-      "loja": "sperkacessorios.com",
-      "titulo": "Smartphone Samsung Galaxy Z Flip7 5G 256GB 12GB RAM - Versão Nacional · SPERK",
-      "armazenamento_gb": 256,
-      "preco_brl": 4668.2,
-      "fonte": "https://www.sperkacessorios.com/p/smartphone-samsung-galaxy-z-flip7-5g-256gb-12gb-ram-versao-nacional-ad1f5a11"
-     },
-     {
-      "loja": "Magazine Luiza",
-      "titulo": "Celular Samsung Galaxy Z Flip7 256GB Preto 5G Tela 6,9\" Câm. Dupla 50MP Galaxy AI - Galaxy Z Flip 7 - Magazine Luiza",
-      "armazenamento_gb": 256,
-      "preco_brl": 6499,
-      "fonte": "https://www.magazineluiza.com.br/celular-samsung-galaxy-z-flip7-256gb-preto-5g-tela-69-cam-dupla-50mp-galaxy-ai/p/240389200/te/gaz7/?seller_id=magazineluiza"
+      "titulo": "Galaxy Z Flip7 5G 256GB (SM-F766B)",
+      "loja": "Samsung Shop",
+      "preco_brl": 7789.05,
+      "fonte": "https://shop.samsung.com/br/galaxy-z-flip7/p",
+      "armazenamento_gb": 256
      }
     ]
    },
@@ -4233,34 +4212,34 @@
    },
    "sinais_demanda": [],
    "tipo_dobravel": "concha",
-   "preco_medio_brl": 6956,
+   "preco_medio_brl": 7401,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
     "quantidade_canais": 3,
-    "menor_brl": 6329.0,
-    "maior_brl": 7739.1,
+    "menor_brl": 6375.5,
+    "maior_brl": 8279.1,
     "cotacoes": [
      {
-      "titulo": "Samsung Galaxy Z Flip8, 256GB 12GB RAM Câmera 50MP - Preto",
-      "loja": "Amazon",
-      "preco_brl": 6329.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-z-flip8",
+      "titulo": "Celular Samsung Galaxy Z Flip8, 256GB, 12GB RAM, Câmera 50MP - Preto",
+      "loja": "Shopnext (Magalu)",
+      "preco_brl": 6375.5,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-z-flip8-256gb-12gb-ram-camera-50mp-preto/p/akk17h01ke/te/galx/?seller_id=shopnext",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Samsung Galaxy Z Flip8, 256gb 12gb Ram",
-      "loja": "Mercado Livre",
-      "preco_brl": 6799.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/samsung-galaxy-z-flip8",
+      "titulo": "Celular Samsung Galaxy Z Flip8, 256GB, 12GB RAM, Câmera 50MP - Preto",
+      "loja": "Shoptons Eletrônicos (Magalu)",
+      "preco_brl": 7549.61,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-z-flip8-256gb-12gb-ram-camera-50mp-preto/p/fhhb1bk542/te/galx/?seller_id=shoptonseletronicos",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Celular Samsung Galaxy Z Flip8, 256GB, 12GB RAM, 6.9\"",
+      "titulo": "Celular Samsung Galaxy Z Flip8 256GB 12GB RAM Rosa 6,9\" Câm Dupla 50MP",
       "loja": "Magazine Luiza",
-      "preco_brl": 7739.1,
-      "fonte": "https://m.magazineluiza.com.br/busca/zfold+8/",
+      "preco_brl": 8279.1,
+      "fonte": "https://m.magazineluiza.com.br/celular-samsung-galaxy-z-flip8-256gb-12gb-ram-rosa-69-cam-dupla-50mp-o-flip-mais-leve-do-mundo/p/242092900/te/gaz8/?seller_id=magazineluiza",
       "armazenamento_gb": 256
      }
     ]
@@ -5012,41 +4991,34 @@
      "posicao": null
     }
    ],
-   "preco_medio_brl": 801,
+   "preco_medio_brl": 829,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
-    "quantidade_canais": 4,
-    "menor_brl": 788.8,
-    "maior_brl": 816.76,
+    "quantidade_canais": 3,
+    "menor_brl": 799.0,
+    "maior_brl": 887.78,
     "cotacoes": [
      {
-      "titulo": "Motorola Moto G06 128GB",
-      "loja": "Mercado Livre",
-      "preco_brl": 788.8,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g06",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Smartphone Motorola Moto g06 128GB 4GB RAM + 8GB RAM Boost Azul Marinho 6,9\" Câm. 50MP Selfie 8MP",
+      "titulo": "Smartphone Motorola Moto g06 128GB 4GB RAM + 8GB Ram Boost Azul Marinho",
       "loja": "Magazine Luiza",
       "preco_brl": 799.0,
       "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g06-128gb-4gb-ram-8gb-ram-boost-azul-marinho-69-cam-50mp-selfie-8mp/p/240552000/te/mg06/?seller_id=magazineluiza",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Smartphone Motorola G06 4g 128GB 8GB 6.9\" 50mp Azul Marinho",
-      "loja": "KaBuM!",
+      "titulo": "Smartphone Motorola Moto g06 128GB 4GB RAM e 8GB Ram Boost (Bege)",
+      "loja": "Loja Oficial Motorola (via Magalu)",
       "preco_brl": 799.0,
-      "fonte": "https://kabum.com.br/produto/951782/smartphone-motorola-moto-g06-128gb-azul-marinho-12gb-4gb-ram-8gb-ram-boost-camera-50mp-e-tela-6-9-",
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g06-128gb-4gb-ram-e-8gb-ram-boost-camera-50mp-com-ai-bateria-de-5200-mah-tela-6-9/p/edj5c95dd8/te/mg06/?seller_id=lojamotorolaoficial",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Motorola Moto g06 - 128GB 4GB RAM + 8GB Ram Boost, Camera 50MP com AI, Bateria 5200 mAh, Tela 6.9",
-      "loja": "Shopee",
-      "preco_brl": 816.76,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g06",
+      "titulo": "Smartphone Moto G06 128GB 12GB (4GB RAM + 8GB Ram Boost) Motorola",
+      "loja": "Americanas (via Magalu)",
+      "preco_brl": 887.78,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-moto-g06-128gb-12gb-4gb-ram-8gb-ram-boost-camera-50mp-motorola/p/jdd9734ac2/te/ga06/?seller_id=oficialamericanas",
       "armazenamento_gb": 128
      }
     ]
@@ -5465,41 +5437,41 @@
      "posicao": null
     }
    ],
-   "preco_medio_brl": 794,
+   "preco_medio_brl": 846,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
     "quantidade_canais": 4,
-    "menor_brl": 772.37,
-    "maior_brl": 816.76,
+    "menor_brl": 799.0,
+    "maior_brl": 899.0,
     "cotacoes": [
      {
-      "titulo": "Motorola Moto G17 4g - 128gb",
-      "loja": "Mercado Livre",
-      "preco_brl": 772.37,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g17",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Motorola Moto G17 4G - 128GB 4GB",
-      "loja": "Amazon",
-      "preco_brl": 790.79,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g17",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Smartphone Motorola Moto G17 4G 128GB 4GB RAM + 8GB RAM Boost Câmera 50MP Sony Lytia 600 Tela FHD 60Hz Bateria 5200 mAh",
+      "titulo": "Smartphone Motorola Moto G17 4G 128GB 4GB RAM + 8GB RAM Boost Câmera 50MP Sony Lytia 600",
       "loja": "Magazine Luiza",
-      "preco_brl": 798.0,
+      "preco_brl": 799.0,
       "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g17-4g-128gb-4gb-ram-8gb-ram-boost-camera-50mp-sony-lytia-600-tela-fhd-60hz-bateria-5200-mah/p/241202700/te/mg17/?seller_id=magazineluiza",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Motorola Moto G17 4G - 128GB 4GB RAM + 8GB RAM Boost, camera 50MP Sony Lytia 600",
-      "loja": "Shopee",
-      "preco_brl": 816.76,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g17",
+      "titulo": "Smartphone Motorola Moto G17 4G 128GB 4GB RAM + 8GB RAM Boost",
+      "loja": "Loja Oficial Motorola (via Magalu)",
+      "preco_brl": 799.0,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g17-4g-128gb-4gb-ram-8gb-ram-boost-camera-50mp-sony-lytia-600-tela-fhd-60hz-bateria-5200-mah/p/hb9b3c6905/te/mg17/?seller_id=lojamotorolaoficial",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Smartphone Motorola Moto G17 4G 128GB 12GB (4GB RAM + 8GB Ram Boost) Roxo",
+      "loja": "Americanas (via Magalu)",
+      "preco_brl": 887.78,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g17-4g-128gb-12gb-4gb-ram-8gb-ram-boost-camera-50mp-sony-lytia-600-roxo/p/ab08khh00j/te/mg17/?seller_id=oficialamericanas",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Smartphone Moto G17 4G 128GB 4GB Câmera Dupla Motorola",
+      "loja": "Gazin (via Magalu)",
+      "preco_brl": 899.0,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-moto-g17-4g-128gb-4gb-camera-dupla-motorola/p/dh1eafa48b/te/mg17/?seller_id=gazinshop",
       "armazenamento_gb": 128
      }
     ]
@@ -5672,34 +5644,34 @@
      "posicao": 9
     }
    ],
-   "preco_medio_brl": 918,
+   "preco_medio_brl": 962,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
     "quantidade_canais": 3,
     "menor_brl": 829.0,
-    "maior_brl": 963.0,
+    "maior_brl": 1143.0,
     "cotacoes": [
      {
-      "titulo": "Motorola Moto g35 5G - 128GB 4GB RAM+8GB Ram Boost e Camera 50MP com AI NFC Tela 6.7 com Superbrilho - Verde",
+      "titulo": "Motorola Moto G35 128GB 4GB RAM Verde",
       "loja": "Amazon",
       "preco_brl": 829.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g35",
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g35/precos",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Moto G35 5G 128gb - Verde - Vegan Leather",
+      "titulo": "Smartphone Motorola Moto G35 5G 128GB Tela 6.7 1.000 NITS 8GB RAMBOOST (Verde)",
+      "loja": "Americanas (via Magalu)",
+      "preco_brl": 914.85,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g35-5g-128gb-tela-6-7-1-000-nits-8gb-ramboost-camera-50mp-selfie-16mp/p/dhf143b6dh/te/mg35/?seller_id=oficialamericanas",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Motorola Moto G35 128GB Verde",
       "loja": "Mercado Livre",
-      "preco_brl": 960.5,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g35",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Smartphone Motorola Moto G35 5G 128GB Tela 6.7 1.000 NITS 8GB RAMBOOST Câmera 50MP Selfie 16MP (Grafite)",
-      "loja": "Magazine Luiza",
-      "preco_brl": 963.0,
-      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g35-5g-128gb-tela-6-7-1-000-nits-8gb-ramboost-camera-50mp-selfie-16mp/p/bh9458d5j5/te/mg35/?seller_id=oficialamericanas",
+      "preco_brl": 1143.0,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g35/precos",
       "armazenamento_gb": 128
      }
     ]
@@ -5883,7 +5855,7 @@
    "sinais_demanda": [],
    "preco_medio_brl": 1022,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
     "quantidade_canais": 4,
@@ -5891,31 +5863,31 @@
     "maior_brl": 1099.0,
     "cotacoes": [
      {
-      "titulo": "Smartphone Motorola Moto G37 128GB 5G 4GB RAM +8GB RAM Boost Grafite 6,7\" Câm. 50MP + Selfie 8MP",
+      "titulo": "Smartphone Motorola Moto G37 128GB 5G 4GB RAM + 8GB RAM Boost Grafite",
       "loja": "Magazine Luiza",
       "preco_brl": 989.1,
-      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g37-128gb-5g-4gb-ram-8gb-ram-boost-grafite-67-cam-50mp-selfie-8mp/p/242557800/te/srmt/?seller_id=magazineluiza",
+      "fonte": "https://m.magazineluiza.com.br/smartphone-motorola-moto-g37-128gb-5g-4gb-ram-8gb-ram-boost-grafite-67-cam-50mp-selfie-8mp/p/242557800/te/srmt/?seller_id=magazineluiza",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Smartphone Motorola Moto g37 5G 128GB - Azul Nautico",
-      "loja": "Casas Bahia",
+      "titulo": "Smartphone Motorola Moto G37 5G 128GB 4GB RAM + 8GB RAM Boost NFC IP64",
+      "loja": "Loja Oficial Motorola (via Magalu)",
       "preco_brl": 989.1,
-      "fonte": "https://www.casasbahia.com.br/smartphone-motorola-moto-g37-5g-128gb/p/1582981985",
+      "fonte": "https://m.magazineluiza.com.br/smartphone-motorola-moto-g37-5g-128gb-4gb-ram-8gb-ram-boost-camera-50mp-bateria-de-5200-mah-tela-6-7-120hz-nfc-e-ip64/p/bkgd8cakg4/te/srmt/?seller_id=lojamotorolaoficial",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Motorola Moto G37 5G - 128GB 4GB RAM + 8GB RAM Boost, Camera 50MP, Bateria de 5200 mAh, tela 6.7 120Hz, NFC",
+      "titulo": "Motorola Moto G37 128GB",
       "loja": "Shopee",
       "preco_brl": 1011.08,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g37",
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g37/precos",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Motorola Moto G37 5G - 128GB 4GB RAM + 8GB RAM Boost, Camera 50MP com editor magico, Bateria de 5200 mAh e tela 6.7 - Grafite",
+      "titulo": "Motorola Moto G37 128GB 4GB RAM Grafite",
       "loja": "Amazon",
       "preco_brl": 1099.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g37",
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g37/precos",
       "armazenamento_gb": 128
      }
     ]
@@ -6091,34 +6063,48 @@
     "bateria": "https://www.motorola.com.br/smartphone-moto-g67-5g-128gb/p"
    },
    "sinais_demanda": [],
-   "preco_medio_brl": 1165,
+   "preco_medio_brl": 1211,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
-    "quantidade_canais": 3,
-    "menor_brl": 1096.91,
-    "maior_brl": 1198.8,
+    "quantidade_canais": 5,
+    "menor_brl": 1169.43,
+    "maior_brl": 1298.7,
     "cotacoes": [
      {
-      "titulo": "Motorola G67-128GB",
+      "titulo": "Motorola Moto G67 128GB",
       "loja": "Shopee",
-      "preco_brl": 1096.91,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g67",
+      "preco_brl": 1169.43,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g67/precos",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Motorola Moto G67 5G 128GB",
+      "titulo": "Motorola Moto G67 128GB",
+      "loja": "Amazon",
+      "preco_brl": 1189.01,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g67/precos",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Motorola Moto G67 128GB",
       "loja": "Mercado Livre",
       "preco_brl": 1198.8,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g67",
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g67/precos",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Motorola Moto G67 5G - 128GB",
-      "loja": "Amazon",
-      "preco_brl": 1198.8,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g67",
+      "titulo": "Smartphone Motorola Moto G67 128GB 5G 4GB RAM + 8GB RAM Boost Verde Claro",
+      "loja": "Magazine Luiza",
+      "preco_brl": 1199.0,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g67-128gb-5g-4gb-ram-8gb-ram-boost-verde-claro-68-camera-tripla-selfie-32mp/p/241202000/te/mg67/?seller_id=magazineluiza",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "Smartphone Motorola Moto G67 5G 128GB 4GB RAM + 8GB RAM Boost Sony Lytia 600",
+      "loja": "Loja Oficial Motorola (via Magalu)",
+      "preco_brl": 1298.7,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g67-5g-128gb-4gb-ram-8gb-ram-boost-camera-50mp-sony-lytia-600-tela-1-5k-extreme-amoled-120hz-ultrarresistente/p/ge9ach86gf/te/mg67/?seller_id=lojamotorolaoficial",
       "armazenamento_gb": 128
      }
     ]
@@ -6284,33 +6270,33 @@
     "bateria": "https://www.motorola.com.br/smartphone-moto-g77-5g-256gb/p"
    },
    "sinais_demanda": [],
-   "preco_medio_brl": 1681,
+   "preco_medio_brl": 2128,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
     "quantidade_canais": 3,
-    "menor_brl": 1517.08,
-    "maior_brl": 1799.0,
+    "menor_brl": 1887.0,
+    "maior_brl": 2290.0,
     "cotacoes": [
      {
-      "titulo": "Motorola Moto G77 5G 256GB 8GB RAM - Marrom",
-      "loja": "Shopee",
-      "preco_brl": 1517.08,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g77",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Motorola Moto G77 5G 256GB",
-      "loja": "Mercado Livre",
-      "preco_brl": 1726.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g77",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Motorola Moto G77 5G 256GB (16GB RAM Boost) - Marrom",
+      "titulo": "Motorola Moto g77 5G 256GB 8GB RAM + 16GB RAM Boost camera 108MP - Marrom",
       "loja": "Amazon",
-      "preco_brl": 1799.0,
+      "preco_brl": 1887.0,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g77",
+      "armazenamento_gb": 256
+     },
+     {
+      "titulo": "Motorola Moto G77-256GB",
+      "loja": "Shopee",
+      "preco_brl": 2207.08,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g77",
+      "armazenamento_gb": 256
+     },
+     {
+      "titulo": "Motorola Moto G77 5g - 256gb",
+      "loja": "Mercado Livre",
+      "preco_brl": 2290.0,
       "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-moto-g77",
       "armazenamento_gb": 256
      }
@@ -6475,41 +6461,41 @@
      "posicao": 8
     }
    ],
-   "preco_medio_brl": 1777,
+   "preco_medio_brl": 1986,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
     "quantidade_canais": 4,
-    "menor_brl": 1709.0,
-    "maior_brl": 1799.11,
+    "menor_brl": 1799.1,
+    "maior_brl": 2110.05,
     "cotacoes": [
      {
-      "titulo": "Moto G86",
-      "loja": "Mercado Livre",
-      "preco_brl": 1709.0,
-      "fonte": "https://www.oficinadanet.com.br/ofertas/68337-oferta-motorola-moto-g86-amazon-brasil",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Smartphone Motorola G86 256GB Grafite 5G 8GB+8GB RAM Boost Inteligente 6,7\" Câm. Dupla + Selfie 32MP",
+      "titulo": "Smartphone Motorola G86 256GB Grafite 5G 8GB+8GB RAM Boost 6,7\" Câm. Dupla Selfie 32MP",
       "loja": "Magazine Luiza",
       "preco_brl": 1799.1,
-      "fonte": "https://www.magazineluiza.com.br/busca/motog/",
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-g86-256gb-grafite-5g-8gb-8gb-ram-boost-inteligente-67-cam-dupla-selfie-32mp/p/240248200/te/mg86/?seller_id=magazineluiza",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Smartphone Motorola Moto G86 Câmera 50 Mp + 8 Mp, 256 Gb, 5g, Grafite - Xt2527",
-      "loja": "KaBuM!",
-      "preco_brl": 1799.1,
-      "fonte": "https://www.kabum.com.br/produto/906425/smartphone-motorola-moto-g86-camera-50-mp-8-mp-256-gb-5g-grafite-xt2527",
+      "titulo": "Smartphone Motorola Moto g86 5G 256GB 8GB RAM 16GB Ram Boost Vermelho",
+      "loja": "Loja Oficial Motorola (via Magalu)",
+      "preco_brl": 1998.9,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g86-5g-256gb-8gb-ram-16gb-ram-boost-tela-1-5k-poled-50mp-sony-camera-ois-moto-ai-videos-em-4k-ip68-ip69/p/dj06kdc7bc/te/mg86/?seller_id=lojamotorolaoficial",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Moto G86",
-      "loja": "Amazon",
-      "preco_brl": 1799.11,
-      "fonte": "https://www.oficinadanet.com.br/ofertas/68337-oferta-motorola-moto-g86-amazon-brasil",
+      "titulo": "Smartphone Motorola Moto G86 50MP + 8MP 256GB 5G NFC Grafite XT2527",
+      "loja": "Lojas Colombo (via Magalu)",
+      "preco_brl": 2035.77,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g86-camera-50-mp-8-mp-256gb-5g-com-nfc-e-tela-120hz-grafite-xt2527/p/kb7a4g64b5/te/mg86/?seller_id=lojascolombooficial",
+      "armazenamento_gb": 256
+     },
+     {
+      "titulo": "Smartphone Motorola Moto g86 5G 256GB 24GB (8GB RAM + 16GB Ram Boost) Grafite",
+      "loja": "Americanas (via Magalu)",
+      "preco_brl": 2110.05,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-moto-g86-5g-256gb-24gb-8gb-ram-16gb-ram-boost-tela-1-5k-poled-grafite/p/egb0kee624/te/mg86/?seller_id=oficialamericanas",
       "armazenamento_gb": 256
      }
     ]
@@ -6712,34 +6698,34 @@
     "bateria": "https://www.motorola.com.br/smartphone-motorola-edge-70-fusion-256gb/p"
    },
    "sinais_demanda": [],
-   "preco_medio_brl": 2166,
+   "preco_medio_brl": 1892,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
     "quantidade_canais": 3,
-    "menor_brl": 1799.1,
-    "maior_brl": 2699.0,
+    "menor_brl": 1697.2,
+    "maior_brl": 1998.89,
     "cotacoes": [
      {
-      "titulo": "Motorola Edge 70 Fusion 5g - 256gb",
+      "titulo": "Motorola Edge 70 Fusion 256GB 12GB RAM",
+      "loja": "Magazine Luiza",
+      "preco_brl": 1697.2,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70-fusion/precos",
+      "armazenamento_gb": 256
+     },
+     {
+      "titulo": "Motorola Edge 70 Fusion 256GB",
       "loja": "Mercado Livre",
-      "preco_brl": 1799.1,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70-fusion",
+      "preco_brl": 1979.0,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70-fusion/precos",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Motorola Edge 70 Fusion 5G - 256GB 8GB (APENAS PRIME)",
+      "titulo": "Motorola Edge 70 Fusion 256GB 8GB RAM",
       "loja": "Amazon",
-      "preco_brl": 1998.9,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70-fusion",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Smartphone Motorola Edge 70 Fusion 6.8” 256GB 5G 12GB RAM 144Hz Câmera Dupla 50MP Grafite",
-      "loja": "Casas Bahia",
-      "preco_brl": 2699.0,
-      "fonte": "https://www.casasbahia.com.br/smartphone-motorola-edge-70-fusion-6-8-256gb-5g-12gb-ram-144hz-camera-dupla-50mp-grafite/p/55073887",
+      "preco_brl": 1998.89,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70-fusion/precos",
       "armazenamento_gb": 256
      }
     ]
@@ -6961,48 +6947,34 @@
      "posicao": 3
     }
    ],
-   "preco_medio_brl": 2946,
+   "preco_medio_brl": 2752,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
-    "quantidade_canais": 5,
-    "menor_brl": 2697.04,
-    "maior_brl": 3188.32,
+    "quantidade_canais": 3,
+    "menor_brl": 2649.0,
+    "maior_brl": 2949.0,
     "cotacoes": [
-     {
-      "titulo": "Motorola Edge 70 5G 256GB (12GB RAM)",
-      "loja": "Amazon",
-      "preco_brl": 2697.04,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70/precos",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Smartphone Motorola Edge 70 5G 256GB - Bronze Green, 24GB (8GB RAM + 16GB RAM Boost)",
-      "loja": "KaBuM!",
-      "preco_brl": 2949.0,
-      "fonte": "https://www.kabum.com.br/produto/1012766/smartphone-motorola-edge-70-5g-256gb-bronze-green-24gb-8gb-ram-16gb-ram-boost-3-cameras-50mp-tela-de-6-7-",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Motorola Edge 70 5G 256GB",
-      "loja": "Mercado Livre",
-      "preco_brl": 2949.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70/precos",
-      "armazenamento_gb": 256
-     },
      {
       "titulo": "Motorola Edge 70 5G 256GB",
       "loja": "Magazine Luiza",
-      "preco_brl": 2949.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70/precos",
+      "preco_brl": 2649.0,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "Motorola Edge 70 5G 256GB",
-      "loja": "Shopee",
-      "preco_brl": 3188.32,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70/precos",
+      "titulo": "Motorola Edge 70 5G - 12GB/256GB",
+      "loja": "Amazon",
+      "preco_brl": 2659.04,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-edge-70",
+      "armazenamento_gb": 256
+     },
+     {
+      "titulo": "Smartphone Motorola Edge 70 5g 256gb - Bronze Green, 24gb (8GB Ram + 16gb Ram Boost), 3 Cameras 50mp",
+      "loja": "KaBuM!",
+      "preco_brl": 2949.0,
+      "fonte": "https://www.kabum.com.br/produto/1012766/smartphone-motorola-edge-70-5g-256gb-bronze-green-24gb-8gb-ram-16gb-ram-boost-3-cameras-50mp-tela-de-6-7-",
       "armazenamento_gb": 256
      }
     ]
@@ -7643,41 +7615,41 @@
     "bateria": "https://www.motorola.com.br/smartphone-motorola-signature-5g-256gb/p"
    },
    "sinais_demanda": [],
-   "preco_medio_brl": 4754,
+   "preco_medio_brl": 4859,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 512,
     "quantidade_canais": 4,
-    "menor_brl": 4129.3,
+    "menor_brl": 4427.3,
     "maior_brl": 5127.3,
     "cotacoes": [
      {
-      "titulo": "Motorola Signature (512GB)",
+      "titulo": "Motorola Signature 5G - 512GB 12GB (com cupom R$ 700)",
       "loja": "Amazon",
-      "preco_brl": 4129.3,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-signature/precos",
+      "preco_brl": 4427.3,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-signature",
       "armazenamento_gb": 512
      },
      {
-      "titulo": "Motorola Signature (512GB)",
-      "loja": "Magazine Luiza",
-      "preco_brl": 4777.3,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-signature/precos",
+      "titulo": "Motorola Signature 5G 512GB",
+      "loja": "Mercado Livre",
+      "preco_brl": 4899.0,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-signature",
       "armazenamento_gb": 512
      },
      {
-      "titulo": "Motorola Signature (512GB)",
+      "titulo": "Signature 6.8\" 512GB 5G 165Hz Câmera Tripla 50MP Motorola",
       "loja": "Shopee",
       "preco_brl": 4980.93,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-signature/precos",
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-signature",
       "armazenamento_gb": 512
      },
      {
-      "titulo": "Motorola Signature (512GB)",
-      "loja": "Mercado Livre",
+      "titulo": "Smartphone Motorola Signature 5G 512GB 12GB RAM + 12GB RAM Boost Verde",
+      "loja": "Magazine Luiza",
       "preco_brl": 5127.3,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-signature/precos",
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-signature-5g-512gb-12gb-ram-12gb-ram-boost-3-cameras-50mp-sony-lytia-e-zoom-100x-tela-1-5k-extreme-amoled-165hz/p/241204000/te/mtsi/",
       "armazenamento_gb": 512
      }
     ]
@@ -7905,7 +7877,7 @@
    ],
    "preco_medio_brl": 11199,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 512,
     "quantidade_canais": 3,
@@ -7913,24 +7885,24 @@
     "maior_brl": 11999.0,
     "cotacoes": [
      {
-      "titulo": "Smartphone Motorola Signature 27 512GB 5G 12GB RAM +12GB RAM Boost Verde Floresta",
+      "titulo": "Smartphone Motorola Signature 27 512GB 5G 12GB RAM + 12GB RAM Boost Verde Floresta",
       "loja": "Magazine Luiza",
       "preco_brl": 10799.1,
-      "fonte": "https://www.magazineluiza.com.br/busca/Motorola+Signature+27/",
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-signature-27-512gb-5g-12gb-ram-12gb-ram-boost-verde-floresta-68-cam-tripla-50mp-50mp-200mp-selfie-50mp/p/242780300/te/mtsi/?seller_id=magazineluiza",
       "armazenamento_gb": 512
      },
      {
-      "titulo": "Smartphone Motorola Signature 27 512GB 5G 12GB RAM +12GB RAM Boost Verde Floresta",
-      "loja": "KaBuM!",
+      "titulo": "Smartphone Motorola Signature 27 5G 512GB 12GB RAM + 12GB RAM Boost Verde Floresta",
+      "loja": "Loja Oficial Motorola (via Magalu)",
       "preco_brl": 10799.1,
-      "fonte": "https://www.kabum.com.br/produto/1089897/smartphone-motorola-signature-27-512gb-5g-12gb-ram-12gb-ram-boost-verde-floresta-6-8-cam-tripla-50mp-50mp-200mp-selfie-50mp",
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-signature-27-5g-512gb-12gb-ram-12gb-ram-boost-camera-de-200mp-super-zoom-pro-100x-bateria-de-7000-mah/p/ckgad96936/te/mtsi/?seller_id=lojamotorolaoficial",
       "armazenamento_gb": 512
      },
      {
-      "titulo": "Smartphone Motorola Signature 27 5G 512GB 12GB RAM + 12GB RAM Boost - Cinza Chumbo",
+      "titulo": "Motorola Signature 27 5G - 512GB 12GB RAM + 12GB RAM Boost, Camera de 200MP (Verde Floresta)",
       "loja": "Amazon",
       "preco_brl": 11999.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-signature-27-512/precos",
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-signature-27-512",
       "armazenamento_gb": 512
      }
     ]
@@ -8479,34 +8451,41 @@
     "Motorola Razr Fold",
     "Motorola Fold"
    ],
-   "preco_medio_brl": 11429,
+   "preco_medio_brl": 10229,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 1000,
-    "quantidade_canais": 3,
-    "menor_brl": 10119.08,
-    "maior_brl": 13499.1,
+    "quantidade_canais": 4,
+    "menor_brl": 9899.1,
+    "maior_brl": 10999.0,
     "cotacoes": [
      {
-      "titulo": "Motorola Razr Fold 1TB (16GB RAM)",
+      "titulo": "Smartphone Motorola Razr Fold 1TB 5G 16GB RAM + 16GB RAM Boost Preto",
+      "loja": "Magazine Luiza",
+      "preco_brl": 9899.1,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-razr-fold-1tb-5g-16gb-ram-16gb-ram-boost-inteligente-preto-tela-66-e-81-cam-tripla-selfie-de-20mp-e-32mp/p/241890600/te/srmt/?seller_id=magazineluiza",
+      "armazenamento_gb": 1000
+     },
+     {
+      "titulo": "Smartphone Motorola Razr Fold 5G 1TB 16GB RAM 16GB Ram Boost",
+      "loja": "Loja Oficial Motorola (via Magalu)",
+      "preco_brl": 9899.1,
+      "fonte": "https://www.magazineluiza.com.br/smartphone-motorola-razr-fold-5g-1tb-16gb-ram-16gb-ram-boost-tela-interna-8-1-e-externa-6-6-extreme-amoled-3-cameras-50mp-e-zoom-100x-ip49/p/feca2cc9dd/te/srmt/?seller_id=lojamotorolaoficial",
+      "armazenamento_gb": 1000
+     },
+     {
+      "titulo": "Motorola Razr Fold 5G - 1TB 16GB RAM+16GB Ram Boost",
       "loja": "Shopee",
       "preco_brl": 10119.08,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-razr-fold/precos",
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-razr-fold",
       "armazenamento_gb": 1000
      },
      {
-      "titulo": "Motorola Razr Fold 1TB (16GB RAM)",
+      "titulo": "Motorola Razr Fold 5g - 1tb 16gb Ram",
       "loja": "Mercado Livre",
-      "preco_brl": 10669.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-razr-fold/precos",
-      "armazenamento_gb": 1000
-     },
-     {
-      "titulo": "Smartphone Motorola Razr Fold 5G 1TB Preto (vendido por Magazine Luiza)",
-      "loja": "Magazine Luiza",
-      "preco_brl": 13499.1,
-      "fonte": "https://www.magazineluiza.com.br/busca/motorola+razr/",
+      "preco_brl": 10999.0,
+      "fonte": "https://www.oficinadanet.com.br/smartphones/motorola-razr-fold",
       "armazenamento_gb": 1000
      }
     ]
@@ -8720,34 +8699,34 @@
      "posicao": null
     }
    ],
-   "preco_medio_brl": 3000,
+   "preco_medio_brl": 3818,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 128,
     "quantidade_canais": 3,
-    "menor_brl": 2933.1,
-    "maior_brl": 3099.0,
+    "menor_brl": 3470.88,
+    "maior_brl": 4499.9,
     "cotacoes": [
      {
-      "titulo": "Apple iPhone 16e (128 GB)",
-      "loja": "Amazon",
-      "preco_brl": 2933.1,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-16e/precos",
+      "titulo": "Apple iPhone 16e 128GB Preto (vendido por Loja iPlace no Magalu)",
+      "loja": "iPlace (via Magalu)",
+      "preco_brl": 3470.88,
+      "fonte": "https://www.magazineluiza.com.br/apple-iphone-16e-128gb-preto/p/be3hc65gc1/te/i16e/?seller_id=lojaiplace",
       "armazenamento_gb": 128
      },
      {
-      "titulo": "Apple iPhone 16e (128 GB) - Branco",
-      "loja": "Mercado Livre",
-      "preco_brl": 2969.1,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-16e/precos",
-      "armazenamento_gb": 128
-     },
-     {
-      "titulo": "Apple iPhone 16e (128 GB) - Branco",
+      "titulo": "Apple iPhone 16e 128GB Preto 6,1\" 48MP iOS 5G",
       "loja": "Magazine Luiza",
-      "preco_brl": 3099.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-16e/precos",
+      "preco_brl": 3482.28,
+      "fonte": "https://www.magazineluiza.com.br/busca/apple+iphone/",
+      "armazenamento_gb": 128
+     },
+     {
+      "titulo": "iPhone 16e Apple 128GB, Câmera 48MP, Tela Super Retina XDR 6,1\", Branco",
+      "loja": "KaBuM!",
+      "preco_brl": 4499.9,
+      "fonte": "https://www.kabum.com.br/produto/717163/iphone-16e-apple-128gb-camera-48mp-tela-super-retina-xdr-6-1-branco",
       "armazenamento_gb": 128
      }
     ]
@@ -9920,39 +9899,32 @@
      "posicao": null
     }
    ],
-   "preco_medio_brl": 6209,
+   "preco_medio_brl": 6981,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
-    "quantidade_canais": 4,
-    "menor_brl": 5390.28,
+    "quantidade_canais": 3,
+    "menor_brl": 6121.16,
     "maior_brl": 8299.0,
     "cotacoes": [
      {
-      "titulo": "Apple iPhone 17 - 256 GB",
-      "loja": "Amazon",
-      "preco_brl": 5390.28,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-17",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "iPhone 17 256 GB - Azul-névoa",
-      "loja": "Mercado Livre",
-      "preco_brl": 5448.87,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-17",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Apple iPhone 17 256GB Azul-névoa 6,3\" 48MP iOS 5G",
+      "titulo": "Apple iPhone 17 256GB Sálvia 6,3\" 48MP iOS 5G",
       "loja": "Magazine Luiza",
-      "preco_brl": 5699.0,
-      "fonte": "https://www.magazineluiza.com.br/busca/iphone+17+256gb/",
+      "preco_brl": 6121.16,
+      "fonte": "https://www.magazineluiza.com.br/busca/iphone+256/",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "iPhone 17 256 GB",
-      "loja": "Apple",
+      "titulo": "iPhone 17 256GB Preto (vendido por Loja iPlace no Magalu)",
+      "loja": "iPlace (via Magalu)",
+      "preco_brl": 6524.1,
+      "fonte": "https://www.magazineluiza.com.br/busca/iphone+256/",
+      "armazenamento_gb": 256
+     },
+     {
+      "titulo": "iPhone 17 256GB (preço 'a partir de' na Apple Store BR)",
+      "loja": "Apple Store BR",
       "preco_brl": 8299.0,
       "fonte": "https://www.apple.com/br/shop/buy-iphone",
       "armazenamento_gb": 256
@@ -10956,41 +10928,41 @@
     "bateria": "https://www.oficinadanet.com.br/smartphones/apple-iphone-18-pro"
    },
    "sinais_demanda": [],
-   "preco_medio_brl": 10660,
+   "preco_medio_brl": 11249,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
     "quantidade_canais": 4,
-    "menor_brl": 9399.6,
+    "menor_brl": 10799.1,
     "maior_brl": 11999.0,
     "cotacoes": [
      {
-      "titulo": "iPhone 18 Pro de 256 GB",
-      "loja": "Mercado Livre",
-      "preco_brl": 9399.6,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-18-pro",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Apple iPhone 18 Pro de 256 GB — Prateado",
-      "loja": "Amazon",
-      "preco_brl": 10444.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-18-pro",
-      "armazenamento_gb": 256
-     },
-     {
-      "titulo": "Apple iPhone 18 Pro 256GB Preto 6,3\" 48MP iOS 27 5G",
-      "loja": "Magazine Luiza",
+      "titulo": "iPhone 18 Pro 256GB Bordô (vendido por Loja iPlace no Magalu)",
+      "loja": "iPlace (via Magalu)",
       "preco_brl": 10799.1,
-      "fonte": "https://www.magazineluiza.com.br/busca/iphone+256gb/",
+      "fonte": "https://www.magazineluiza.com.br/busca/iphone+256/",
       "armazenamento_gb": 256
      },
      {
-      "titulo": "iPhone 18 Pro 256 GB (6,3 polegadas)",
-      "loja": "Apple",
+      "titulo": "Apple iPhone 18 Pro 256GB Preto",
+      "loja": "Fast Shop",
+      "preco_brl": 10799.1,
+      "fonte": "https://site.fastshop.com.br/apple-iphone-18-pro-256gb-preto-187568/p",
+      "armazenamento_gb": 256
+     },
+     {
+      "titulo": "Apple iPhone 18 Pro 256GB Bordô 6,3\" 48MP iOS 27 5G",
+      "loja": "Magazine Luiza",
+      "preco_brl": 11399.05,
+      "fonte": "https://www.magazineluiza.com.br/busca/apple+iphone/",
+      "armazenamento_gb": 256
+     },
+     {
+      "titulo": "iPhone 18 Pro 256GB (preço 'a partir de' na Apple Store BR)",
+      "loja": "Apple Store BR",
       "preco_brl": 11999.0,
-      "fonte": "https://www.apple.com/br/shop/buy-iphone/iphone-18-pro/tela-de-6,9-polegadas-512gb-preto",
+      "fonte": "https://www.apple.com/br/shop/buy-iphone",
       "armazenamento_gb": 256
      }
     ]
@@ -11226,15 +11198,22 @@
     "bateria": "https://www.oficinadanet.com.br/smartphones/apple-iphone-18-pro-max"
    },
    "sinais_demanda": [],
-   "preco_medio_brl": 13883,
+   "preco_medio_brl": 13291,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-30",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 512,
-    "quantidade_canais": 4,
+    "quantidade_canais": 3,
     "menor_brl": 13049.1,
-    "maior_brl": 14499.0,
+    "maior_brl": 13774.05,
     "cotacoes": [
+     {
+      "titulo": "iPhone 18 Pro Max 512GB Glacial (vendido por Loja iPlace no Magalu)",
+      "loja": "iPlace (via Magalu)",
+      "preco_brl": 13049.1,
+      "fonte": "https://www.magazineluiza.com.br/busca/apple+iphone/",
+      "armazenamento_gb": 512
+     },
      {
       "titulo": "Apple iPhone 18 Pro Max 512GB Prateado",
       "loja": "Fast Shop",
@@ -11243,24 +11222,10 @@
       "armazenamento_gb": 512
      },
      {
-      "titulo": "Apple iPhone 18 Pro Max 512GB Glacial 6,9\" 48MP iOS 27 5G",
+      "titulo": "Apple iPhone 18 Pro Max 512GB Prateado 6,9\" 48MP iOS 27 5G",
       "loja": "Magazine Luiza",
-      "preco_brl": 13484.07,
-      "fonte": "https://www.magazineluiza.com.br/apple-iphone-18-pro-max-512gb-glacial-69-48mp-ios-27-5g/p/242486900/te/18pm/",
-      "armazenamento_gb": 512
-     },
-     {
-      "titulo": "Apple iPhone 18 Pro Max de 512 GB — Glacial",
-      "loja": "Amazon",
-      "preco_brl": 14499.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-18-pro-max",
-      "armazenamento_gb": 512
-     },
-     {
-      "titulo": "iPhone 18 Pro Max 512 GB",
-      "loja": "Apple",
-      "preco_brl": 14499.0,
-      "fonte": "https://www.apple.com/br/shop/buy-iphone/iphone-18-pro/tela-de-6,9-polegadas-512gb-preto",
+      "preco_brl": 13774.05,
+      "fonte": "https://www.magazineluiza.com.br/busca/apple+iphone/",
       "armazenamento_gb": 512
      }
     ]
@@ -11495,36 +11460,35 @@
     "Apple iPhone Duo",
     "Apple Duo"
    ],
-   "preco_medio_brl": 18432.7,
+   "preco_medio_brl": 20899,
    "pesquisa_preco": {
-    "data_consulta": "2026-11-21",
+    "data_consulta": "2026-12-07",
     "mercado": "BR",
     "armazenamento_referencia_gb": 256,
     "quantidade_canais": 3,
-    "menor_brl": 13499.99,
+    "menor_brl": 19799.1,
     "maior_brl": 21999.0,
     "cotacoes": [
      {
-      "titulo": "Apple iPhone Duo (256 GB) - Branco estelar",
-      "loja": "Amazon",
-      "preco_brl": 21999.0,
-      "fonte": "https://www.oficinadanet.com.br/smartphones/apple-iphone-duo",
-      "url_oferta": "https://www.oficinadanet.com.br/go/1zdhy3",
+      "titulo": "iPhone Duo 256GB Céu Noturno (vendido por Loja iPlace no Magalu)",
+      "loja": "iPlace (via Magalu)",
+      "preco_brl": 19799.1,
+      "fonte": "https://www.magazineluiza.com.br/busca/iphone+256/",
       "armazenamento_gb": 256
      },
      {
-      "loja": "Mercado Livre",
-      "titulo": "iPhone Duo de 256 GB — Branco-estrela - Distribuidor Autorizado | Parcelamento sem juros",
-      "armazenamento_gb": 256,
-      "preco_brl": 19799.1,
-      "fonte": "https://www.mercadolivre.com.br/iphone-duo-de-256-gb-branco-estrela-distribuidor-autorizado/p/MLB1077712453"
+      "titulo": "Apple iPhone Duo 256GB Branco-estrela 7,6\" e 5,4\" 48MP iOS 27 5G",
+      "loja": "Magazine Luiza",
+      "preco_brl": 20899.05,
+      "fonte": "https://www.magazineluiza.com.br/busca/iphone+256/",
+      "armazenamento_gb": 256
      },
      {
-      "loja": "brasilprimecell.com.br",
-      "titulo": "Apple iPhone Duo 256 GB Céu noturno Lacrado | PrimeCell",
-      "armazenamento_gb": 256,
-      "preco_brl": 13499.99,
-      "fonte": "https://brasilprimecell.com.br/produto/apple-iphone-duo-256-gb-ceu-noturno-lacrado"
+      "titulo": "iPhone Duo 256GB (preço 'a partir de' na Apple Store BR)",
+      "loja": "Apple Store BR",
+      "preco_brl": 21999.0,
+      "fonte": "https://www.apple.com/br/shop/buy-iphone",
+      "armazenamento_gb": 256
      }
     ]
    },
