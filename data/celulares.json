@@ -8,7 +8,7 @@
   "specs": {
    "lancamento": "Set/2025",
    "precoN": 899,
-   "atualN": 767,
+   "atualN": 895,
    "minimoN": 533,
    "tela": "6,7\" PLS LCD · 720×1600",
    "taxaN": 90,
@@ -34,7 +34,7 @@
    "updSeg": "6 anos",
    "updSegN": 6,
    "preco": "R$ 899",
-   "atual": "R$ 767",
+   "atual": "R$ 895",
    "minimo": "R$ 533",
    "taxa": "90 Hz",
    "bateria": "5.000 mAh",
@@ -89,6 +89,10 @@
    {
     "data": "2026-12-07",
     "preco": 767
+   },
+   {
+    "data": "2026-12-14",
+    "preco": 895
    }
   ]
  },
@@ -180,7 +184,7 @@
   "specs": {
    "lancamento": "Mar/2026",
    "precoN": 3599,
-   "atualN": 1961,
+   "atualN": 2034,
    "minimoN": 1457,
    "tela": "6,7\" Super AMOLED Plus · 1080×2340",
    "taxaN": 120,
@@ -206,7 +210,7 @@
    "updSeg": null,
    "updSegN": null,
    "preco": "R$ 3.599",
-   "atual": "R$ 1.961",
+   "atual": "R$ 2.034",
    "minimo": "R$ 1.457",
    "taxa": "120 Hz",
    "bateria": "5.000 mAh",
@@ -273,6 +277,10 @@
    {
     "data": "2026-12-07",
     "preco": 1961
+   },
+   {
+    "data": "2026-12-14",
+    "preco": 2034
    }
   ],
   "historicoFonte": "Zoom"
@@ -286,7 +294,7 @@
   "specs": {
    "lancamento": "Fev/2026",
    "precoN": 7499,
-   "atualN": 4631,
+   "atualN": 4654,
    "minimoN": 3523,
    "tela": "6,3\" Dynamic LTPO AMOLED 2X · 1080×2340",
    "taxaN": 120,
@@ -312,7 +320,7 @@
    "updSeg": null,
    "updSegN": null,
    "preco": "R$ 7.499",
-   "atual": "R$ 4.631",
+   "atual": "R$ 4.654",
    "minimo": "R$ 3.523",
    "taxa": "120 Hz",
    "bateria": "4.300 mAh",
@@ -367,6 +375,10 @@
    {
     "data": "2026-12-07",
     "preco": 4631
+   },
+   {
+    "data": "2026-12-14",
+    "preco": 4654
    }
   ]
  },
@@ -489,7 +501,7 @@
   "specs": {
    "lancamento": "Set/2023",
    "precoN": 7299,
-   "atualN": 3693,
+   "atualN": 3799,
    "minimoN": 3419,
    "tela": "6,1\" Super Retina XDR OLED · 1179×2556",
    "taxaN": 60,
@@ -515,7 +527,7 @@
    "updSeg": "Sem número oficial",
    "updSegN": null,
    "preco": "R$ 7.299",
-   "atual": "R$ 3.693",
+   "atual": "R$ 3.799",
    "minimo": "R$ 3.419",
    "taxa": "60 Hz",
    "bateria": "3.349 mAh",
@@ -544,6 +556,10 @@
    {
     "data": "2026-11-30",
     "preco": 3693
+   },
+   {
+    "data": "2026-12-14",
+    "preco": 3799
    }
   ]
  },
@@ -556,7 +572,7 @@
   "specs": {
    "lancamento": "Set/2024",
    "precoN": 7799,
-   "atualN": 5525,
+   "atualN": 5447,
    "minimoN": 3597,
    "tela": "6,1\" Super Retina XDR OLED · 1179×2556",
    "taxaN": 60,
@@ -582,7 +598,7 @@
    "updSeg": "Sem número oficial",
    "updSegN": null,
    "preco": "R$ 7.799",
-   "atual": "R$ 5.525",
+   "atual": "R$ 5.447",
    "minimo": "R$ 3.597",
    "taxa": "60 Hz",
    "bateria": "3.561 mAh",
@@ -644,6 +660,10 @@
    {
     "data": "2026-11-30",
     "preco": 5525
+   },
+   {
+    "data": "2026-12-14",
+    "preco": 5447
    }
   ],
   "historicoFonte": "Zoom"
@@ -657,7 +677,7 @@
   "specs": {
    "lancamento": "Set/2025",
    "precoN": 7999,
-   "atualN": 6981,
+   "atualN": 6372,
    "minimoN": 4669,
    "tela": "6,3\" LTPO Super Retina XDR OLED · 1206×2622",
    "taxaN": 120,
@@ -683,7 +703,7 @@
    "updSeg": "Sem número oficial",
    "updSegN": null,
    "preco": "R$ 7.999",
-   "atual": "R$ 6.981",
+   "atual": "R$ 6.372",
    "minimo": "R$ 4.669",
    "taxa": "120 Hz",
    "bateria": "3.692 mAh",
@@ -754,6 +774,10 @@
    {
     "data": "2026-12-07",
     "preco": 6981
+   },
+   {
+    "data": "2026-12-14",
+    "preco": 6372
    }
   ],
   "historicoFonte": "Zoom"
@@ -767,7 +791,7 @@
   "specs": {
    "lancamento": "Mai/2025",
    "precoN": 2499,
-   "atualN": 1986,
+   "atualN": 2211,
    "minimoN": 1334,
    "tela": "6,67\" pOLED · 1220×2712",
    "taxaN": 120,
@@ -793,7 +817,7 @@
    "updSeg": "4 anos",
    "updSegN": 4,
    "preco": "R$ 2.499",
-   "atual": "R$ 1.986",
+   "atual": "R$ 2.211",
    "minimo": "R$ 1.334",
    "taxa": "120 Hz",
    "bateria": "5.200 mAh",
@@ -908,6 +932,10 @@
    {
     "data": "2026-12-07",
     "preco": 1986
+   },
+   {
+    "data": "2026-12-14",
+    "preco": 2211
    }
   ],
   "historicoFonte": "Zoom"
